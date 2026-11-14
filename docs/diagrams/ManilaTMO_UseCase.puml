@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor "Agency Personnel" as P
+rectangle "Manila-TMO Driver Violations Management System" {
+  usecase "Login / Logout" as UC1
+  usecase "Manage Drivers" as UC2
+  usecase "Manage Vehicles" as UC3
+  usecase "Manage Violations" as UC4
+  usecase "Manage Traffic Enforcers" as UC5
+  usecase "Search Personnel Directory" as UC6
+  usecase "Record Ticket" as UC7
+  usecase "Search / Edit Tickets" as UC8
+  usecase "Soft-delete Ticket" as UC9
+  usecase "Generate Reports" as UC10
+  usecase "Export Report to PDF" as UC11
+  usecase "View / Edit My Profile" as UC12
+  usecase "Verify Password" as UC13
+}
+P --> UC1
+P --> UC2
+P --> UC3
+P --> UC4
+P --> UC5
+P --> UC6
+P --> UC7
+P --> UC8
+P --> UC9
+P --> UC10
+P --> UC11
+P --> UC12
+UC9 ..> UC13 : <<include>>
+UC11 ..> UC10 : <<extend>>
+@enduml

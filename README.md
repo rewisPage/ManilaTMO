@@ -1,0 +1,140 @@
+# Manila-TMO Driver Violations Management System
+
+Event-Driven Programming coursework. **Implemented milestone: Phase P0 only.**
+
+The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
+[the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
+[The handoff](docs/CODEX_START_HERE.md) defines the phase workflow. See
+[requirements traceability](docs/P0_REQUIREMENTS.md) and [actual verification results](docs/P0_VERIFICATION.md).
+
+## What runs now
+
+A C# .NET 8 Windows Forms window checks the local SQL Server connection at startup.
+It shows success or a friendly failure with **Retry** and **Exit**. Retry reloads the
+configuration and opens a fresh connection. Checks are asynchronous, duplicate
+clicks are disabled, and closing cancels an active check.
+
+P0 uses the existing SQL Server **master** database and executes only `SELECT 1`.
+It does not create or modify a database, tables, users, or records. A successful
+probe confirms connectivity only; it does not prove an application schema exists.
+There is no login, CRUD, ticket entry, report, dashboard, or Activity Log yet.
+**Phase P1 requires the project owner's approval.**
+
+## Structure
+
+```text
+ManilaTMO.sln
+src/ManilaTMO.WinForms/
+  Program.cs                        Startup, composition, exception handlers
+  Forms/                            Windows Forms controls and events
+  Services/                         Application workflow and safe results
+  Data/                             SQL connection/probe abstraction
+  Models/                           Result models; future entities belong here
+  Configuration/                    JSON settings loading and validation
+  Infrastructure/                   Technical exception logging
+  appsettings.json
+tests/ManilaTMO.SmokeTests/           Executable P0 behavior checks
+docs/                               Original requirements and milestone notes
+```
+
+One application project with separate folders follows the educational option in
+plan section 5.1. Form events call the service; only the data folder executes SQL.
+No database schema or future business models have been scaffolded.
+
+## Prerequisites
+
+- Windows and Visual Studio 2022 with **.NET desktop development** and the **.NET 8 SDK / targeting tools**.
+  Use an updated VS 2022 installation. .NET 8 requires VS 2022 17.8 or newer;
+  SDK 8.0.4xx requires 17.11 or newer. See Microsoft's
+  [SDK and Visual Studio compatibility table](https://learn.microsoft.com/en-us/dotnet/core/porting/versioning-sdk-msbuild-vs).
+- SQL Server Express or Developer installed locally and running. SSMS is its
+  management client, not the SQL Server service.
+- Your Windows user must be permitted to connect to the local instance and `master`.
+- Internet access for the initial NuGet restore. The project pins
+  [Microsoft.Data.SqlClient 6.1.7](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.7),
+  which supports .NET 8; the application needs no internet after restore.
+
+## Open in Visual Studio 2022
+
+1. In **Visual Studio Installer**, modify **Visual Studio 2022** and select
+   **.NET desktop development**. Ensure the .NET 8 SDK/targeting tools are installed.
+2. Open **Visual Studio 2022** explicitly. Choose **Open a project or solution**.
+3. Select `C:\Users\A. Alberto\Documents\ManilaTMO\ManilaTMO.sln`.
+4. In Solution Explorer, right-click **ManilaTMO.WinForms** and choose
+   **Set as Startup Project**. The smoke-check console is not the application.
+5. Open `src/ManilaTMO.WinForms/appsettings.json`; adjust the local instance if needed.
+   Keep `Database=master` for P0.
+6. Right-click the solution and select **Restore NuGet Packages**, then
+   **Build > Build Solution** (`Ctrl+Shift+B`).
+7. Run using **Debug > Start Without Debugging** (`Ctrl+F5`), or `F5` for debugging.
+   The connection window should show success. If it fails, follow the guidance and Retry.
+8. To view the form layout, right-click `Forms/ConnectionCheckForm.cs` and choose
+   **View Designer**. The parameterless constructor performs no database work.
+
+The repository uses a conventional `.sln`, C# 12 and `net8.0-windows`, with no SDK-10
+pin. The verification machine has SDK 10 and VS 2026, not VS 2022; consult the
+verification record for the distinction between CLI-tested and IDE-tested results.
+
+## Build and run from PowerShell
+
+```powershell
+Set-Location 'C:\Users\A. Alberto\Documents\ManilaTMO'
+dotnet restore ManilaTMO.sln
+dotnet build ManilaTMO.sln --configuration Debug --no-restore
+dotnet run --project src/ManilaTMO.WinForms --no-build
+```
+
+The default executable is `src\ManilaTMO.WinForms\bin\Debug\net8.0-windows\ManilaTMO.exe`.
+It requires the .NET 8 Desktop Runtime when run without the SDK.
+
+## Local connection configuration
+
+The committed default uses `Server=.\SQLEXPRESS`, Windows authentication,
+`Database=master`, and a five-second connection timeout. JSON represents a single
+backslash as `\\`. For a default instance use `Server=.`; for LocalDB, if installed,
+use `Server=(localdb)\MSSQLLocalDB` with the same JSON escaping.
+
+Only local server aliases, this computer's name, loopback IPs, and named LocalDB
+instances are accepted. SQL passwords, remote targets, database attachment and
+unbounded timeouts are rejected. Connections require a timeout of 1 to 30 seconds.
+`Encrypt=True;TrustServerCertificate=True` permits the local development instance's
+self-signed certificate. Certificate trust is restricted by this application's
+local-only configuration policy; this is not a remote deployment configuration.
+
+`appsettings.json` is copied beside the executable during build/publish. To fix a
+**running** app, edit the copy beside that executable and click Retry. For a durable
+project change, edit the source copy and rebuild. The app does not start or stop SQL
+Server, and it never repairs or creates a database automatically.
+
+## Exception logging
+
+Handled connection/configuration errors and unexpected UI/process/task exceptions
+use `%LOCALAPPDATA%\ManilaTMO\Logs\errors-yyyy-MM-dd.log`.
+Logs include timestamp with offset, operation, exception type, HRESULT, stack trace,
+and SQL error number/state/class when available. Raw exception messages, exception
+Data, credentials and connection strings are deliberately omitted to avoid logging
+input values. Use the safe UI message plus SQL error number for diagnosis.
+
+If the log folder cannot be written, the UI reports that diagnostic logging failed;
+the logger does not throw a second I/O error. Unhandled UI/startup failures are
+reported and close the application. Fatal process failures cannot always recover.
+These are technical error files, not the deferred personnel Activity Log.
+
+## Verify P0
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --sql --sql-failure
+```
+
+The test executable exits nonzero on failure. It is a small console smoke harness,
+not a `dotnet test`/Test Explorer project. Test files go under ignored
+`tmp\smoke-tests\`. `--sql` probes the source configuration; `--sql-failure` probes
+an unavailable loopback port with a one-second timeout, without stopping SQL Server.
+
+For a manual Retry check, temporarily change **only the output copy** to
+`Server=tcp:127.0.0.1,1;...;Connect Timeout=1;...`, keeping other settings unchanged.
+Launch the app, confirm a friendly failure and a diagnostic file, restore the output
+copy from the source, then click Retry. Verify success without restarting. Also
+verify Exit and closing during a pending attempt. Do not change or stop a shared
+SQL service solely for this test.

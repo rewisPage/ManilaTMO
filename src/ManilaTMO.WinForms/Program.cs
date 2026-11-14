@@ -1,0 +1,54 @@
+using ManilaTMO.WinForms.Configuration;
+using ManilaTMO.WinForms.Data;
+using ManilaTMO.WinForms.Forms;
+using ManilaTMO.WinForms.Infrastructure;
+using ManilaTMO.WinForms.Services;
+
+namespace ManilaTMO.WinForms;
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        IExceptionLogger logger = new FileExceptionLogger();
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, args) =>
+        {
+            ShowFatalError(logger, args.Exception, "UI thread");
+            Application.Exit();
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception exception)
+                logger.TryLog(exception, "Unhandled process exception");
+        };
+        TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            logger.TryLog(args.Exception, "Unobserved task exception");
+            args.SetObserved();
+        };
+
+        try
+        {
+            ApplicationConfiguration.Initialize();
+            var service = new ConnectionCheckService(
+                new ConnectionSettingsProvider(), new SqlServerConnectionProbe(), logger);
+            Application.Run(new ConnectionCheckForm(service, logger));
+        }
+        catch (Exception exception)
+        {
+            ShowFatalError(logger, exception, "Application startup");
+        }
+    }
+
+    private static void ShowFatalError(IExceptionLogger logger, Exception exception, string context)
+    {
+        bool logged = logger.TryLog(exception, context);
+        string details = logged
+            ? $"Technical details were saved to:\n{logger.LogDirectory}"
+            : "The diagnostic log could not be written. Check your local folder permissions.";
+        MessageBox.Show($"Manila-TMO encountered an unexpected error and must close.\n\n{details}",
+            "Manila-TMO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}

@@ -1,0 +1,26 @@
+flowchart TD
+    A([Paper ticket received]) --> B[Personnel logs in]
+    B --> C[Open Ticket Entry]
+    C --> D[Enter physical Ticket Number]
+    D --> E{Number already exists?}
+    E -- Yes --> ER[Show duplicate error; do not save] --> D
+    E -- No --> F[Select existing driver by license number]
+    F --> G{Driver active and found?}
+    G -- No --> GD[Register/correct driver in Driver Module] --> F
+    G -- Yes --> H[Select existing vehicle]
+    H --> I{Vehicle active and found?}
+    I -- No --> GV[Register/correct vehicle in Vehicle Module] --> H
+    I -- Yes --> J[Select existing traffic enforcer]
+    J --> K[Enter incident date/time and Manila location]
+    K --> L[Select one or more active violations]
+    L --> M[Set confiscated/towed/impounded flags]
+    M --> N[Optionally attach ticket photo]
+    N --> O[Review calculated total and fields]
+    O --> P{Valid?}
+    P -- No --> C
+    P -- Yes --> Q[Begin SQL transaction]
+    Q --> R[Save ticket and charges]
+    R --> S{All operations succeeded?}
+    S -- No --> T[Rollback, clean orphan photo, log failure] --> C
+    S -- Yes --> U[Commit, confirm successful encoding]
+    U --> V([Ticket available for search/report])

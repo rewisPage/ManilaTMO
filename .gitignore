@@ -1,0 +1,31 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
+*.mdf
+*.ldf
+*.bak
+tmp/
+TestResults/
+
+# Local environment and sensitive configuration
+.env
+.env.*
+!.env.example
+appsettings.*.json
+!appsettings.*.example.json
+secrets*.json
+credentials*.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.pubxml
+*.publishsettings
+
+# Additional runtime and database artifacts
+[Ll]ogs/
+*.ndf
+*.trn

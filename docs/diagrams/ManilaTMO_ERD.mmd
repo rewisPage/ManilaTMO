@@ -1,0 +1,81 @@
+erDiagram
+    LICENSE_TYPES ||--o{ DRIVERS : classifies
+    GEOGRAPHIC_LOCATIONS ||--o{ DRIVERS : residence
+    GEOGRAPHIC_LOCATIONS ||--o{ AGENCY_PERSONNEL : residence
+    GEOGRAPHIC_LOCATIONS ||--o{ TICKETS : incident_location
+    DRIVERS ||--o{ VEHICLES : "owns (license number)"
+    DRIVERS ||--o{ TICKETS : "violating driver"
+    VEHICLES ||--o{ TICKETS : vehicle
+    AGENCY_PERSONNEL ||--o| USER_ACCOUNTS : has_login
+    AGENCY_PERSONNEL ||--o{ TICKETS : encodes
+    TRAFFIC_ENFORCERS ||--o{ TICKETS : issues
+    TICKETS ||--|{ TICKET_VIOLATIONS : contains
+    VIOLATIONS ||--o{ TICKET_VIOLATIONS : defines
+
+    LICENSE_TYPES {
+      tinyint LicenseTypeID PK
+      string TypeName UK
+    }
+    GEOGRAPHIC_LOCATIONS {
+      int GeographicLocationID PK
+      string RegionCode
+      string ProvinceCode
+      string CityMunicipalityCode
+      string BarangayCode UK
+    }
+    DRIVERS {
+      int DriverID PK
+      string LicenseNumber UK
+      tinyint LicenseTypeID FK
+      int GeographicLocationID FK
+      date DateOfBirth
+      boolean IsActive
+    }
+    VEHICLES {
+      int VehicleID PK
+      string PlateNumber UK
+      string OwnerLicenseNumber FK
+      string VehicleMake
+      boolean IsActive
+    }
+    VIOLATIONS {
+      int ViolationID PK
+      string ViolationCode UK
+      string Category
+      decimal FineAmount
+      boolean IsActive
+    }
+    AGENCY_PERSONNEL {
+      int PersonnelID PK
+      string PersonnelNumber UK
+      int GeographicLocationID FK
+    }
+    USER_ACCOUNTS {
+      int UserAccountID PK
+      int PersonnelID FK,UK
+      string Username UK
+      string PasswordHash
+    }
+    TRAFFIC_ENFORCERS {
+      int TrafficEnforcerID PK
+      string BadgeNumber UK
+      boolean IsActive
+    }
+    TICKETS {
+      int TicketID PK
+      string TicketNumber UK
+      int DriverID FK
+      int VehicleID FK
+      int TrafficEnforcerID FK
+      int EncodedByPersonnelID FK
+      int GeographicLocationID FK
+      datetime ViolationDateTime
+      datetime EncodedAt
+      boolean IsDeleted
+    }
+    TICKET_VIOLATIONS {
+      int TicketViolationID PK
+      int TicketID FK
+      int ViolationID FK
+      decimal FineAmountAtRecording
+    }
