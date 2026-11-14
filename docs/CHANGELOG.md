@@ -36,6 +36,8 @@
   Current warnings, unverified UI behavior, and unresolved decisions are recorded
   in `PROJECT_STATUS.md`. P1 remains **not started and not authorized**.
 - Initialized local Git on `main` and created the approved private GitHub
-  repository `rewisPage/ManilaTMO`; final publication outcome is recorded in the
-  handoff. Ignore checks passed for 24 excluded and 11 retained path cases;
+  repository `rewisPage/ManilaTMO`. Baseline commit `3d8d410` was pushed;
+  `main` tracks `origin/main`, and the remote hash matched the local baseline.
+  This outcome is recorded in a follow-up documentation commit.
+  Ignore checks passed for 24 excluded and 11 retained path cases;
   SHA-256 checks confirmed all 34 protected original files were unchanged.

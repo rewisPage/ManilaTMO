@@ -8,7 +8,7 @@ Last updated: **14 November 2026 (Asia/Manila)**.
   and current build warnings recorded below.
 - This conversation authorizes project instructions, handoff documentation,
   ignore rules, verification, a local Git baseline, and publication to the private
-  **rewisPage/ManilaTMO** GitHub repository.
+  **rewisPage/ManilaTMO** GitHub repository. This setup is complete.
 - **Next authorized implementation phase: none.**
 - **P1 is not started and is not authorized.** P1 database foundations are the
   next planned milestone in the approved plan; require explicit approval in a
@@ -115,8 +115,20 @@ application schema. No SQL services or existing database data were changed.
 Git is initialized locally on `main`. The **private** repository
 [rewisPage/ManilaTMO](https://github.com/rewisPage/ManilaTMO) has been created;
 the owner explicitly selected this account over the separate connected-app
-account. Baseline upload is pending. Never put credentials or tokens in a remote
-URL or a tracked file.
+account. The baseline was committed and pushed successfully:
+
+- Baseline: `3d8d41069cb1408f923432152d20bd42b4b361c6`
+  (`chore: establish P0 baseline and phase handoff`), containing 37 tracked files.
+- Remote: `https://github.com/rewisPage/ManilaTMO.git`; local `main` tracks
+  `origin/main`. The baseline push and `git ls-remote origin refs/heads/main`
+  confirmed the same commit; the working tree was clean afterward.
+- This publication record is saved in a follow-up documentation commit.
+  Use `git log -2 --oneline` and `git status --short --branch` for current history
+  and synchronization state; do not treat the baseline hash as the latest HEAD.
+- Git metadata ownership was assigned to the normal Windows account so local
+  Git/Visual Studio can use it without a global safe-directory exception.
+
+Never put credentials or tokens in a remote URL or a tracked file.
 
 The tracked default `appsettings.json` contains only local integrated-authentication
 settings. Build output, IDE user state, logs, temporary/test output, database
