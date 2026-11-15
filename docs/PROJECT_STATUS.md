@@ -1,18 +1,19 @@
 # Manila-TMO project status
 
-Last updated: **14 November 2026 (Asia/Manila)**.
+Last updated: **15 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
-- **Current implementation: Phase P0 complete**, with the verification limitations
-  and current build warnings recorded below.
-- This conversation authorizes project instructions, handoff documentation,
-  ignore rules, verification, a local Git baseline, and publication to the private
-  **rewisPage/ManilaTMO** GitHub repository. This setup is complete.
-- **Next authorized implementation phase: none.**
-- **P1 is not started and is not authorized.** P1 database foundations are the
-  next planned milestone in the approved plan; require explicit approval in a
-  future conversation. This status file does not grant phase authorization.
+- **Phase P0 remains complete**, with the verification limitations below.
+  The six nullable-reference warnings are resolved.
+- **P1-A artifact implementation is authorized.** The owner approved the reviewed
+  schema plan and requested SQL scripts, verification scripts, and documentation.
+- **P1-A execution was explicitly approved and completed.** Both named databases
+  have the verified schema; all 85 scratch behavioral cases passed and rolled back.
+- **P1-B and P1-C are not authorized.** Do not import PSGC data, seed application
+  records, provision usable accounts, or change the application connection target.
+- P1-A implementation and verification are complete. See
+  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
 
 ## Completed implementation
 
@@ -27,8 +28,9 @@ Last updated: **14 November 2026 (Asia/Manila)**.
   `assets/ManilaTMO-Logo.png`, `assets/Traffic-Image-Logo.jpg`, and
   `assets/Traffic-Image-Logo-Wide.jpg`.
 
-No application schema, authentication, CRUD, ticket entry, reports, dashboard,
-or detailed Activity Log is implemented.
+P1-A schema is deployed to `ManilaTMO` and `ManilaTMO_P1A_Verification`.
+All ten tables in each database are empty. Authentication, CRUD, ticket
+entry, reports, dashboard, and detailed Activity Log remain unimplemented.
 
 ## Application architecture
 
@@ -65,7 +67,7 @@ and keyboard checks observed success, safe failure, Retry recovery, and Exit
 during a pending attempt. Preserve that report as a dated record; later branding
 and success-text changes are not retroactively covered by it.
 
-### Current setup verification: 14 November 2026
+### Historical setup verification: 14 November 2026
 
 | Command | Actual result |
 |---|---|
@@ -74,28 +76,81 @@ and success-text changes are not retroactively covered by it.
 | `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --sql --sql-failure` (sandboxed) | **14/15 passed**, exit 1; real SQL connection failed in the restricted Windows-authentication context. |
 | Same smoke command outside the sandbox | **15/15 passed**, exit 0; real local SQL `SELECT 1` and unavailable-endpoint handling both passed. |
 
-Successful current test artifacts are retained under ignored
+Successful setup test artifacts are retained under ignored
 `tmp/smoke-tests/6ae9f9b757ee4f5cb5fc359424a0d5d6/`; the sandboxed run is under
 `tmp/smoke-tests/8ec0fa1ebf6042469f56033ca75b47cc/`.
 
-The six current warnings are three **CS8618** warnings for `pictureBox1`,
+The six warnings at that time were three **CS8618** warnings for `pictureBox1`,
 `pictureBox2`, and `pictureBox3` at `ConnectionCheckForm.cs:16`, and three
 **CS8600** warnings for resource image casts at
 `ConnectionCheckForm.Designer.cs:188`, `:189`, and `:208`. They were recorded,
 not changed, because this setup preserves the existing form and source.
 
+### Current warning-fix verification: 15 November 2026
+
+The three PictureBox fields now follow the existing designer initialization
+convention (`= null!`); `InitializeComponent` creates each control before use.
+The three resource casts now use `Image?`, matching resource lookups and image
+properties that can be null. Nullable analysis remains enabled. No resource,
+asset, layout, connection workflow, or database changes were made.
+
+| Command | Actual result |
+|---|---|
+| `dotnet build ManilaTMO.sln --configuration Debug --no-restore --no-incremental` | Full recompilation passed, exit 0; **0 warnings / 0 errors**. |
+| `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --sql --sql-failure` (outside sandbox) | **15/15 passed**, exit 0; includes form construction/repeated disposal, real local SQL `SELECT 1`, and unavailable-endpoint handling. |
+
+Test artifacts: ignored `tmp/smoke-tests/1dc70676d40d4d8786c392406925e535/`.
+No visual layout or VS designer interaction was performed in this maintenance run.
+
 ## Database status
+
+### P1-A completed execution: 15 November 2026
+
+- Creation, schema, indexes and guards passed for both databases. Matching reruns
+  and COMPLETE metadata checks passed; all 20 table row counts are zero.
+- All **85/85 behavioral cases passed**, with fixture rollback after each case.
+- Initial schema attempts rolled back on a verifier mismatch: SQL Server stores
+  NOT LIKE in a different equivalent syntax. Corrected expected metadata formatting.
+- An existing-database rerun exposed null catalog collation for an auto-closed
+  Express database. Opening the target before inspection fixed it without
+  changing database settings. No existing records were deleted or overwritten.
+- Post-deployment build: **0 warnings / 0 errors**; P0 smoke: **15/15**.
+- Evidence: `tmp/p1-a/execution-20261115-171755/`; detailed commands/results in
+  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md). App still targets `master` until P1-C.
+
+### Historical P1-A artifact verification before execution approval
+
+- Resumed the interrupted work after auditing changed/untracked files; completed
+  missing entry scripts without recreating the existing schema.
+- Offline SQL Server 2017 parsing passed for **9 SQL files**, **93 complete
+  embedded batches**, and **2 parser self-checks**. Composed dynamic SQL and
+  live execution are outside this check.
+- Dictionary comparison passed for all **107 columns**, 10 tables, 10 PKs,
+  13 NO ACTION FKs, and 11 unique constraints.
+- Full build passed with **0 warnings / 0 errors**. P0 smoke passed **15/15**
+  with normal Windows authentication after a sandboxed **14/15** run.
+- Both read-only preflight scripts passed; neither target database exists.
+  **No database-changing script or behavioral case was executed.**
+- The **85 behavioral cases** remain prepared but unexecuted. P1-A acceptance
+  awaits separate execution approval. P1-B remains unauthorized.
+- Exact commands, fixes and limitations: [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md).
+  Setup commands: [database/README.md](../database/README.md).
 
 The source configuration uses **`.\SQLEXPRESS`**, Windows Integrated Security,
 and the existing **`master`** database. The local SQL service was observed running.
-P0 executes only `SELECT 1`; it has created no application database, tables,
-accounts, seed records, or schema scripts. Connectivity is not evidence of an
-application schema. No SQL services or existing database data were changed.
+P0 executes only `SELECT 1`; it does not execute schema scripts. P1-A adds
+SQL artifacts now applied after separate approval. No SQL services or pre-existing
+database records were changed; scratch fixtures were rolled back.
+
+Read-only inspection on 15 November confirmed SQL Server **2017 Express
+14.0.1000.169**, availability of `Latin1_General_100_CI_AS_SC`, and no existing
+`ManilaTMO` or `ManilaTMO_P1A_Verification` databases. The normal Windows account
+has database-creation and database-visibility permissions. An initial permission
+query used the wrong securable class and returned NULL; the corrected server-scope
+query returned 1. These permissions do not replace owner approval to execute SQL.
 
 ## Known limitations and unresolved issues
 
-- Current nullable-reference warnings are listed above; no claim of a warning-free
-  current build is made.
 - Current success text says "Entering the application...", but no onward screen
   or navigation is implemented. Preserve the existing text during this setup.
 - Screenshot, high-DPI, mouse interaction, and VS 2022 designer checks remain
@@ -109,6 +164,9 @@ application schema. No SQL services or existing database data were changed.
 - Future violation catalog/fine seeds must be labeled fictional sample data
   unless an authoritative schedule is supplied. PSGC import/version selection
   and application schema verification remain future phase work.
+- P1-A creation, constraints, trigger behavior, rollback and matching reruns are
+  verified. Deliberately corrupting an existing schema was not tested; the scripts
+  retain fail-closed definition checks. P1-B and P1-C remain unauthorized.
 
 ## Version control and publication
 
@@ -128,6 +186,11 @@ account. The baseline was committed and pushed successfully:
 - Git metadata ownership was assigned to the normal Windows account so local
   Git/Visual Studio can use it without a global safe-directory exception.
 
+On 15 November, the requested pre-edit checks showed a clean working tree and
+these two commits: `75e086a` (publication record) and `3d8d410` (P0 baseline).
+The warning fix and its handoff/changelog updates are local, uncommitted changes;
+they have not been pushed to GitHub.
+
 Never put credentials or tokens in a remote URL or a tracked file.
 
 The tracked default `appsettings.json` contains only local integrated-authentication
@@ -136,7 +199,7 @@ files/backups, environment secrets, credential files, private keys, and sensitiv
 configuration variants are ignored. Sanitized example exceptions must still be
 reviewed before committing. Ignore rules do not add configuration-loading support.
 
-Setup checks confirmed 24 excluded-path cases and 11 retained-path cases,
+The 14 November setup checks confirmed 24 excluded-path cases and 11 retained-path cases,
 including the source configuration, images, embedded resources, and lockfile.
 SHA-256 checks confirmed all 34 protected original files were unchanged; only
 the approved instructions, handoff, ignore rules, and changelog were edited.

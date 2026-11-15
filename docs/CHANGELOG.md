@@ -41,3 +41,53 @@
   This outcome is recorded in a follow-up documentation commit.
   Ignore checks passed for 24 excluded and 11 retained path cases;
   SHA-256 checks confirmed all 34 protected original files were unchanged.
+
+## 2026-11-15 - P0 nullable-warning fix
+
+- Fixed the three CS8618 warnings by using the existing designer field-initialization
+  convention for the PictureBox controls created by `InitializeComponent`.
+- Fixed the three CS8600 warnings by casting optional image resources to `Image?`.
+  Nullable checking remains enabled; layout, assets, and runtime behavior are unchanged.
+- Full non-incremental Debug build passed with **0 warnings / 0 errors**.
+  All **15/15 smoke checks passed** with normal Windows authentication, including
+  form construction/repeated disposal and the real SQL success/failure checks.
+- Ran the requested Git status/history commands. Before editing, the working tree
+  was clean and HEAD was `75e086a`. These maintenance changes remain uncommitted.
+  `PROJECT_STATUS.md` records exact commands and artifacts. P1 remains not started.
+
+## 2026-11-15 - P1-A schema artifacts; execution awaiting approval
+
+- Prepared the ten-table SQL dictionary: 10 PKs, 13 NO ACTION FKs, 11 UQs,
+  26 CHECKs, 18 defaults, eight search indexes and six database guards.
+  Preserved all 107 approved columns and original planning documents.
+- Added explicit SQLCMD target/approval gates, non-destructive schema comparison,
+  transactional setup, read-only preflight/metadata checks, and 85 rollback-isolated
+  behavioral cases restricted to an empty scratch database.
+- Resumed interrupted artifacts after a change audit, retaining completed work.
+  Fixed checker type/nullability parsing, a permission-name false positive,
+  and a reserved-word column in the metadata entry script.
+- Offline SQL parsing passed: nine files, 93 complete embedded batches and two
+  parser self-checks. Independent dictionary comparison passed.
+- Full build passed with zero warnings/errors. P0 smoke passed 14/15 inside the
+  sandbox (Windows-authenticated connection failure), then 15/15 outside it.
+- Read-only preflight confirmed SQL Server 2017 Express and absence of both
+  proposed databases. No database-changing SQL, imports, application seeds,
+  usable-account provisioning or P1-C connection changes were executed.
+- Added P1-A verification/setup documentation. Live schema, constraint, rollback
+  and rerun checks await separate approval. P1-B/P1-C remain unauthorized.
+  No commit or push was made.
+
+## 2026-11-15 - P1-A authorized database execution complete
+
+- Executed scripts 001–003 for ManilaTMO and ManilaTMO_P1A_Verification after
+  explicit approval. Both schemas and matching reruns passed verification.
+- Corrected expected NOT LIKE catalog formatting after 51018 verifier failures;
+  failed schema transactions rolled back, confirmed by zero remaining tables.
+- Fixed the database rerun check to open an auto-closed Express target before
+  inspecting its catalog properties; no database settings were changed.
+- All 85 behavioral cases passed, each rolled back. Final COMPLETE metadata
+  checks passed and all ten tables in each database have zero rows.
+- Post-fix offline checks passed; full build had zero warnings/errors; P0 smoke
+  passed 15/15. Detailed commands, failures and evidence are in P1_A_VERIFICATION.md.
+- App configuration, original plans, assets and P0 source remain preserved.
+  P1-B/P1-C were not started. No commit or push was made.
