@@ -7,6 +7,20 @@ verification and matching reruns passed for **both `ManilaTMO_P1A_Verification`
 and `ManilaTMO`** on 17 November. Each contains **42,030 rows**. P1-C was not started.
 Earlier checkpoint and artifact-only records below are historical.
 
+## GitHub publication
+
+After P1-B completion, the owner requested a new **`P1-B`** branch and GitHub
+upload. Implementation commit `4b51a871a288a79f2b2c37cca77e329789ab252c`
+contains 27 P1-B files and was pushed to
+[rewisPage/ManilaTMO, branch P1-B](https://github.com/rewisPage/ManilaTMO/tree/P1-B).
+`git push --set-upstream origin P1-B` and the subsequent `git ls-remote` comparison
+passed. The staged CSV bytes match the checksum-verified working file. This
+publication record is saved in a follow-up documentation commit.
+Earlier user form/resource edits and the untracked icon remain local, unchanged.
+No credentials, live database files or ignored execution logs were published.
+No implementation changes or additional SQL execution occurred in this publication
+step; the recorded P1-B tests remain the applicable evidence. P1-C was not started.
+
 ## Final execution acceptance
 
 The owner completed local hidden passphrase entry for `demo.encoder01` and

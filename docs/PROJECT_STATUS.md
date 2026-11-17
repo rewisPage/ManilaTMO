@@ -141,7 +141,8 @@ No visual layout or VS designer interaction was performed in this maintenance ru
   identity values and timestamps. No credentials were printed or logged.
 - Final P0 regression passed **15/15**. No login screen or password-authentication
   workflow was added or tested. P1-B has no pending execution steps.
-- No P1-C, production configuration/forms edits, commit or push. Detailed commands,
+- No P1-C or production configuration/forms edits. Authorized GitHub publication
+  is recorded below. Detailed commands,
   failures, preserved user edits and verification limits: [P1_B_VERIFICATION.md](P1_B_VERIFICATION.md).
 
 ### P1-A completed execution: 15 November 2026
@@ -211,10 +212,13 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Version control and publication
 
-Git was initialized locally on `main`. Current branch is **`P1-A`**, tracking
-`origin/P1-A`, at **`7b6ac66`**. P1-B changes are local and uncommitted; this work
-made no commit or push. Pre-existing user form/resource changes and the untracked
-app icon are preserved. The **private** repository
+Git was initialized locally on `main`. Current branch is **`P1-B`**, tracking
+`origin/P1-B`, created from P1-A commit **`7b6ac66`** at the owner's request.
+P1-B implementation commit **`4b51a871a288a79f2b2c37cca77e329789ab252c`** was
+pushed successfully; `git ls-remote` confirmed the matching GitHub branch tip.
+This publication record is saved in a follow-up documentation commit.
+Pre-existing user form/resource changes and the untracked app icon remain local
+and unchanged; they were not included in the P1-B commit. The **private** repository
 [rewisPage/ManilaTMO](https://github.com/rewisPage/ManilaTMO) has been created;
 the owner explicitly selected this account over the separate connected-app
 account. The baseline was committed and pushed successfully:

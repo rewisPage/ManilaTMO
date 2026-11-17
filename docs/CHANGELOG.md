@@ -160,3 +160,17 @@
   designer warnings / zero errors; production source/configuration is unchanged.
 - Updated status, verification report and runbooks to P1-B complete. P1-C was
   not started. No commit or push; local credentials were never printed or logged.
+
+## 2026-11-17 - Published P1-B branch to GitHub
+
+- Owner explicitly requested publication under the exact new branch name `P1-B`.
+  Created it from `7b6ac66` and committed the 27 P1-B artifact/configuration/
+  documentation files as `4b51a871a288a79f2b2c37cca77e329789ab252c`.
+- `git push --set-upstream origin P1-B` succeeded; `git ls-remote --heads origin
+  refs/heads/P1-B` confirmed the remote tip matched the local implementation commit.
+  The staged CSV bytes matched the verified working CSV and staged whitespace
+  checks passed. No implementation changed or database SQL ran during publication.
+- Preserved earlier user designer/resource changes and the untracked app icon
+  locally. Database files, passwords, generated hashes, build output and temporary
+  logs remain excluded. P1-C remains unauthorized and unstarted; no merge or PR.
+- Recorded publication in this follow-up documentation commit.
