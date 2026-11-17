@@ -1,0 +1,3 @@
+# The normalized official CSV is checksum-pinned by the P1-B importer.
+# Keep checkout bytes stable even when core.autocrlf is enabled on Windows.
+database/p1-b/reference/*.csv text eol=lf

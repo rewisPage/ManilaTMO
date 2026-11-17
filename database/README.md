@@ -1,9 +1,14 @@
 # P1-A database foundations
 
 Status: **P1-A deployed and verified after explicit execution approval**.
-Both databases remain empty; 85 scratch behavioral cases passed. Instructions
-below retain execution gates for future runs. P1-B reference import/seeding and P1-C application integration are not
-authorized. No script in this directory is run by application startup, build, or
+The 85 scratch behavioral cases passed during P1-A, when both databases were empty.
+**P1-B execution and matching reruns are now complete; each database has 42,030
+verified reference/demo/account rows.** Do not rerun the empty-scratch P1-A harness
+against these populated databases. Instructions below retain execution gates for
+future runs. See
+[p1-b/README.md](p1-b/README.md) for the verified source, seeds, account tool and
+execution sequence. P1-C application integration remains unauthorized.
+No script in this directory is run by application startup, build, or
 the existing smoke harness.
 
 ## Source and implementation contract

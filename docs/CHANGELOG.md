@@ -91,3 +91,72 @@
   passed 15/15. Detailed commands, failures and evidence are in P1_A_VERIFICATION.md.
 - App configuration, original plans, assets and P0 source remain preserved.
   P1-B/P1-C were not started. No commit or push was made.
+
+## 2026-11-17 - P1-B reference and seed artifacts; execution awaiting approval
+
+- Continued from committed P1-A at `7b6ac66` after inspecting current/staged/
+  untracked work. Preserved user designer/resource edits and app icon, all original
+  plans/assets and production application code/configuration.
+- Verified the owner-supplied PSA 30 September 2026 workbook after TLS/HTTP 403
+  download failures. Added reproducible offline conversion, tracked provenance and
+  UTF-8 CSV with 42,010 unique barangays, all 18 regional totals and 897 Manila rows.
+  Resolved Manila districts to the city, preserved leading zeroes, and excluded
+  the stale June 2020 Prov Sum sheet. No geographic values were invented.
+- Prepared gated insertion-only reference/demo SQL, a standalone .NET 8 bulk
+  importer and masked interactive provisioning for two fixed personnel accounts.
+  Salted PBKDF2 hashes use the platform crypto API; no plaintext passwords or
+  generated account hashes are tracked. Existing records/accounts are not overwritten.
+- Explicitly fictional samples cover two drivers/vehicles/personnel/enforcers,
+  three catalog violations, and one ticket with two historical fine snapshots.
+  No sample amount is represented as an official fine.
+- Converter tests passed 8/8; setup offline checks 20/20; P0 regressions 15/15.
+  Build passed with four pre-existing designer nullable-cast warnings and no errors.
+  Initial sandbox NU1900 and setup-test nullability warnings were resolved.
+- Both live P1-A schemas still pass metadata checks with all ten table counts zero.
+  P1-B read-only verifiers correctly rejected the empty database. Import, seeds,
+  accounts and mutation/rerun acceptance have not been executed.
+- Added P1_B_VERIFICATION.md and setup runbook, updated current handoff. Separate
+  P1-B execution approval remains required. P1-C was not started; no commit/push.
+
+## 2026-11-17 - P1-B execution approved; scratch import and seeds passed
+
+- Rechecked both complete P1-A schemas and empty table counts, then executed the
+  explicitly approved scratch PSGC import and scripts 010/020. All passed without
+  overwriting/deleting data. Scratch now has 42,028 reference/demo rows; accounts
+  await local passphrase entry. Imported geography was compared field-by-field.
+- Post-seed metadata passed; DBCC found zero constraint failures. Confirmed 897
+  Manila barangays, one outside-Manila driver residence and zero outside-Manila tickets.
+- Rebuilt with four preserved designer warnings / zero errors. P0 regression
+  passed 15/15 and setup self-tests passed 20/20 again.
+- Added a local interactive orchestration script for private password entry and
+  the approved scratch-first/application-second execution sequence. Syntax passed;
+  final provisioning, application-target execution and rerun acceptance remain pending.
+- Updated handoff to retain execution approval across interruptions. No P1-C,
+  production configuration changes, commit or push. Evidence is recorded in P1_B_VERIFICATION.md.
+
+## 2026-11-17 - P1-B local terminal launch correction
+
+- The owner's screenshot confirmed `pwsh` was not found, so interactive setup
+  never started. The agent's bundled `pwsh` is outside the normal user/machine PATH.
+- Corrected the interactive launch command to `powershell.exe`; Windows PowerShell
+  5.1.19041.6456 parsed the helper successfully with no errors. Confirmed dotnet and
+  sqlcmd are available on the persisted PATH. No PowerShell installation is needed.
+- No implementation or database changes were made. Existing scratch seeds and
+  P1-B execution approval remain valid; local account entry is still pending.
+
+## 2026-11-17 - P1-B completed on both databases
+
+- Owner completed hidden passphrase entry for both predefined personnel accounts
+  in scratch and ManilaTMO. All 14 interactive execution steps exited 0; both
+  targets passed SQL/CLI acceptance with **42,030 rows each**.
+- Verified complete official geography (42,010 barangays / 897 Manila), four
+  license types, fictional demo records and two salted-hash accounts per target.
+  Complete schema, exact seed values, two charge snapshots and DBCC integrity passed.
+- Added and executed the Windows PowerShell matching-rerun check on both targets.
+  All ten table counts and ordered fingerprints were unchanged, including IDs,
+  timestamps and account hashes. Import and provisioning inserted zero new rows;
+  no account was reset and no stored record was overwritten/deleted.
+- Final P0 regression passed 15/15. Latest full build remains four preserved
+  designer warnings / zero errors; production source/configuration is unchanged.
+- Updated status, verification report and runbooks to P1-B complete. P1-C was
+  not started. No commit or push; local credentials were never printed or logged.

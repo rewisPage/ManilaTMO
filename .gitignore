@@ -29,3 +29,6 @@ credentials*.json
 [Ll]ogs/
 *.ndf
 *.trn
+
+# Offline PSGC preparation tools
+__pycache__/

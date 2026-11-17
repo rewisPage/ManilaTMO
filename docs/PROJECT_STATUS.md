@@ -1,19 +1,28 @@
 # Manila-TMO project status
 
-Last updated: **15 November 2026 (Asia/Manila)**.
+Last updated: **17 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
 - **Phase P0 remains complete**, with the verification limitations below.
-  The six nullable-reference warnings are resolved.
+  Current user designer edits produce four CS8600 warnings; P1-B preserves those edits.
 - **P1-A artifact implementation is authorized.** The owner approved the reviewed
   schema plan and requested SQL scripts, verification scripts, and documentation.
 - **P1-A execution was explicitly approved and completed.** Both named databases
   have the verified schema; all 85 scratch behavioral cases passed and rolled back.
-- **P1-B and P1-C are not authorized.** Do not import PSGC data, seed application
-  records, provision usable accounts, or change the application connection target.
+- **P1-B is complete after approved execution.** Both databases contain 42,030
+  verified rows, including two locally provisioned personnel accounts each.
+  Matching reruns preserved all table values, account hashes, IDs and timestamps;
+  integrity checks passed. No P1-B execution steps remain.
+- The owner's `pwsh` launch failed before script startup. Use **`powershell.exe`**
+  for the interactive helper; Windows PowerShell 5.1 parsing passed. Agent-bundled
+  `pwsh` is absent from the owner's normal PATH. No additional installation is needed.
+- **P1-C is not authorized.** Do not change the application connection target.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
+- P1-B execution evidence and verification limits are in
+  [P1_B_VERIFICATION.md](P1_B_VERIFICATION.md); the execution runbook is
+  [database/p1-b/README.md](../database/p1-b/README.md).
 
 ## Completed implementation
 
@@ -29,15 +38,22 @@ Last updated: **15 November 2026 (Asia/Manila)**.
   `assets/Traffic-Image-Logo-Wide.jpg`.
 
 P1-A schema is deployed to `ManilaTMO` and `ManilaTMO_P1A_Verification`.
-All ten tables in each database are empty. Authentication, CRUD, ticket
+Approved P1-B execution on 17 November populated both databases with **42,030 rows
+each**: 42,010 official barangays (897 Manila), four license types, fictional demo
+records and two securely hashed personnel accounts. Final SQL/CLI checks and
+matching reruns passed without changing existing account hashes or other values.
+Authentication, CRUD, ticket
 entry, reports, dashboard, and detailed Activity Log remain unimplemented.
 
 ## Application architecture
 
-`ManilaTMO.sln` contains one production project, `src/ManilaTMO.WinForms`, and
-one console verification project, `tests/ManilaTMO.SmokeTests`. Both target
-`net8.0-windows` with C# 12. The production project pins
+`ManilaTMO.sln` contains one production project, `src/ManilaTMO.WinForms`,
+one console verification project, `tests/ManilaTMO.SmokeTests`, and the standalone
+P1-B setup tool, `tools/ManilaTMO.DatabaseSetup`. The first two target
+`net8.0-windows`; the setup tool targets `net8.0`. All use C# 12. The production project pins
 Microsoft.Data.SqlClient **6.1.7** and includes `packages.lock.json`.
+The setup tool pins the same package with its own lockfile; the application does
+not reference or invoke it. No application-layer architecture was changed.
 
 Preserve the existing Forms, Services, Data, Models, Configuration, and
 Infrastructure folders and designer resource files. Forms call services; the
@@ -86,7 +102,7 @@ The six warnings at that time were three **CS8618** warnings for `pictureBox1`,
 `ConnectionCheckForm.Designer.cs:188`, `:189`, and `:208`. They were recorded,
 not changed, because this setup preserves the existing form and source.
 
-### Current warning-fix verification: 15 November 2026
+### Historical warning-fix verification: 15 November 2026
 
 The three PictureBox fields now follow the existing designer initialization
 convention (`= null!`); `InitializeComponent` creates each control before use.
@@ -103,6 +119,30 @@ Test artifacts: ignored `tmp/smoke-tests/1dc70676d40d4d8786c392406925e535/`.
 No visual layout or VS designer interaction was performed in this maintenance run.
 
 ## Database status
+
+### P1-B: 17 November 2026 — complete
+
+- Owner supplied the official 30 September 2026 workbook after automated PSA
+  download failures. Checked metadata, SHA-256, all levels and 18 regional totals;
+  normalized **42,010 unique barangays / 897 Manila**. Tracked CSV and provenance
+  support offline import. The workbook's stale June 2020 Prov Sum sheet is excluded.
+- Prepared insertion-only, gated license/demo seeds, bulk geographic import and
+  two predefined personnel accounts with locally entered salted PBKDF2 hashes.
+  One fictional ticket has two fictional fine snapshots; no official fine claims.
+- Offline converter tests: **8/8**; setup self-tests: **20/20**; P0 regression:
+  **15/15**. Full build passed with **4 pre-existing designer warnings / 0 errors**.
+- SQL Server 2017 offline parsing passed all **15 SQL files**, 93 embedded batches
+  and two parser checks. Approved schema dictionary still matches all 107 columns.
+- Approved scratch-first execution and owner-entered passphrases completed for
+  both targets. Each contains **42,030 rows**, including two predefined accounts.
+  All 14 interactive steps exited 0; SQL/CLI acceptance and DBCC integrity passed.
+- `Test-SeedRerun.ps1` passed on both targets: zero new geographic/account rows,
+  every table count and all stored values unchanged, including credential hashes,
+  identity values and timestamps. No credentials were printed or logged.
+- Final P0 regression passed **15/15**. No login screen or password-authentication
+  workflow was added or tested. P1-B has no pending execution steps.
+- No P1-C, production configuration/forms edits, commit or push. Detailed commands,
+  failures, preserved user edits and verification limits: [P1_B_VERIFICATION.md](P1_B_VERIFICATION.md).
 
 ### P1-A completed execution: 15 November 2026
 
@@ -161,16 +201,20 @@ query returned 1. These permissions do not replace owner approval to execute SQL
   12-numeric-character requirement and must remain disclosed. Student Permit
   and Conductor's License identifier rules still need confirmation; do not
   silently apply the regular-license regex to them.
-- Future violation catalog/fine seeds must be labeled fictional sample data
-  unless an authoritative schedule is supplied. PSGC import/version selection
-  and application schema verification remain future phase work.
+- Violation/fine seeds are explicitly fictional. The official PSGC release has
+  been imported and verified in both scratch and application databases.
 - P1-A creation, constraints, trigger behavior, rollback and matching reruns are
   verified. Deliberately corrupting an existing schema was not tested; the scripts
-  retain fail-closed definition checks. P1-B and P1-C remain unauthorized.
+  retain fail-closed definition checks. P1-B execution and matching reruns are
+  verified. Deliberate concurrent writers and forced mid-import interruption were
+  not tested. P1-C remains unauthorized.
 
 ## Version control and publication
 
-Git is initialized locally on `main`. The **private** repository
+Git was initialized locally on `main`. Current branch is **`P1-A`**, tracking
+`origin/P1-A`, at **`7b6ac66`**. P1-B changes are local and uncommitted; this work
+made no commit or push. Pre-existing user form/resource changes and the untracked
+app icon are preserved. The **private** repository
 [rewisPage/ManilaTMO](https://github.com/rewisPage/ManilaTMO) has been created;
 the owner explicitly selected this account over the separate connected-app
 account. The baseline was committed and pushed successfully:
@@ -188,8 +232,8 @@ account. The baseline was committed and pushed successfully:
 
 On 15 November, the requested pre-edit checks showed a clean working tree and
 these two commits: `75e086a` (publication record) and `3d8d410` (P0 baseline).
-The warning fix and its handoff/changelog updates are local, uncommitted changes;
-they have not been pushed to GitHub.
+At that point the warning fix and its handoff/changelog updates were local and
+uncommitted. The later P1-A commit is the current baseline recorded above.
 
 Never put credentials or tokens in a remote URL or a tracked file.
 
