@@ -174,3 +174,10 @@
   locally. Database files, passwords, generated hashes, build output and temporary
   logs remain excluded. P1-C remains unauthorized and unstarted; no merge or PR.
 - Recorded publication in this follow-up documentation commit.
+
+## 2026-11-20 — P1-C integration complete
+
+Switched the shipped catalog to ManilaTMO and verified DB_NAME() through the default
+settings provider. Full build passed with four existing designer warnings. All 15
+smoke checks, four rollback cases and both populated databases' acceptance checks
+passed. Commands, SSMS instructions and phase outcomes are in P1_VERIFICATION.md.

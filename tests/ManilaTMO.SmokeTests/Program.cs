@@ -161,7 +161,12 @@ internal static class Program
         {
             checks.Add(("Real local SQL Server connection and SELECT 1", async () =>
             {
-                var provider = new ConnectionSettingsProvider(Path.Combine(repository, "src", "ManilaTMO.WinForms", "appsettings.json"));
+                var provider = new ConnectionSettingsProvider();
+                await using var connection = new Microsoft.Data.SqlClient.SqlConnection(provider.ReadConnectionString());
+                await connection.OpenAsync();
+                await using var target = connection.CreateCommand();
+                target.CommandText = "SELECT DB_NAME();";
+                Require(Equals(await target.ExecuteScalarAsync(), "ManilaTMO"), "Startup configuration connected to the wrong database.");
                 var logger = new FileExceptionLogger(Path.Combine(runDirectory, "real-sql-logs"));
                 var result = await new ConnectionCheckService(provider, new SqlServerConnectionProbe(), logger).CheckAsync(default);
                 Require(result.IsConnected, result.Message + " Diagnostics: " + logger.LogDirectory);

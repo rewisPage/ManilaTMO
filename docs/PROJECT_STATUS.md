@@ -1,6 +1,6 @@
 # Manila-TMO project status
 
-Last updated: **17 November 2026 (Asia/Manila)**.
+Last updated: **20 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
@@ -17,7 +17,7 @@ Last updated: **17 November 2026 (Asia/Manila)**.
 - The owner's `pwsh` launch failed before script startup. Use **`powershell.exe`**
   for the interactive helper; Windows PowerShell 5.1 parsing passed. Agent-bundled
   `pwsh` is absent from the owner's normal PATH. No additional installation is needed.
-- **P1-C is not authorized.** Do not change the application connection target.
+- **P1-C passed on 20 November.** Startup targets ManilaTMO. The build succeeded, all 15 smoke checks and four populated-scratch cases passed, and both databases passed final verification. See [P1_VERIFICATION.md](P1_VERIFICATION.md). P2 awaits approval.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
 - P1-B execution evidence and verification limits are in
@@ -157,7 +157,7 @@ No visual layout or VS designer interaction was performed in this maintenance ru
   changing database settings. No existing records were deleted or overwritten.
 - Post-deployment build: **0 warnings / 0 errors**; P0 smoke: **15/15**.
 - Evidence: `tmp/p1-a/execution-20261115-171755/`; detailed commands/results in
-  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md). App still targets `master` until P1-C.
+  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md). At that checkpoint the app targeted `master`.
 
 ### Historical P1-A artifact verification before execution approval
 
@@ -178,7 +178,7 @@ No visual layout or VS designer interaction was performed in this maintenance ru
   Setup commands: [database/README.md](../database/README.md).
 
 The source configuration uses **`.\SQLEXPRESS`**, Windows Integrated Security,
-and the existing **`master`** database. The local SQL service was observed running.
+and the **`ManilaTMO`** database. The local SQL service was observed running.
 P0 executes only `SELECT 1`; it does not execute schema scripts. P1-A adds
 SQL artifacts now applied after separate approval. No SQL services or pre-existing
 database records were changed; scratch fixtures were rolled back.
@@ -208,7 +208,7 @@ query returned 1. These permissions do not replace owner approval to execute SQL
   verified. Deliberately corrupting an existing schema was not tested; the scripts
   retain fail-closed definition checks. P1-B execution and matching reruns are
   verified. Deliberate concurrent writers and forced mid-import interruption were
-  not tested. P1-C remains unauthorized.
+  not tested. P1-C passed on 20 November.
 
 ## Version control and publication
 

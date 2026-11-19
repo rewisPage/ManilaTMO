@@ -1,6 +1,6 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Implemented milestone: Phase P0 only.**
+Event-Driven Programming coursework. **Implemented milestone: Phase P1 complete.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -14,11 +14,11 @@ It shows success or a friendly failure with **Retry** and **Exit**. Retry reload
 configuration and opens a fresh connection. Checks are asynchronous, duplicate
 clicks are disabled, and closing cancels an active check.
 
-P0 uses the existing SQL Server **master** database and executes only `SELECT 1`.
+The application uses the local SQL Server **ManilaTMO** database and executes only `SELECT 1`.
 It does not create or modify a database, tables, users, or records. A successful
 probe confirms connectivity only; it does not prove an application schema exists.
 There is no login, CRUD, ticket entry, report, dashboard, or Activity Log yet.
-**Phase P1 requires the project owner's approval.**
+See [P1 setup and verification](docs/P1_VERIFICATION.md).
 
 ## Structure
 
@@ -39,7 +39,7 @@ docs/                               Original requirements and milestone notes
 
 One application project with separate folders follows the educational option in
 plan section 5.1. Form events call the service; only the data folder executes SQL.
-No database schema or future business models have been scaffolded.
+The ten-table database schema and setup scripts are in database/.
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ No database schema or future business models have been scaffolded.
   [SDK and Visual Studio compatibility table](https://learn.microsoft.com/en-us/dotnet/core/porting/versioning-sdk-msbuild-vs).
 - SQL Server Express or Developer installed locally and running. SSMS is its
   management client, not the SQL Server service.
-- Your Windows user must be permitted to connect to the local instance and `master`.
+- Your Windows user must be permitted to connect to the local instance and `ManilaTMO`.
 - Internet access for the initial NuGet restore. The project pins
   [Microsoft.Data.SqlClient 6.1.7](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.7),
   which supports .NET 8; the application needs no internet after restore.
@@ -63,7 +63,7 @@ No database schema or future business models have been scaffolded.
 4. In Solution Explorer, right-click **ManilaTMO.WinForms** and choose
    **Set as Startup Project**. The smoke-check console is not the application.
 5. Open `src/ManilaTMO.WinForms/appsettings.json`; adjust the local instance if needed.
-   Keep `Database=master` for P0.
+   Keep `Database=ManilaTMO` for P1.
 6. Right-click the solution and select **Restore NuGet Packages**, then
    **Build > Build Solution** (`Ctrl+Shift+B`).
 7. Run using **Debug > Start Without Debugging** (`Ctrl+F5`), or `F5` for debugging.
@@ -90,7 +90,7 @@ It requires the .NET 8 Desktop Runtime when run without the SDK.
 ## Local connection configuration
 
 The committed default uses `Server=.\SQLEXPRESS`, Windows authentication,
-`Database=master`, and a five-second connection timeout. JSON represents a single
+`Database=ManilaTMO`, and a five-second connection timeout. JSON represents a single
 backslash as `\\`. For a default instance use `Server=.`; for LocalDB, if installed,
 use `Server=(localdb)\MSSQLLocalDB` with the same JSON escaping.
 
