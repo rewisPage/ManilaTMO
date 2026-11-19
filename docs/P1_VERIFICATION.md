@@ -54,4 +54,4 @@ and mouse interaction were outside this run. Smoke artifacts are under
 `tmp/smoke-tests/6d33861a94ed4511a32d0fb863cc318b/`.
 
 The next planned phase, P2, covers predefined personnel login and session handling.
-It requires separate approval. The P1-C changes are local for review.
+It requires separate approval. The verified integration was published on [branch P1-C](https://github.com/rewisPage/ManilaTMO/tree/P1-C) in commit `fc53feb`.

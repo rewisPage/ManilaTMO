@@ -212,7 +212,9 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Version control and publication
 
-Git was initialized locally on `main`. Current branch is **`P1-B`**, tracking
+The current branch is [P1-C](https://github.com/rewisPage/ManilaTMO/tree/P1-C), tracking `origin/P1-C`. The published integration commit is [fc53feb](https://github.com/rewisPage/ManilaTMO/commit/fc53feb408bb7a62934b3f5e5395a432be0f9d7f). The two earlier form edits and app icon are still local.
+
+Git was initialized locally on `main`. The previous milestone branch was **`P1-B`**, tracking
 `origin/P1-B`, created from P1-A commit **`7b6ac66`** at the owner's request.
 P1-B implementation commit **`4b51a871a288a79f2b2c37cca77e329789ab252c`** was
 pushed successfully; `git ls-remote` confirmed the matching GitHub branch tip.
@@ -237,7 +239,7 @@ account. The baseline was committed and pushed successfully:
 On 15 November, the requested pre-edit checks showed a clean working tree and
 these two commits: `75e086a` (publication record) and `3d8d410` (P0 baseline).
 At that point the warning fix and its handoff/changelog updates were local and
-uncommitted. The later P1-A commit is the current baseline recorded above.
+uncommitted. P1-A was subsequently published in commit `7b6ac66`.
 
 Never put credentials or tokens in a remote URL or a tracked file.
 

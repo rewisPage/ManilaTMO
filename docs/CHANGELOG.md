@@ -181,3 +181,10 @@ Switched the shipped catalog to ManilaTMO and verified DB_NAME() through the def
 settings provider. Full build passed with four existing designer warnings. All 15
 smoke checks, four rollback cases and both populated databases' acceptance checks
 passed. Commands, SSMS instructions and phase outcomes are in P1_VERIFICATION.md.
+
+## P1-C GitHub publication
+
+Published the seven P1-C implementation and verification files in commit
+`fc53feb` on [branch P1-C](https://github.com/rewisPage/ManilaTMO/tree/P1-C).
+Updated the project handoff, database runbooks and smoke-test instructions to
+reflect the shipped configuration. P2 awaits separate approval.

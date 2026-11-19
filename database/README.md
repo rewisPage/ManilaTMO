@@ -7,7 +7,7 @@ verified reference/demo/account rows.** Do not rerun the empty-scratch P1-A harn
 against these populated databases. Instructions below retain execution gates for
 future runs. See
 [p1-b/README.md](p1-b/README.md) for the verified source, seeds, account tool and
-execution sequence. P1-C application integration remains unauthorized.
+execution sequence. The application now connects to ManilaTMO.
 No script in this directory is run by application startup, build, or
 the existing smoke harness.
 
@@ -217,12 +217,9 @@ its path through `-ScriptDomPath` if the default SSMS 22 path is unavailable. It
 without connecting to SQL Server. Syntax success cannot prove object binding,
 engine execution, constraint behavior, or transaction correctness.
 
-The existing smoke executable checks P0 and only probes `master` with `SELECT 1`.
+The smoke executable checks P0 behavior. Its live check confirms `DB_NAME()` returns `ManilaTMO` and runs the startup probe (`SELECT 1`).
 Its `--sql` flag does not deploy or validate the P1-A schema. A restricted Windows
 authentication environment may fail that check; record both the failed context
 and any authorized retry using normal Windows authentication.
 
-See `docs/P1_A_VERIFICATION.md` for actual commands/results. P1-A can be accepted
-only after authorized SQL execution and verification. Stop afterward for explicit
-P1-B planning/implementation approval. Do not change WinForms configuration to
-`ManilaTMO` before P1-C authorization, and do not commit or push without approval.
+See the [P1-A schema results](../docs/P1_A_VERIFICATION.md) and [final P1 verification](../docs/P1_VERIFICATION.md) for the completed checks and populated-scratch test instructions.

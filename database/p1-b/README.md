@@ -1,9 +1,7 @@
 # P1-B reference data and fictional demonstration setup
 
 **Execution and verification completed on 17 November 2026. Both databases contain
-42,030 rows; matching reruns preserved every stored value and both accounts.** P1-C is not
-authorized. Nothing here is invoked by application startup or a build. Run commands
-from the repository root. The application still connects to `master` for its P0 probe.
+42,030 rows; matching reruns preserved every stored value and both accounts.** Run setup commands from the repository root. The WinForms startup probe connects to `ManilaTMO`.
 
 ## Release and provenance
 
@@ -208,4 +206,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File database/p1-b/Test-SeedR
 
 Do not rerun the P1-A empty-scratch behavioral harness after seeding: its empty
 database precondition no longer holds. Do not clear data to make a test pass.
-Do not change application connection settings or begin P1-C.
+See [final P1 verification](../../docs/P1_VERIFICATION.md) for the application integration results.

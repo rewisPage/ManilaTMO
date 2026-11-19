@@ -14,6 +14,6 @@ To also exercise the real SQL client:
 dotnet run --project tests/ManilaTMO.SmokeTests -- --sql --sql-failure
 ```
 
-`--sql` reads `src/ManilaTMO.WinForms/appsettings.json`, opens the configured local database and executes `SELECT 1`. `--sql-failure` attempts loopback TCP port 1 with a one-second connection timeout and checks that the failure becomes a safe result with a diagnostic log. Neither check changes a database or stops a SQL service.
+`--sql` loads the built `appsettings.json` through the default settings provider, asserts that `DB_NAME()` returns `ManilaTMO`, then runs the production `SELECT 1` probe. `--sql-failure` attempts loopback TCP port 1 with a one-second connection timeout and checks that the failure becomes a safe result with a diagnostic log. Neither check changes a database or stops a SQL service.
 
 Each run prints its actual pass count, exits with code 1 if any check failed, and retains temporary JSON/log files in `tmp/smoke-tests/<run-id>/` for inspection. These checks do not verify the visual appearance or button interaction of the Windows Forms screen; record those separately.
