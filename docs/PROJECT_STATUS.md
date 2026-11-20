@@ -17,7 +17,17 @@ Last updated: **20 November 2026 (Asia/Manila)**.
 - The owner's `pwsh` launch failed before script startup. Use **`powershell.exe`**
   for the interactive helper; Windows PowerShell 5.1 parsing passed. Agent-bundled
   `pwsh` is absent from the owner's normal PATH. No additional installation is needed.
-- **P1-C passed on 20 November.** Startup targets ManilaTMO. The build succeeded, all 15 smoke checks and four populated-scratch cases passed, and both databases passed final verification. See [P1_VERIFICATION.md](P1_VERIFICATION.md). P2 awaits approval.
+- **P1-C passed on 20 November.** Startup targets ManilaTMO. The build succeeded, all 15 smoke checks and four populated-scratch cases passed, and both databases passed final verification. See [P1_VERIFICATION.md](P1_VERIFICATION.md).
+- **P2-A complete, including private owner-password verification.** The owner approved
+  [P2_A_PLAN.md](P2_A_PLAN.md), including rollback-only scratch tests. Build passed
+  with four preserved Designer warnings; authentication checks passed 24/24 offline
+  and 13/13 SQL; P0/P1 regressions and both database verifiers passed. The owner's
+  private checks passed for both `demo.encoder01` / `DEMO-P001 (Amihan Demo)` and
+  `demo.encoder02` / `DEMO-P002 (Habagat Demo)`, including logout, relogin and unchanged
+  account/personnel data; screenshots and saved evidence agree. Actual commands,
+  results and limits: [P2_A_VERIFICATION.md](P2_A_VERIFICATION.md). The owner authorized
+  staging, committing and publishing all reviewed changes on a new `P2-A` checkpoint
+  branch. No P2-B/P2-C work or merge is authorized.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
 - P1-B execution evidence and verification limits are in
@@ -42,8 +52,11 @@ Approved P1-B execution on 17 November populated both databases with **42,030 ro
 each**: 42,010 official barangays (897 Manila), four license types, fictional demo
 records and two securely hashed personnel accounts. Final SQL/CLI checks and
 matching reruns passed without changing existing account hashes or other values.
-Authentication, CRUD, ticket
-entry, reports, dashboard, and detailed Activity Log remain unimplemented.
+P2-A now provides authentication services, compatible password verification and
+in-memory session/logout handling, verified through the console test harness.
+Startup remains the P0 connection checker: Login/Main Forms and navigation await
+P2-B approval. Personnel directory/profile await P2-C; CRUD, ticket entry, reports,
+dashboard and detailed Activity Log remain unimplemented.
 
 ## Application architecture
 
@@ -192,6 +205,9 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Known limitations and unresolved issues
 
+- P2-A private owner-password demonstrations passed for both predefined accounts.
+  Automated authentication and P0/P1 checks passed; no P2-B login/navigation UI exists yet.
+
 - Current success text says "Entering the application...", but no onward screen
   or navigation is implemented. Preserve the existing text during this setup.
 - Screenshot, high-DPI, mouse interaction, and VS 2022 designer checks remain
@@ -212,7 +228,24 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Version control and publication
 
-The current branch is [P1-C](https://github.com/rewisPage/ManilaTMO/tree/P1-C), tracking `origin/P1-C`. The published integration commit is [fc53feb](https://github.com/rewisPage/ManilaTMO/commit/fc53feb408bb7a62934b3f5e5395a432be0f9d7f). The two earlier form edits and app icon are still local.
+The owner authorized a new **`P2-A`** checkpoint branch from `P1-C` at `6656950`,
+including the completed authentication implementation, tests, documentation and
+the previously local Designer/resource/icon files. Publication is in progress.
+The published P1-C integration commit remains [fc53feb](https://github.com/rewisPage/ManilaTMO/commit/fc53feb408bb7a62934b3f5e5395a432be0f9d7f).
+
+The 20 November P2-A planning review confirmed HEAD and the live remote P1-C tip
+both equal `66569507b89c535d901950b6ceb5722b2425ac63`. No P1-C integration changes
+remained uncommitted. Earlier Designer/resource/icon edits were preserved locally.
+The owner's subsequent request to publish all new/edited files on the exact branch
+`P2-A` supersedes the earlier proposal for a separate branding commit and
+`codex/p2-a-authentication` branch. No merge or P2-B work is authorized.
+
+During the earlier planning review, read-only inspection confirmed the live UserAccounts contract and two accounts
+linked to active personnel. Restricted-network Git and sandbox SQL attempts failed;
+read-only retries with normal access succeeded. No hashes/passwords were returned,
+database data changed, or build/tests rerun at that planning stage. The subsequent
+approved implementation and fresh automated verification are recorded in
+[P2_A_VERIFICATION.md](P2_A_VERIFICATION.md).
 
 Git was initialized locally on `main`. The previous milestone branch was **`P1-B`**, tracking
 `origin/P1-B`, created from P1-A commit **`7b6ac66`** at the owner's request.

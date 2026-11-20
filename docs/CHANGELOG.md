@@ -188,3 +188,72 @@ Published the seven P1-C implementation and verification files in commit
 `fc53feb` on [branch P1-C](https://github.com/rewisPage/ManilaTMO/tree/P1-C).
 Updated the project handoff, database runbooks and smoke-test instructions to
 reflect the shipped configuration. P2 awaits separate approval.
+
+## 2026-11-20 - P2-A planning and P1 checkpoint review only
+
+- Confirmed committed P1-C integration at `fc53feb` and matching local/live remote
+  HEAD `6656950`. Earlier user Designer/resource/icon work remains local; all
+  original resource entries are retained. Proposed a separate approved branding
+  checkpoint and `codex/p2-a-authentication` branch; neither was executed.
+- Reviewed both authoritative PDF pages, approved plan, P1 verification, source,
+  schema and tests. Recorded the actual P1-B PBKDF2 format and a compatible
+  authentication/session design in `P2_A_PLAN.md` for owner approval.
+- Read-only SQL inspection confirmed the UserAccounts contract and two accounts
+  linked to active personnel. Initial sandbox Git/SQL checks failed; read-only
+  retries with normal access succeeded. No credential values were printed.
+- Proposed parameterized read-only login, in-memory session/logout, no LastLoginAt
+  update, source-linked P1-B compatibility tests and rollback-only scratch fixtures.
+  No implementation, schema/data changes, build/test run, commit or push occurred.
+  P2-A implementation awaits explicit approval; P2-B/P2-C are not authorized.
+
+## 2026-11-20 - P2-A implementation and automated verification
+
+- Implemented the explicitly approved P2-A services/data/models/infrastructure:
+  async parameterized account/personnel lookup, exact P1-B PBKDF2 verification,
+  safe authentication outcomes and immutable in-memory session identity. Logout,
+  cancellation and overlapping-attempt guards prevent stale session restoration.
+- Preserved the single .NET 8 WinForms architecture, startup/Forms/resources,
+  existing local branding edits, schema, seed data and provisioned credentials.
+  No production writes or LastLoginAt changes. No new dependency or UI/navigation.
+- Extended the existing console harness with actual P1-B source-linked hash
+  compatibility tests, rollback-only SQL fixtures and a private local owner-login
+  mode. Passwords/hashes are omitted from results and diagnostics; private input
+  rejects redirection and command-line credentials.
+- Full build passed with four pre-existing Designer CS8600 warnings / zero errors.
+  Authentication passed **24/24 offline and 13/13 SQL**; P0/P1 smoke **15/15**,
+  setup self-tests **20/20**, populated-scratch regressions **4/4**, dictionary,
+  SQL parsing and both databases' complete SQL/CLI acceptance all passed.
+- Existing account/personnel values, including hashes and timestamps, matched
+  before/after on both databases. Scratch fixtures rolled back without residue;
+  both databases retain 42,030 rows. Only scratch identity counters may advance.
+- Missing scratch-write gate and redirected private login each correctly exited 1.
+  Actual owner-entered predefined-password verification remains pending; provided
+  the hidden local terminal method without requesting credentials in chat.
+- Updated plan, test README, status and `P2_A_VERIFICATION.md` with actual commands,
+  evidence and limits. No commit, branch change, merge or push. P2-B not started.
+
+## 2026-11-20 - P2-A private demonstration passed; phase complete
+
+- Owner ran `--auth-private` locally with hidden password entry. The screenshot
+  shows `demo.encoder01` authenticated as `DEMO-P001 (Amihan Demo)` and a PASS for
+  login, identity, logout, relogin and unchanged account/personnel data.
+- Read the saved credential-free evidence at
+  `tmp/authentication-tests/7e0d3682115e462da75a12b9ddfa9d3a/private-result.txt`;
+  it agrees with the screenshot. No numeric shell exit code was displayed.
+- Marked P2-A complete in verification, plan and status; updated test instructions.
+  The second account's private password was not separately demonstrated.
+  This follow-up changed documentation only; no rebuild, test rerun, SQL command,
+  account reset, commit or push. P2-B remains unstarted and requires approval.
+
+## 2026-11-20 - Second P2-A account verified; checkpoint publication approved
+
+- Owner repeated `--auth-private` for `demo.encoder02`, authenticated as
+  `DEMO-P002 (Habagat Demo)`. Screenshot and saved private-result.txt both report
+  PASS for login, identity, logout, relogin and unchanged account/personnel data.
+  Both predefined accounts now have actual private password verification.
+- Updated verification, project status, plan and test README. No implementation
+  or database changes; the successful existing build/regressions still apply.
+- Owner explicitly authorized staging/committing all new and edited files and
+  publishing to GitHub on a new branch named `P2-A`, including the preserved
+  Designer/resource/icon changes. Confirmed branch absence locally/remotely and
+  the existing `rewisPage/ManilaTMO` origin. P2-B remains unauthorized and unstarted.

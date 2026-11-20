@@ -17,6 +17,9 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         string repository = FindRepository();
+        if (args.Any(argument => argument.StartsWith("--auth", StringComparison.Ordinal)
+            || argument == "--allow-scratch-writes"))
+            return await AuthenticationTests.RunAsync(args, repository);
         string runDirectory = Path.Combine(repository, "tmp", "smoke-tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(runDirectory);
         var checks = new List<(string Name, Func<Task> Run)>();
