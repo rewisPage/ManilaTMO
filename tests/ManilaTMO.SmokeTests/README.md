@@ -71,3 +71,27 @@ as successful password authentication. On 20 November 2026, the owner completed 
 check for both `demo.encoder01` / `DEMO-P001 (Amihan Demo)` and `demo.encoder02` /
 `DEMO-P002 (Habagat Demo)`. Screenshots and saved PASS evidence for both are
 recorded in `docs/P2_A_VERIFICATION.md`.
+
+## P2-B interface and navigation checks
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --ui
+```
+
+Runs 12 groups on a real STA WinForms message loop with synthetic in-memory
+credentials and fake SQL probes/repositories; it performs no database operations.
+Checks include connection failure/Retry, empty/incorrect/valid login, identity,
+logout/relogin, session invalidation, pending-operation cancellation, unauthenticated
+Main rejection, repeated disposal and process exit from all three screens. The
+runner opens temporary test windows and closes them; three child processes use
+the internal `--ui-exit-probe` mode and must exit within 20 seconds.
+
+Safe results/diagnostics and Login/Main default/minimum PNGs are saved under ignored
+`tmp/p2-b/<run-id>/`. The initial Retry test timing failure and final 12/12 pass are
+recorded in `docs/P2_B_VERIFICATION.md`. Existing P0/P1 and P2-A modes are unchanged.
+
+Manual checks: open both new forms in Visual Studio Designer; verify the named
+poster PictureBoxes can accept images; run the app and privately exercise wrong
+and valid credentials, identity, logout/relogin, keyboard traversal, resize and
+exit. Never share passwords. The owner confirmed all three forms working on
+20 November; other DPI/monitor and screen-reader cases remain unverified.

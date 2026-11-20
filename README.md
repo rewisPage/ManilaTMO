@@ -1,6 +1,6 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Implemented milestone: Phase P1 complete.**
+Event-Driven Programming coursework. **Implemented milestone: Phase P2-B complete.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -10,15 +10,20 @@ The professor's [case study](docs/Case_Study_7.pdf) defines the course requireme
 ## What runs now
 
 A C# .NET 8 Windows Forms window checks the local SQL Server connection at startup.
-It shows success or a friendly failure with **Retry** and **Exit**. Retry reloads the
+Success opens the personnel Login form; failure offers **Retry** and **Exit**. Retry reloads the
 configuration and opens a fresh connection. Checks are asynchronous, duplicate
 clicks are disabled, and closing cancels an active check.
 
-The application uses the local SQL Server **ManilaTMO** database and executes only `SELECT 1`.
-It does not create or modify a database, tables, users, or records. A successful
-probe confirms connectivity only; it does not prove an application schema exists.
-There is no login, CRUD, ticket entry, report, dashboard, or Activity Log yet.
-See [P1 setup and verification](docs/P1_VERIFICATION.md).
+Predefined personnel log in using the existing P1-B passwords; Main displays their
+identity. Logout clears session and returns to an empty Login; closing exits cleanly.
+Login/Main reserve editable PictureBoxes for future poster artwork. Future module
+navigation is disabled until its phase is approved.
+
+The application reads the local SQL Server **ManilaTMO** database for connectivity
+and account/personnel authentication. It does not create or modify records or
+passwords. Personnel directory/profile, CRUD, ticket entry, reports, dashboard and
+Activity Log are not implemented. See [P1 setup](docs/P1_VERIFICATION.md),
+[P2-A verification](docs/P2_A_VERIFICATION.md) and [P2-B verification](docs/P2_B_VERIFICATION.md).
 
 ## Structure
 
@@ -28,12 +33,12 @@ src/ManilaTMO.WinForms/
   Program.cs                        Startup, composition, exception handlers
   Forms/                            Windows Forms controls and events
   Services/                         Application workflow and safe results
-  Data/                             SQL connection/probe abstraction
-  Models/                           Result models; future entities belong here
+  Data/                             SQL probe and account/personnel reads
+  Models/                           Results and authenticated identity
   Configuration/                    JSON settings loading and validation
   Infrastructure/                   Technical exception logging
   appsettings.json
-tests/ManilaTMO.SmokeTests/           Executable P0 behavior checks
+tests/ManilaTMO.SmokeTests/           P0/P1, authentication and UI lifecycle checks
 docs/                               Original requirements and milestone notes
 ```
 
@@ -67,9 +72,15 @@ The ten-table database schema and setup scripts are in database/.
 6. Right-click the solution and select **Restore NuGet Packages**, then
    **Build > Build Solution** (`Ctrl+Shift+B`).
 7. Run using **Debug > Start Without Debugging** (`Ctrl+F5`), or `F5` for debugging.
-   The connection window should show success. If it fails, follow the guidance and Retry.
-8. To view the form layout, right-click `Forms/ConnectionCheckForm.cs` and choose
+   Connection success opens Login; use a predefined username and its privately
+   provisioned password. If connection fails, follow the guidance and Retry.
+8. To edit layouts, right-click `Forms/ConnectionCheckForm.cs`, `LoginForm.cs` or `MainForm.cs` and choose
    **View Designer**. The parameterless constructor performs no database work.
+
+For future poster assets, select `loginPosterPictureBox`, `mainBannerPictureBox`
+or `mainPosterPictureBox` in Designer and assign its Image resource. Keep SizeMode
+as Zoom to preserve image proportions. See the P2-B verification report for layout
+locations and suggested artwork proportions; existing logo/icon assets are retained.
 
 The repository uses a conventional `.sln`, C# 12 and `net8.0-windows`, with no SDK-10
 pin. The verification machine has SDK 10 and VS 2026, not VS 2022; consult the

@@ -27,7 +27,13 @@ Last updated: **20 November 2026 (Asia/Manila)**.
   account/personnel data; screenshots and saved evidence agree. Actual commands,
   results and limits: [P2_A_VERIFICATION.md](P2_A_VERIFICATION.md). The owner authorized
   staging, committing and publishing all reviewed changes on a new `P2-A` checkpoint
-  branch. No P2-B/P2-C work or merge is authorized.
+  branch. This publication is complete; see the Git record below.
+- **P2-B complete.** Login/Main interfaces, startup/navigation/logout and three
+  Designer-editable poster/banner PictureBoxes are implemented. Full build passed
+  with four existing warnings; UI checks passed 12/12, authentication 24/24 and
+  P0/P1 smoke 15/15. Owner confirmed all three forms work well after the manual
+  Designer/runtime checklist. See [P2_B_VERIFICATION.md](P2_B_VERIFICATION.md).
+  The owner authorized publication on new checkpoint branch P2-B. P2-C and merging remain unauthorized.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
 - P1-B execution evidence and verification limits are in
@@ -54,8 +60,10 @@ records and two securely hashed personnel accounts. Final SQL/CLI checks and
 matching reruns passed without changing existing account hashes or other values.
 P2-A now provides authentication services, compatible password verification and
 in-memory session/logout handling, verified through the console test harness.
-Startup remains the P0 connection checker: Login/Main Forms and navigation await
-P2-B approval. Personnel directory/profile await P2-C; CRUD, ticket entry, reports,
+Startup now runs the P0 connection checker, then Login and an authenticated Main
+shell. Logout clears the session and disposes Main before returning to a fresh Login.
+Both new forms reserve poster/banner PictureBoxes for future artwork. Personnel
+directory/profile await P2-C; CRUD, ticket entry, reports,
 dashboard and detailed Activity Log remain unimplemented.
 
 ## Application architecture
@@ -206,10 +214,11 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 ## Known limitations and unresolved issues
 
 - P2-A private owner-password demonstrations passed for both predefined accounts.
-  Automated authentication and P0/P1 checks passed; no P2-B login/navigation UI exists yet.
+  P2-B automated UI/authentication/P0-P1 checks and the owner's three-form review
+  passed. Other display DPI settings and screen-reader behavior remain unverified.
 
-- Current success text says "Entering the application...", but no onward screen
-  or navigation is implemented. Preserve the existing text during this setup.
+- Connection success now proceeds to Login; the existing checker text/layout and
+  Retry/Exit behavior are preserved.
 - Screenshot, high-DPI, mouse interaction, and VS 2022 designer checks remain
   unverified. The setup smoke run did not verify visual layout or interact with
   the displayed application. The prior accessibility checks are historical.
@@ -228,7 +237,7 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Version control and publication
 
-The current branch is [P2-A](https://github.com/rewisPage/ManilaTMO/tree/P2-A),
+The previous checkpoint branch is [P2-A](https://github.com/rewisPage/ManilaTMO/tree/P2-A),
 tracking `origin/P2-A`. The owner-approved 21-file checkpoint was committed and
 published as [554c62a](https://github.com/rewisPage/ManilaTMO/commit/554c62a88e442b10184a2e080e5c92141d436b23),
 from `P1-C` at `6656950`. It includes authentication implementation, tests,
@@ -243,7 +252,8 @@ both equal `66569507b89c535d901950b6ceb5722b2425ac63`. No P1-C integration chang
 remained uncommitted. Earlier Designer/resource/icon edits were preserved locally.
 The owner's subsequent request to publish all new/edited files on the exact branch
 `P2-A` supersedes the earlier proposal for a separate branding commit and
-`codex/p2-a-authentication` branch. No merge or P2-B work is authorized.
+`codex/p2-a-authentication` branch. P2-B was subsequently approved and is now
+approved for publication on the new P2-B checkpoint branch; no merge is authorized.
 
 During the earlier planning review, read-only inspection confirmed the live UserAccounts contract and two accounts
 linked to active personnel. Restricted-network Git and sandbox SQL attempts failed;
@@ -314,3 +324,10 @@ the approved instructions, handoff, ignore rules, and changelog were edited.
   inspect the working tree and confirm the explicitly authorized phase.
   Finish that phase's checks, update this handoff and [CHANGELOG.md](CHANGELOG.md)
   with actual outcomes and open issues, and stop before the next phase.
+
+## P2-B publication checkpoint
+
+Owner approved staging all new/edited files and publishing on P2-B. Included the
+new ManilaTMO-Login-Image.jfif and owner Login Designer/resource edits unchanged.
+Fresh full build passed with seven CS8600 warnings (four checker, three Login),
+zero errors. Publication results are recorded below after execution. P2-C is not started.

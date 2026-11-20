@@ -12,6 +12,8 @@ public partial class ConnectionCheckForm : Form
     private bool _closing;
     private bool _lifetimeDisposed;
 
+    public event EventHandler? ConnectionSucceeded;
+
     // The parameterless constructor allows the Visual Studio Forms Designer to open this form.
     public ConnectionCheckForm()
     {
@@ -63,6 +65,8 @@ public partial class ConnectionCheckForm : Form
             retryButton.Text = result.IsConnected ? "Check &again" : "&Retry";
             if (!result.LogWritten)
                 statusLabel.Text += "\nThe diagnostic log could not be written. Check local folder permissions.";
+            if (result.IsConnected)
+                ConnectionSucceeded?.Invoke(this, EventArgs.Empty);
         }
         catch (OperationCanceledException) when (_closing)
         {

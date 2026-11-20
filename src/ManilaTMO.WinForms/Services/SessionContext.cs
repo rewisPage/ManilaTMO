@@ -9,20 +9,25 @@ public sealed class SessionContext
     private long _generation;
     private bool _attemptActive;
 
+    public event EventHandler? SessionEnded;
+
     public AuthenticatedSession? Current { get { lock (_gate) return _current; } }
     public bool IsAuthenticated => Current is not null;
 
     internal bool TryBeginAttempt(out long generation)
     {
+        bool ended;
         lock (_gate)
         {
             generation = _generation;
             if (_attemptActive) return false;
+            ended = _current is not null;
             _current = null;
             generation = ++_generation;
             _attemptActive = true;
-            return true;
         }
+        if (ended) SessionEnded?.Invoke(this, EventArgs.Empty);
+        return true;
     }
 
     internal bool TryEstablish(long generation, AuthenticatedSession session, CancellationToken cancellationToken)
@@ -40,10 +45,13 @@ public sealed class SessionContext
 
     internal void Clear()
     {
+        bool ended;
         lock (_gate)
         {
+            ended = _current is not null;
             _current = null;
             ++_generation; // A pending SQL/PBKDF2 operation must not restore the session.
         }
+        if (ended) SessionEnded?.Invoke(this, EventArgs.Empty);
     }
 }

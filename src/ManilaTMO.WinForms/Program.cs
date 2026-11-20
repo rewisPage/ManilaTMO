@@ -34,7 +34,11 @@ internal static class Program
             ApplicationConfiguration.Initialize();
             var service = new ConnectionCheckService(
                 new ConnectionSettingsProvider(), new SqlServerConnectionProbe(), logger);
-            Application.Run(new ConnectionCheckForm(service, logger));
+            var session = new SessionContext();
+            var authentication = new AuthenticationService(new SqlAuthenticationRepository(new()),
+                new Pbkdf2PasswordVerifier(), session, logger);
+            using var context = new ManilaApplicationContext(service, authentication, session, logger);
+            Application.Run(context);
         }
         catch (Exception exception)
         {

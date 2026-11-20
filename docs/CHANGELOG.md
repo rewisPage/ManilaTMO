@@ -268,3 +268,34 @@ reflect the shipped configuration. P2 awaits separate approval.
   the local checkpoint hash, and the working tree was clean afterward.
 - Recorded publication in this follow-up documentation commit. No implementation
   changes, database operations, additional test runs, merge or P2-B work occurred.
+
+## 2026-11-20 - P2-B Login, navigation and poster placeholders complete
+
+- Reviewed the original pasted P2-B requirements and implemented after the owner's
+  explicit execution approval. Added Designer-compatible Login/Main forms using
+  the existing logo/icon, plus one Login poster, one Main banner and one Main poster
+  PictureBox. Images remain empty and editable with Zoom sizing and responsive layout.
+- Added ApplicationContext navigation: checker -> Login -> Main; logout/session
+  invalidation disposes Main and returns to a fresh Login. Close cancels pending
+  work, clears session and exits. Preserved checker layout/resources/Retry/Exit,
+  P2-A authentication and read-only database behavior; later navigation stays disabled.
+- Full build passed with four preserved CS8600 warnings / zero errors. Corrected
+  two new Designer CS0649 warnings from the initial build. Initial UI run passed
+  11/12 due to an early test assertion before Shown; fixed the test wait. Final UI
+  run passed 12/12, including all three process-exit cases. Authentication passed
+  24/24 and existing P0/P1 SQL smoke passed 15/15.
+- Reviewed default/minimum form images and improved disabled-navigation contrast.
+  Owner answered the Visual Studio Designer/runtime checklist with "All 3 form is
+  working well." Captures, commands, failure history and limits are documented in
+  P2_B_VERIFICATION.md. Updated root/test READMEs, status and execution plan.
+- No database writes/schema changes, asset replacement, new package, commit, branch
+  change, push or merge. P2-C remains unstarted and requires explicit approval.
+
+## 2026-11-20 - P2-B publication approved
+
+- Owner authorized the exact new checkpoint branch P2-B and all new/edited files.
+- Preserved the new Login JFIF artwork and owner Designer/resource changes, including
+  StretchImage. Updated UI assertions to permit assigned artwork/sizing.
+- Full build passed with seven existing/user Designer CS8600 warnings and zero
+  errors; incremental test rebuild passed. No P2-C work or database operations.
+- Publication UI rerun passed 12/12 with owner artwork retained.

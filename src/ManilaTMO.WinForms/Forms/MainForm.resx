@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="logoPictureBox.Image" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>../../../assets/ManilaTMO-Logo.png;System.Drawing.Bitmap, System.Drawing.Common</value></data>
+  <data name="$this.Icon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>../../../assets/ManilaTMO-App-Icon.ico;System.Drawing.Icon, System.Drawing.Common</value></data>
+</root>
