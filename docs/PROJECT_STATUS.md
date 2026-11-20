@@ -228,9 +228,14 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Version control and publication
 
-The owner authorized a new **`P2-A`** checkpoint branch from `P1-C` at `6656950`,
-including the completed authentication implementation, tests, documentation and
-the previously local Designer/resource/icon files. Publication is in progress.
+The current branch is [P2-A](https://github.com/rewisPage/ManilaTMO/tree/P2-A),
+tracking `origin/P2-A`. The owner-approved 21-file checkpoint was committed and
+published as [554c62a](https://github.com/rewisPage/ManilaTMO/commit/554c62a88e442b10184a2e080e5c92141d436b23),
+from `P1-C` at `6656950`. It includes authentication implementation, tests,
+documentation and the previously local Designer/resource/icon files.
+`git push --set-upstream origin P2-A` succeeded and `git ls-remote` confirmed the
+matching remote hash. This publication record is saved in a follow-up documentation
+commit; use `git log -2 --oneline` and `git status --short --branch` for current HEAD.
 The published P1-C integration commit remains [fc53feb](https://github.com/rewisPage/ManilaTMO/commit/fc53feb408bb7a62934b3f5e5395a432be0f9d7f).
 
 The 20 November P2-A planning review confirmed HEAD and the live remote P1-C tip

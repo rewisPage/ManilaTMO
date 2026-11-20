@@ -174,6 +174,23 @@ changes and cross-process login enforcement are not part of this phase.
 The owner authorized publication on the exact new branch `P2-A`, starting from
 `P1-C` at `6656950`, with all reviewed implementation/test/documentation changes
 and the previously local Designer/resource/icon files. Local and remote checks
-confirmed that `P2-A` did not already exist. Publication is in progress; record
-actual commit/push results after execution. No merge is authorized.
+confirmed that `P2-A` did not already exist. Publication completed successfully:
+
+- `git switch -c P2-A`: exit 0.
+- Explicit `git add -- <21 reviewed paths>`: exit 0. Included P2-A implementation,
+  tests, documentation and the preserved branding files; no ignored test evidence,
+  generated output or database files were staged.
+- `git diff --cached --check`: exit 0. Staged-content review found no stored
+  credential hashes; protected-file comparison found no unexpected changes.
+- `git check-ignore` confirmed the second private-result.txt remains ignored.
+- `git commit -m "Complete P2-A authentication and session management checkpoint"`:
+  exit 0, **554c62a88e442b10184a2e080e5c92141d436b23**, 21 files.
+- `git push --set-upstream origin P2-A`: exit 0; created the remote branch and
+  established tracking. `git ls-remote --heads origin refs/heads/P2-A` returned the
+  exact local commit hash. `git status --short --branch` then showed a clean tree.
+
+This publication record is saved in a follow-up documentation commit on `P2-A`.
+No source changed or build/test/SQL run was repeated during publication; prior
+successful implementation checks and both owner-run demonstrations remain the
+applicable evidence. No merge was performed or authorized.
 **Stop here. Do not begin P2-B planning or implementation without explicit approval.**

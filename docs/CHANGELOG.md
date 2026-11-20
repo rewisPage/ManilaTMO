@@ -257,3 +257,14 @@ reflect the shipped configuration. P2 awaits separate approval.
   publishing to GitHub on a new branch named `P2-A`, including the preserved
   Designer/resource/icon changes. Confirmed branch absence locally/remotely and
   the existing `rewisPage/ManilaTMO` origin. P2-B remains unauthorized and unstarted.
+
+## 2026-11-20 - P2-A checkpoint published to GitHub
+
+- Created owner-requested branch `P2-A` from `6656950` and committed the 21 reviewed
+  files as `554c62a88e442b10184a2e080e5c92141d436b23`, including the existing branding
+  edits and app icon. Staged whitespace, scope and stored-hash checks passed;
+  private test evidence/build output remained excluded.
+- `git push --set-upstream origin P2-A` succeeded. Live `git ls-remote` matched
+  the local checkpoint hash, and the working tree was clean afterward.
+- Recorded publication in this follow-up documentation commit. No implementation
+  changes, database operations, additional test runs, merge or P2-B work occurred.
