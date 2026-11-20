@@ -299,3 +299,11 @@ reflect the shipped configuration. P2 awaits separate approval.
 - Full build passed with seven existing/user Designer CS8600 warnings and zero
   errors; incremental test rebuild passed. No P2-C work or database operations.
 - Publication UI rerun passed 12/12 with owner artwork retained.
+
+## P2-B published checkpoint
+
+Created P2-B from 9dc48b1, staged 19 reviewed files, and committed as 08b918a.
+Staged whitespace check passed after whitespace-only cleanup.
+`git push --set-upstream origin P2-B` succeeded and established remote tracking.
+This publication record is saved in a follow-up documentation commit.
+No database operations, merge or P2-C work occurred.

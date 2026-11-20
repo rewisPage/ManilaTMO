@@ -330,4 +330,6 @@ the approved instructions, handoff, ignore rules, and changelog were edited.
 Owner approved staging all new/edited files and publishing on P2-B. Included the
 new ManilaTMO-Login-Image.jfif and owner Login Designer/resource edits unchanged.
 Fresh full build passed with seven CS8600 warnings (four checker, three Login),
-zero errors. Publication results are recorded below after execution. P2-C is not started.
+zero errors. Checkpoint 08b918a (19 files) was committed and pushed successfully to P2-B,
+tracking origin/P2-B. This record is saved in a follow-up documentation commit.
+P2-C is not started.

@@ -138,3 +138,11 @@ with zero emitted warnings/errors; it does not supersede the full-build warning 
 
 Staged whitespace check initially flagged Designer-generated trailing spaces and
 a test-file blank EOF line; normalized whitespace only, preserving layout/code.
+
+## P2-B published checkpoint
+
+Created P2-B from 9dc48b1, staged 19 reviewed files, and committed as 08b918a.
+Staged whitespace check passed after whitespace-only cleanup.
+`git push --set-upstream origin P2-B` succeeded and established remote tracking.
+This publication record is saved in a follow-up documentation commit.
+No database operations, merge or P2-C work occurred.
