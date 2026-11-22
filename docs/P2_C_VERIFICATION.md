@@ -163,3 +163,14 @@ unused directory-column fields in current Designer output).
 `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-ui`
 passed 8/8; evidence: `tmp/p2-c/4d7e69ffc53e4ebfba96709d5be04177/`.
 The earlier seven-warning result is historical; this is the current build result.
+
+
+## 2026-11-22 - P2-C GitHub publication completed
+
+Owner explicitly approved pushing P2-C. `git push --set-upstream origin P2-C`
+succeeded for checkpoint `80cf8da88c50cddb991ac46d263fd726449e19c6`.
+`git ls-remote origin refs/heads/P2-C` matched local HEAD; the clean local branch
+tracks origin/P2-C at https://github.com/rewisPage/ManilaTMO.
+This publication record is saved in a follow-up documentation commit. Earlier
+local-only/push-unauthorized statements describe the state before this approval.
+No application changes, test reruns, database operations, merge or P3 work occurred.
