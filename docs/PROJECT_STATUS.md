@@ -1,11 +1,23 @@
 # Manila-TMO project status
 
-Last updated: **20 November 2026 (Asia/Manila)**.
+Last updated: **22 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **P2-C complete after explicit plan approval on 21 November.** Personnel
+  directory/search, restricted My Profile editing, nationwide address selection
+  and Main child navigation are implemented. Full build passed with seven existing
+  Designer warnings; personnel checks passed 15/15 service, 14/14 SQL and 8/8 UI.
+  All applicable P0/P1/P2 regressions and both database verifiers passed. The owner
+  confirmed opening/checking both new forms and that they work. This is overall
+  confirmation, not a separate result for every manual checklist item.
+  See [P2_C_VERIFICATION.md](P2_C_VERIFICATION.md)
+  and [P2_VERIFICATION.md](P2_VERIFICATION.md) for commands, failures and limits.
+  Owner authorized staging and committing the checkpoint on new branch P2-C on
+  22 November. No push, merge or P3 authorization was given.
+
 - **Phase P0 remains complete**, with the verification limitations below.
-  Current user designer edits produce four CS8600 warnings; P1-B preserves those edits.
+  Current Designer baseline has seven CS8600 warnings (four checker, three Login).
 - **P1-A artifact implementation is authorized.** The owner approved the reviewed
   schema plan and requested SQL scripts, verification scripts, and documentation.
 - **P1-A execution was explicitly approved and completed.** Both named databases
@@ -33,7 +45,8 @@ Last updated: **20 November 2026 (Asia/Manila)**.
   with four existing warnings; UI checks passed 12/12, authentication 24/24 and
   P0/P1 smoke 15/15. Owner confirmed all three forms work well after the manual
   Designer/runtime checklist. See [P2_B_VERIFICATION.md](P2_B_VERIFICATION.md).
-  The owner authorized publication on new checkpoint branch P2-B. P2-C and merging remain unauthorized.
+  The owner authorized publication on checkpoint branch P2-B; that publication is complete.
+  P2-C was subsequently approved as recorded above. Merging remains unauthorized.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
 - P1-B execution evidence and verification limits are in
@@ -62,9 +75,11 @@ P2-A now provides authentication services, compatible password verification and
 in-memory session/logout handling, verified through the console test harness.
 Startup now runs the P0 connection checker, then Login and an authenticated Main
 shell. Logout clears the session and disposes Main before returning to a fresh Login.
-Both new forms reserve poster/banner PictureBoxes for future artwork. Personnel
-directory/profile await P2-C; CRUD, ticket entry, reports,
-dashboard and detailed Activity Log remain unimplemented.
+Login retains owner artwork and Main reserves poster/banner PictureBoxes for future
+artwork. Main now opens the read-only personnel directory and restricted own-profile
+editor. Profile saves update only allowed contact/address fields and UpdatedAt;
+session end closes child windows. Other CRUD, ticket entry, reports, dashboard and
+detailed Activity Log remain unimplemented.
 
 ## Application architecture
 
@@ -332,4 +347,24 @@ new ManilaTMO-Login-Image.jfif and owner Login Designer/resource edits unchanged
 Fresh full build passed with seven CS8600 warnings (four checker, three Login),
 zero errors. Checkpoint 08b918a (19 files) was committed and pushed successfully to P2-B,
 tracking origin/P2-B. This record is saved in a follow-up documentation commit.
-P2-C is not started.
+P2-C implementation was subsequently approved and remains local, with automated
+verification passed and owner confirmation that both new forms work recorded.
+
+
+## 2026-11-22 - P2-C local checkpoint
+
+Owner authorized a new local P2-C checkpoint branch from P2-B at 7973afc,
+including all reviewed added/edited implementation, test and documentation files.
+The checkpoint commit is titled `Complete P2-C personnel checkpoint`.
+Git inspection found only the expected P2-C changes; whitespace checks passed.
+Owner Designer output is preserved; staged checking found trailing whitespace,
+which was normalized without changing form behavior. A fresh build and personnel
+UI check were run for checkpoint verification; no SQL operations were performed.
+Ignored evidence/build output is excluded. No push, merge or P3 work is included.
+
+Checkpoint checks: `dotnet build ManilaTMO.sln --no-restore -c Debug` passed
+with zero errors and 17 warnings (seven CS8600 resource casts and ten CS0414
+unused directory-column fields in current Designer output).
+`dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-ui`
+passed 8/8; evidence: `tmp/p2-c/4d7e69ffc53e4ebfba96709d5be04177/`.
+The earlier seven-warning result is historical; this is the current build result.

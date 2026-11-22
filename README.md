@@ -1,6 +1,7 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Implemented milestone: Phase P2-B complete.**
+Event-Driven Programming coursework. **Phase P2 complete: automated checks passed
+and the owner confirmed both new P2-C forms are working.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -16,14 +17,23 @@ clicks are disabled, and closing cancels an active check.
 
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
-Login/Main reserve editable PictureBoxes for future poster artwork. Future module
-navigation is disabled until its phase is approved.
+Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
+Agency Personnel and My Profile are available from Main. Other module navigation
+is disabled until its phase is approved.
 
-The application reads the local SQL Server **ManilaTMO** database for connectivity
-and account/personnel authentication. It does not create or modify records or
-passwords. Personnel directory/profile, CRUD, ticket entry, reports, dashboard and
-Activity Log are not implemented. See [P1 setup](docs/P1_VERIFICATION.md),
-[P2-A verification](docs/P2_A_VERIFICATION.md) and [P2-B verification](docs/P2_B_VERIFICATION.md).
+The read-only directory searches actual personnel by exact Personnel ID Number or
+partial Last Name. Empty search/Show all displays all personnel, including inactive
+records. My Profile shows the signed-in identity and permits only that person's
+contact/address edits. Select Region, City/Municipality and Barangay from the local
+nationwide geography; supply a four-digit ZIP. Save validates fields and detects
+concurrent edits; Reload discards unsaved changes after confirmation. Logout closes
+both windows. Failed or interrupted saves require reloading to check stored values.
+
+The application uses the local SQL Server **ManilaTMO** database. Profile saves
+update allowed fields and UpdatedAt; account identity/passwords and other personnel
+cannot be edited. There is no registration or account administration. Other CRUD,
+ticket entry, reports, dashboard and Activity Log are not implemented. See
+[P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
 
 ## Structure
 
@@ -33,7 +43,7 @@ src/ManilaTMO.WinForms/
   Program.cs                        Startup, composition, exception handlers
   Forms/                            Windows Forms controls and events
   Services/                         Application workflow and safe results
-  Data/                             SQL probe and account/personnel reads
+  Data/                             SQL probe, account/personnel reads, own-profile saves
   Models/                           Results and authenticated identity
   Configuration/                    JSON settings loading and validation
   Infrastructure/                   Technical exception logging

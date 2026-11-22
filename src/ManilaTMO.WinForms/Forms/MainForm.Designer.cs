@@ -153,11 +153,13 @@ partial class MainForm
         personnelButton.Text = "Agency Personnel";
         personnelButton.Dock = DockStyle.Fill;
         personnelButton.Enabled = false;
+        personnelButton.Click += personnelButton_Click;
         personnelButton.BackColor = Color.FromArgb(235, 240, 245);
         profileButton.Name = "profileButton";
         profileButton.Text = "My Profile";
         profileButton.Dock = DockStyle.Fill;
         profileButton.Enabled = false;
+        profileButton.Click += profileButton_Click;
         profileButton.BackColor = Color.FromArgb(235, 240, 245);
         ticketsButton.Name = "ticketsButton";
         ticketsButton.Text = "Driver Violations";

@@ -307,3 +307,77 @@ Staged whitespace check passed after whitespace-only cleanup.
 `git push --set-upstream origin P2-B` succeeded and established remote tracking.
 This publication record is saved in a follow-up documentation commit.
 No database operations, merge or P2-C work occurred.
+
+## 2026-11-21 - P2-C plan prepared for review
+
+- Owner clarified "Prepare the plan first." Added P2_C_PLAN.md covering the
+  read-only personnel directory, mandatory number/last-name searches, own-profile
+  contact/address edits, session-derived identity, nationwide geography, concurrent
+  edit handling, affected files and rollback-only scratch verification.
+- Reviewed original pasted requirements, authoritative case-study text, approved
+  plan, P2-B evidence and current code/schema. Preserve owner artwork and Main
+  poster placeholders. Updated project status; original planning files unchanged.
+- Git inspection found a clean P2-B baseline at 7973afc. PDF text output initially
+  failed with CP1252 UnicodeEncodeError; UTF-8 retry succeeded. This was a reading
+  issue, not an application failure. No build/tests were run for planning-only work.
+- No application/schema/data changes, SQL operations, staging, commit, push or
+  branch change. Implementation awaits plan approval; no P3 work is authorized.
+
+## 2026-11-21 - P2-C implemented after plan approval
+
+- Owner explicitly approved implementing P2_C_PLAN. Added the read-only personnel
+  directory with exact personnel-number and literal partial-surname searches;
+  added My Profile with immutable identity and restricted contact/address edits.
+  Nationwide cascading geography uses existing local rows. No new schema/packages.
+- Added session-bound personnel service, parameterized repositories, typed models,
+  optimistic original-value save checks, safe error/cancellation handling and
+  Main navigation/owned-window cleanup. Preserved owner artwork, checker/Login
+  Designer resources, Main poster placeholders and original planning/SQL files.
+- Added personnel modes to the existing smoke harness. Final results: service
+  15/15, SQL 14/14, UI 8/8; authentication regressions 24/24 offline and 13/13 SQL;
+  P2-B UI 12/12; P0/P1 smoke 15/15. Full build passed with seven baseline Designer
+  CS8600 warnings / zero errors. Schema dictionary, SQL syntax, setup self-tests
+  20/20, populated-scratch 4/4 and both database verifiers passed.
+- Initial tests found an unbound-window close issue (7/8 UI), minimum-layout label
+  clipping and missing composed-SQL whitespace (8/13 SQL); corrected and reran.
+  Initial sandbox SQL connection failed before tests (SQL 20); normal Windows
+  authentication succeeded. Fixed the one new nullable warning from the initial
+  eight-warning build. All failures and evidence remain in P2_C_VERIFICATION.md.
+- SQL fixture writes were restricted to new rollback-only scratch rows. Both
+  databases retain all existing personnel/account values; both full verifiers
+  confirm 42,030 rows and unchanged schema/seed data. No application writes,
+  provisioning, password changes or account-management UI.
+- Updated plan/status/readmes; created P2_C_VERIFICATION and consolidated
+  P2_VERIFICATION. Reviewed synthetic default/minimum screenshots. Owner Designer/
+  real-account runtime confirmation is requested and pending. No staging, commit,
+  push, merge or branch change; P3 remains unauthorized.
+
+## 2026-11-21 - P2-C owner form confirmation recorded
+
+- Owner reported: "I opened both new forms on and checked it, It is working".
+  Recorded overall confirmation of both forms without claiming individual results
+  for every manual checklist item. P2-C and consolidated P2 are now marked complete.
+- Updated status, P2-C plan/verification, consolidated P2 verification and both
+  READMEs. Retained automated results and detailed manual verification limits.
+- Documentation only: `git diff --check` passed; no code/data changes, new build,
+  test runs, staging, commit, push or branch change. Publication requires separate
+  approval and P3 remains unauthorized.
+
+
+## 2026-11-22 - P2-C local checkpoint
+
+Owner authorized a new local P2-C checkpoint branch from P2-B at 7973afc,
+including all reviewed added/edited implementation, test and documentation files.
+The checkpoint commit is titled `Complete P2-C personnel checkpoint`.
+Git inspection found only the expected P2-C changes; whitespace checks passed.
+Owner Designer output is preserved; staged checking found trailing whitespace,
+which was normalized without changing form behavior. A fresh build and personnel
+UI check were run for checkpoint verification; no SQL operations were performed.
+Ignored evidence/build output is excluded. No push, merge or P3 work is included.
+
+Checkpoint checks: `dotnet build ManilaTMO.sln --no-restore -c Debug` passed
+with zero errors and 17 warnings (seven CS8600 resource casts and ten CS0414
+unused directory-column fields in current Designer output).
+`dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-ui`
+passed 8/8; evidence: `tmp/p2-c/4d7e69ffc53e4ebfba96709d5be04177/`.
+The earlier seven-warning result is historical; this is the current build result.

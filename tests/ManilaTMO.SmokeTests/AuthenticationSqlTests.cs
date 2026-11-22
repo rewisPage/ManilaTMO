@@ -213,7 +213,7 @@ internal static class AuthenticationSqlTests
     private static AuthenticationService Service(IAuthenticationRepository repository, SessionContext session, string log) =>
         new(repository, new Pbkdf2PasswordVerifier(), session, new FileExceptionLogger(log));
 
-    private static async Task<SqlConnection> OpenAsync(string database)
+    internal static async Task<SqlConnection> OpenAsync(string database)
     {
         if (database is not (Scratch or "ManilaTMO")) throw new InvalidOperationException("Unexpected target.");
         var builder = new SqlConnectionStringBuilder(new ConnectionSettingsProvider().ReadConnectionString());
@@ -229,13 +229,13 @@ internal static class AuthenticationSqlTests
         catch { await connection.DisposeAsync(); throw; }
     }
 
-    private static async Task AssertDatabaseAsync(SqlConnection connection, string expected)
+    internal static async Task AssertDatabaseAsync(SqlConnection connection, string expected)
     {
         await using var command = new SqlCommand("SELECT DB_NAME();", connection);
         Require(Equals(await command.ExecuteScalarAsync(), expected));
     }
 
-    private static async Task VerifySchemaAsync(SqlConnection connection, string root)
+    internal static async Task VerifySchemaAsync(SqlConnection connection, string root)
     {
         string sql = string.Join("\n", new[] { "expected_schema.sql", "expected_indexes_and_guards.sql", "assert_schema.sql" }
             .Select(file => File.ReadAllText(Path.Combine(root, "database", "verification", file))));
@@ -244,7 +244,7 @@ internal static class AuthenticationSqlTests
         await command.ExecuteNonQueryAsync();
     }
 
-    private static async Task<byte[]> FingerprintAsync(SqlConnection connection)
+    internal static async Task<byte[]> FingerprintAsync(SqlConnection connection)
     {
         // Every column participates, including hashes/timestamps. Neither JSON nor digest is logged.
         await using var command = new SqlCommand("""

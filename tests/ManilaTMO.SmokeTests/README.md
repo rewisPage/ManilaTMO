@@ -95,3 +95,47 @@ poster PictureBoxes can accept images; run the app and privately exercise wrong
 and valid credentials, identity, logout/relogin, keyboard traversal, resize and
 exit. Never share passwords. The owner confirmed all three forms working on
 20 November; other DPI/monitor and screen-reader cases remain unverified.
+
+## P2-C personnel checks
+
+After building, run from the repository root:
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-sql --allow-scratch-writes
+```
+
+`--personnel` runs 15 service groups with synthetic data: session-derived ownership,
+search/field validation, immutable identity API, optimistic conflicts, failure,
+cancellation, overlapping operations and old-editor rejection after another login.
+
+`--personnel-ui` runs eight groups on an STA message loop. Checks include Designer
+construction, unauthorized-window closure, read-only grid/searches, profile identity,
+validation/save/reload, geographic cascades, child reuse, directory refresh and
+logout with dirty editors. It uses only synthetic in-memory data; it saves default/
+minimum PNG captures and closes the temporary windows.
+
+`--personnel-sql --allow-scratch-writes` runs 14 groups. The real application
+database is read-only. The live target must be `ManilaTMO_P1A_Verification` before
+creating two new personnel/account fixtures within one transaction. All fixture
+changes roll back, and complete account/personnel fingerprints on both databases
+must match their pre-test values. Scratch identity counters may advance. Tests
+exercise actual SQL search escaping, own saves, nullable fields, case-only conflicts,
+invalid geography, inactive personnel, mismatched account/personnel IDs and session
+switches. All account values must also match before rollback. No existing seeded
+row is modified and no provisioning/password change is performed.
+
+Artifacts go under ignored `tmp/p2-c/<run-id>/`. Logs omit raw SQL exceptions and
+profile inputs. Unknown personnel-mode arguments fail closed. The SQL tests reuse
+existing authentication-test schema/fingerprint helpers; authentication behavior
+and credentials are unchanged.
+
+Manual checks: open PersonnelDirectoryForm and MyProfileForm in Visual Studio
+Designer, then privately sign in as each predefined account. Verify directory
+searches, correct own identity, address cascades, keyboard/resizing, logout with
+child windows open and preserved Main poster controls. Avoid saving demo-data
+changes for verification; persistence is tested with rollback-only fixtures.
+The owner confirmed opening/checking both new forms and that they work on
+21 November. This is overall confirmation, not individual results for every
+checklist item; see `docs/P2_C_VERIFICATION.md` for verification limits.

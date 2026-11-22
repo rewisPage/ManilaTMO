@@ -8,15 +8,17 @@ public sealed class ManilaApplicationContext : ApplicationContext
     private readonly AuthenticationService _authentication;
     private readonly SessionContext _session;
     private readonly IExceptionLogger _logger;
+    private readonly Func<PersonnelService>? _personnelFactory;
     private bool _exiting;
     internal Form? ActiveForm { get; private set; }
 
     public ManilaApplicationContext(ConnectionCheckService connection, AuthenticationService authentication,
-        SessionContext session, IExceptionLogger logger)
+        SessionContext session, IExceptionLogger logger, Func<PersonnelService>? personnelFactory = null)
     {
         _authentication = authentication;
         _session = session;
         _logger = logger;
+        _personnelFactory = personnelFactory;
         var checker = new ConnectionCheckForm(connection, logger);
         checker.ConnectionSucceeded += (_, _) => ShowLogin();
         SwitchTo(checker);
@@ -29,7 +31,7 @@ public sealed class ManilaApplicationContext : ApplicationContext
         login.Authenticated += (_, _) =>
         {
             if (_exiting || !ReferenceEquals(ActiveForm, login) || !_session.IsAuthenticated) return;
-            var main = new MainForm(_session);
+            var main = new MainForm(_session, _personnelFactory);
             main.SessionInvalidated += (_, _) => { if (ReferenceEquals(ActiveForm, main)) ShowLogin(); };
             main.LogoutRequested += (_, _) =>
             {

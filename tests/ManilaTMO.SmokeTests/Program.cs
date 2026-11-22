@@ -17,6 +17,8 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         string repository = FindRepository();
+        if (args.Any(a => a.StartsWith("--personnel", StringComparison.Ordinal)))
+            return await PersonnelTests.RunAsync(args, repository);
         if (args.SequenceEqual(new[] { "--ui" })) return await P2BUiTests.RunAsync(repository);
         if (args.Length == 2 && args[0] == "--ui-exit-probe") return P2BUiTests.RunExitProbe(args[1]);
         if (args.Any(argument => argument.StartsWith("--auth", StringComparison.Ordinal)

@@ -270,7 +270,7 @@ internal static class AuthenticationTests
         }
     }
 
-    internal sealed class Suite(string directory)
+    internal sealed class Suite(string directory, string label = "authentication")
     {
         internal string Directory { get; } = directory;
         private int _passed, _failed;
@@ -293,7 +293,7 @@ internal static class AuthenticationTests
         }
         internal int Finish()
         {
-            Record($"{_passed}/{_passed + _failed} authentication checks passed.");
+            Record($"{_passed}/{_passed + _failed} {label} checks passed.");
             Console.WriteLine("Test artifacts: " + Directory);
             return _failed == 0 ? 0 : 1;
         }

@@ -37,7 +37,9 @@ internal static class Program
             var session = new SessionContext();
             var authentication = new AuthenticationService(new SqlAuthenticationRepository(new()),
                 new Pbkdf2PasswordVerifier(), session, logger);
-            using var context = new ManilaApplicationContext(service, authentication, session, logger);
+            var personnel = new SqlPersonnelRepository(new());
+            using var context = new ManilaApplicationContext(service, authentication, session, logger,
+                () => new PersonnelService(personnel, personnel, session, logger));
             Application.Run(context);
         }
         catch (Exception exception)
