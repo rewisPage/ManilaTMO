@@ -215,3 +215,15 @@ tests/ManilaTMO.SmokeTests -g 'Driver*.cs'` inspection succeeded. Its only match
 the non-login rollback-fixture account INSERT, not a stored credential.
 Another wildcard inspection of DriversForm files had the same Windows path
 limitation; explicit Get-Content paths supplied the required source inspection.
+
+## 2026-11-24 - P3-A GitHub publication completed
+
+Owner explicitly requested publication under the new checkpoint branch P3-A.
+Created P3-A from a6f327a (Complete P3-A driver management checkpoint).
+`git push --set-upstream origin P3-A` succeeded; `git ls-remote --heads origin
+refs/heads/P3-A` confirmed a6f327a24e87c2abf6fcae4e5a12eb8b6d14d14c.
+The local branch tracks origin/P3-A at https://github.com/rewisPage/ManilaTMO/tree/P3-A.
+This publication record is saved in a follow-up documentation commit. Earlier
+push-unauthorized statements describe the state before this explicit approval.
+No application changes, database operations, test reruns, merge or P3-B work.
+The unrelated untracked fines PDF remains untouched and excluded.
