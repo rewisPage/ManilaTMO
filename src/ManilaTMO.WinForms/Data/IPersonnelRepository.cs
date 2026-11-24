@@ -14,4 +14,7 @@ public interface IGeographyRepository
     Task<IReadOnlyList<GeographicOption>> RegionsAsync(CancellationToken token);
     Task<IReadOnlyList<GeographicOption>> CitiesAsync(string region, CancellationToken token);
     Task<IReadOnlyList<GeographicOption>> BarangaysAsync(string region, string city, CancellationToken token);
+    Task<IReadOnlyList<GeographicOption>> ProvincesAsync(string region, CancellationToken token);
+    Task<IReadOnlyList<GeographicOption>> CitiesAsync(string region, string? province, CancellationToken token);
+    Task<bool> MatchesAsync(int location, string region, string? province, string city, CancellationToken token);
 }

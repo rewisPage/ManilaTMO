@@ -133,6 +133,7 @@ partial class MainForm
         driversButton.Text = "Drivers";
         driversButton.Dock = DockStyle.Fill;
         driversButton.Enabled = false;
+        driversButton.Click += driversButton_Click;
         driversButton.BackColor = Color.FromArgb(235, 240, 245);
         vehiclesButton.Name = "vehiclesButton";
         vehiclesButton.Text = "Vehicles";

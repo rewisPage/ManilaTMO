@@ -139,3 +139,46 @@ changes for verification; persistence is tested with rollback-only fixtures.
 The owner confirmed opening/checking both new forms and that they work on
 21 November. This is overall confirmation, not individual results for every
 checklist item; see `docs/P2_C_VERIFICATION.md` for verification limits.
+
+## P3-A driver checks
+
+After building the solution, run from the repository root:
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers-sql --allow-scratch-writes
+```
+
+The service mode runs 16 groups covering all credential types, required/length/
+contact validation, exact field errors, ordinary/leap birthdays, normalization,
+geographic/type eligibility, immutable license, optimistic conflicts, deactivation,
+active-only lookup, sessions, overlap/cancellation and safe diagnostics.
+
+The UI mode runs 10 groups on an STA message loop using fake repositories and
+synthetic data. It covers named Designer controls, unauthorized closure, grid
+search/clear, edit/new validation and save, province cascades, inactive view,
+owned-child reuse/logout, late results and retry. It saves default/minimum PNGs.
+
+The SQL mode runs 18 groups against the existing schema. ManilaTMO is read-only.
+New scratch driver/actor/vehicle/ticket/charge fixtures are created only inside
+rollback-only transactions after asserting ManilaTMO_P1A_Verification. Existing
+rows in all ten tables are fingerprinted before and after, including before fixture
+rollback, without printing private values or hashes. Scratch identity counters
+may advance. Actual SQL coverage includes all required searches, birthday/leap
+boundaries, type-aware identifiers, duplicates, geography, FK/ZIP rejection,
+immutable license trigger, conflicts, actor checks, deactivation retaining historical
+links and unavailable-endpoint handling. Missing --allow-scratch-writes exits 1
+before database access. No provisioning, password reset, seed changes or commits.
+
+Evidence is retained under ignored tmp/p3-a/<run-id>/. The report is
+docs/P3_A_VERIFICATION.md. Existing P0/P1/P2 test modes remain available unchanged.
+
+The owner confirmed overall form review on 24 November and approved the local
+P3-A checkpoint commit. Individual manual checklist outcomes were not enumerated.
+For future reviews, open both driver forms in Visual Studio Designer,
+verify ordinary layout/control editing, privately sign in, check all searches,
+address cascades, validation/confirmations, resizing/tab order and logout with an
+editor open. Cancel mutations against demo records; SQL persistence is already
+tested on rolled-back scratch fixtures. Constructor tests do not establish an
+actual Visual Studio Designer round-trip. Do not begin P3-B without approval.

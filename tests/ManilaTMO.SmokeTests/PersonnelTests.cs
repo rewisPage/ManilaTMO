@@ -202,5 +202,11 @@ internal static class PersonnelTests
         { Call(); return Task.FromResult<IReadOnlyList<GeographicOption>>([new(region == "R1" ? "C1" : "C2", "Test City")]); }
         public Task<IReadOnlyList<GeographicOption>> BarangaysAsync(string region, string city, CancellationToken token)
         { Call(); return Task.FromResult<IReadOnlyList<GeographicOption>>([new(city == "C1" ? "101" : "102", "Test Barangay")]); }
+        public Task<IReadOnlyList<GeographicOption>> ProvincesAsync(string region, CancellationToken token)
+            => Task.FromResult<IReadOnlyList<GeographicOption>>([new("", "No province")]);
+        public Task<IReadOnlyList<GeographicOption>> CitiesAsync(string region, string? province, CancellationToken token)
+            => CitiesAsync(region, token);
+        public Task<bool> MatchesAsync(int location, string region, string? province, string city, CancellationToken token)
+            => Task.FromResult(location > 0);
     }
 }

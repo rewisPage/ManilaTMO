@@ -110,6 +110,26 @@ public sealed class SqlPersonnelRepository : IPersonnelRepository, IGeographyRep
 
     public Task<IReadOnlyList<GeographicOption>> RegionsAsync(CancellationToken token)
         => OptionsAsync("SELECT DISTINCT RegionCode,RegionName FROM dbo.GeographicLocations ORDER BY RegionName", _ => { }, token);
+    public Task<IReadOnlyList<GeographicOption>> ProvincesAsync(string region, CancellationToken token)
+        => OptionsAsync("""
+            SELECT DISTINCT COALESCE(ProvinceCode,''),COALESCE(ProvinceName,N'No province') AS Name
+            FROM dbo.GeographicLocations WHERE RegionCode=@region ORDER BY Name
+            """, p => p.Add("@region", SqlDbType.Char, 10).Value = region, token);
+    public Task<IReadOnlyList<GeographicOption>> CitiesAsync(string region, string? province, CancellationToken token)
+        => OptionsAsync("""
+            SELECT DISTINCT CityMunicipalityCode,CityMunicipalityName FROM dbo.GeographicLocations
+            WHERE RegionCode=@region AND (ProvinceCode=@province OR (ProvinceCode IS NULL AND @province IS NULL))
+            ORDER BY CityMunicipalityName
+            """, p => { p.Add("@region", SqlDbType.Char, 10).Value = region;
+                p.Add("@province", SqlDbType.Char, 10).Value = (object?)province ?? DBNull.Value; }, token);
+    public Task<bool> MatchesAsync(int location, string region, string? province, string city, CancellationToken token)
+        => ExecuteAsync("""
+            SELECT COUNT(*) FROM dbo.GeographicLocations WHERE GeographicLocationID=@id AND RegionCode=@region
+            AND CityMunicipalityCode=@city AND (ProvinceCode=@province OR (ProvinceCode IS NULL AND @province IS NULL))
+            """, p => { p.Add("@id", SqlDbType.Int).Value = location; p.Add("@region", SqlDbType.Char, 10).Value = region;
+                p.Add("@city", SqlDbType.Char, 10).Value = city;
+                p.Add("@province", SqlDbType.Char, 10).Value = (object?)province ?? DBNull.Value; },
+            async c => (int)(await c.ExecuteScalarAsync(token).ConfigureAwait(false))! == 1, token);
     public Task<IReadOnlyList<GeographicOption>> CitiesAsync(string region, CancellationToken token)
         => OptionsAsync("""
             SELECT DISTINCT CityMunicipalityCode,CityMunicipalityName + COALESCE(N' — ' + ProvinceName,N'') AS Name

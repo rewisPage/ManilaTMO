@@ -1,8 +1,29 @@
 # Manila-TMO project status
 
-Last updated: **22 November 2026 (Asia/Manila)**.
+Last updated: **24 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **P3-A complete; owner form review and local checkpoint approval recorded.**
+  Driver registration, viewing/editing, deactivation and all three required SQL
+  searches are implemented. Both forms use ordinary named Designer controls for
+  manual refinement. Driver checks passed 16/16 service, 18/18 SQL and 10/10 UI;
+  applicable P0/P1/P2 regressions and both database verifiers passed. Full build:
+  17 existing warnings / zero errors. Both databases retain 42,030 rows; only new
+  rollback-only scratch fixtures were mutated. See [P3_A_PLAN.md](P3_A_PLAN.md)
+  and [P3_A_VERIFICATION.md](P3_A_VERIFICATION.md) for actual commands and limits.
+  Branch: `codex/p3-a-driver-management` from published P2-C `8e76788` (implementation
+  `80cf8da`). On 24 November the owner stated, "I reviewed the forms, I approve
+  committing the P3- A checkpoint." This records overall form acceptance without
+  claiming individual manual checklist results. The approved local checkpoint is
+  titled `Complete P3-A driver management checkpoint`; use `git log -1 --oneline`
+  for its hash. Push and merge remain unauthorized. The owner's untracked fines PDF remains
+  untouched. P3-B/P3-C/P3-D/P4 are unauthorized and unstarted. Earlier authorization
+  statements below are historical; this is the current handoff.
+  Checkpoint review preserved owner Designer output and repaired omitted driver
+  grid columns. Initial UI 9/10 and build 25 warnings; final UI 10/10 and full build
+  17 warnings/zero errors. No database operations in this follow-up; details in
+  P3_A_VERIFICATION.md.
 
 - **P2-C complete after explicit plan approval on 21 November.** Personnel
   directory/search, restricted My Profile editing, nationwide address selection
@@ -17,7 +38,8 @@ Last updated: **22 November 2026 (Asia/Manila)**.
   22 November. No push, merge or P3 authorization was given.
 
 - **Phase P0 remains complete**, with the verification limitations below.
-  Current Designer baseline has seven CS8600 warnings (four checker, three Login).
+  Current Designer baseline has seven CS8600 warnings (four checker, three Login)
+  plus ten CS0414 unused PersonnelDirectoryForm Designer fields, 17 total.
 - **P1-A artifact implementation is authorized.** The owner approved the reviewed
   schema plan and requested SQL scripts, verification scripts, and documentation.
 - **P1-A execution was explicitly approved and completed.** Both named databases
@@ -78,8 +100,11 @@ shell. Logout clears the session and disposes Main before returning to a fresh L
 Login retains owner artwork and Main reserves poster/banner PictureBoxes for future
 artwork. Main now opens the read-only personnel directory and restricted own-profile
 editor. Profile saves update only allowed contact/address fields and UpdatedAt;
-session end closes child windows. Other CRUD, ticket entry, reports, dashboard and
-detailed Activity Log remain unimplemented.
+session end closes child windows. Main also opens Driver Management and its editor:
+all driver fields, nationwide province-aware addresses, type-aware license validation,
+DOB-based age/search and deactivation retaining historical references. Inactive
+drivers remain viewable. Vehicle/violation/enforcer CRUD, ticket entry, reports,
+dashboard and detailed Activity Log remain unimplemented.
 
 ## Application architecture
 

@@ -1,7 +1,7 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Phase P2 complete: automated checks passed
-and the owner confirmed both new P2-C forms are working.**
+Event-Driven Programming coursework. **Phase P2 and P3-A Driver Management complete:
+automated verification passed and owner form review was confirmed on 24 November.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -18,8 +18,8 @@ clicks are disabled, and closing cancels an active check.
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
 Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
-Agency Personnel and My Profile are available from Main. Other module navigation
-is disabled until its phase is approved.
+Agency Personnel, My Profile and Drivers are available from Main. Other module
+navigation is disabled until its phase is approved.
 
 The read-only directory searches actual personnel by exact Personnel ID Number or
 partial Last Name. Empty search/Show all displays all personnel, including inactive
@@ -31,9 +31,26 @@ both windows. Failed or interrupted saves require reloading to check stored valu
 
 The application uses the local SQL Server **ManilaTMO** database. Profile saves
 update allowed fields and UpdatedAt; account identity/passwords and other personnel
-cannot be edited. There is no registration or account administration. Other CRUD,
-ticket entry, reports, dashboard and Activity Log are not implemented. See
+cannot be edited. There is no staff registration or account administration. Vehicle,
+violation and enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
 [P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
+
+Drivers supports registration, view/edit and confirmed deactivation. Search by
+exact license/permit number, partial last name and calculated age; combined filters
+use AND. Use Active/Inactive/All to retain access to historical records. A saved
+license number cannot change. Select nationwide Region, Province where applicable,
+City/Municipality and Barangay; complete the separate street and ZIP fields.
+Professional/Non-Professional use the approved A00-00-000000 project pattern;
+Student/Conductor identifiers use a documented provisional character/length rule,
+not official LTO verification. Age is calculated from DOB using the Manila date.
+Inactive records are view-only; deactivation preserves vehicle/ticket references.
+
+Both new forms are easy to refine using View Designer in Visual Studio. Layout,
+styling, named controls and explicit grid columns live in the Designer files;
+business logic remains separate. Use Document Outline to edit rootLayout and the
+field/search/action containers. Retain names, event handlers and column bindings
+when changing appearance. Details, owner review and verification limits:
+[P3-A verification](docs/P3_A_VERIFICATION.md).
 
 ## Structure
 

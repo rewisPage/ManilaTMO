@@ -392,3 +392,54 @@ tracks origin/P2-C at https://github.com/rewisPage/ManilaTMO.
 This publication record is saved in a follow-up documentation commit. Earlier
 local-only/push-unauthorized statements describe the state before this approval.
 No application changes, test reruns, database operations, merge or P3 work occurred.
+
+## 2026-11-23 - P3-A Driver Management implemented; owner review pending
+
+- Owner approved P3-A plan/implementation and requested forms that are easy to
+  refine manually. Created codex/p3-a-driver-management from published P2-C
+  8e76788, preserving implementation 80cf8da and the untracked owner fines PDF.
+  Initial sandbox branch creation failed (.git/index.lock permission); approved
+  normal-access retry succeeded. No staging, commit, push or merge.
+- Added DriversForm and DriverEditForm with named controls, explicit Designer
+  grid columns, editable table/flow layouts, .resx files and parameterless
+  constructors. No runtime layout generators/custom base forms. Existing artwork,
+  resources and layouts remain intact; Main enables only Drivers navigation.
+- Implemented driver create/read/update/deactivate, all mandatory SQL searches,
+  type-aware identifier rules, DOB-based age, field-specific validation and
+  nationwide province-aware geography using the existing repository. Preserved
+  immutable license numbers, SQL uniqueness/FKs, historic relationships, session
+  boundaries and safe logging. No schema, seed, account, package or P4 changes.
+- Final full build passed: 17 existing warnings / zero errors. Driver service
+  16/16, SQL 18/18, UI 10/10; personnel 15/15 service, 14/14 SQL, 8/8 UI;
+  authentication 24/24 offline and 13/13 SQL; P2-B UI 12/12; P0/P1 smoke 15/15.
+  Schema dictionary and SQL syntax checks passed, setup self-tests 20/20,
+  populated-scratch 4/4. Both SQL/CLI database verifiers passed with 42,030 rows
+  each. Missing driver scratch-write gate correctly exited 1 before SQL access.
+- SQL fixtures were new scratch rows only and rolled back. Driver tests compare
+  all existing values across all ten tables before and after rollback and verify
+  the application database remains unchanged. Scratch identity counters may advance.
+  No failed implementation test run; initial service/SQL counts increased with
+  additional coverage. Reviewed default/minimum synthetic UI captures.
+- Added P3_A_PLAN and P3_A_VERIFICATION; updated status/readmes with commands,
+  evidence, Designer-editing guidance and limits. Actual owner Designer/runtime
+  acceptance is pending. Student/Conductor rules remain provisional; active-only
+  lookup is tested, but P4 selection is not implemented. Stop before P3-B.
+
+## 2026-11-24 - P3-A owner review and local checkpoint approval
+
+- Owner stated: "I reviewed the forms, I approve committing the P3- A checkpoint."
+  Marked P3-A complete with overall form acceptance; individual Designer/runtime
+  checklist results remain unclaimed. Updated status, verification, plan and readmes.
+- Approved checkpoint title: `Complete P3-A driver management checkpoint`, on
+  codex/p3-a-driver-management. Include the 27 reviewed P3-A project files; exclude
+  the unrelated untracked fines PDF and ignored test/build output. No push, merge
+  or P3-B work is authorized.
+- Staged review found owner/Visual Studio-reserialized Designer output, including
+  trailing whitespace and missing driver grid column initialization/bindings.
+  Preserved owner layout/resources, trimmed only trailing whitespace, and restored
+  the eight approved columns with AutoGenerateColumns disabled. No test weakened.
+- Fresh full build initially passed with 25 warnings/zero errors; driver UI failed
+  9/10, identifying the missing columns. After repair the full build passed with
+  the original 17 warnings/zero errors and driver UI passed 10/10. No database
+  commands or other test reruns. Evidence and inspection-command failures are
+  recorded in P3_A_VERIFICATION. Staged whitespace/scope checks precede the commit.

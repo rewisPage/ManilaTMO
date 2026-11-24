@@ -9,6 +9,8 @@ public partial class MainForm : Form
     private readonly SessionContext? _session;
     private AuthenticatedSession? _identity;
     private readonly Func<PersonnelService>? _personnelFactory;
+    private readonly Func<DriverService>? _driverFactory;
+    private DriversForm? _drivers;
     private PersonnelDirectoryForm? _directory;
     private MyProfileForm? _profile;
     private bool _invalidated, _cleaned;
@@ -17,13 +19,15 @@ public partial class MainForm : Form
 
     public MainForm() => InitializeComponent();
 
-    public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null)
+    public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
         _personnelFactory = personnelFactory;
+        _driverFactory = driverFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
+        driversButton.Enabled = driverFactory is not null;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -42,6 +46,14 @@ public partial class MainForm : Form
     }
 
     private void logoutButton_Click(object? sender, EventArgs e) => LogoutRequested?.Invoke(this, EventArgs.Empty);
+
+    private void driversButton_Click(object? sender, EventArgs e)
+    {
+        if (_driverFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_drivers is { IsDisposed: false }) { _drivers.Activate(); return; }
+        _drivers = new DriversForm(_driverFactory(), _driverFactory);
+        _drivers.Show(this);
+    }
 
     private void personnelButton_Click(object? sender, EventArgs e)
     {
@@ -92,6 +104,7 @@ public partial class MainForm : Form
         _cleaned = true;
         _directory?.Dispose();
         _profile?.Dispose();
+        _drivers?.Dispose();
         if (_session is not null) _session.SessionEnded -= SessionEnded;
         _identity = null;
         identityLabel.Text = "";
