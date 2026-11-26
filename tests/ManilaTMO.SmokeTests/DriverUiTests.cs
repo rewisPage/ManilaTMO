@@ -1,6 +1,9 @@
 using System.Diagnostics;
 using System.Drawing.Imaging;
+using ManilaTMO.WinForms.Data;
 using ManilaTMO.WinForms.Forms;
+using ManilaTMO.WinForms.Infrastructure;
+using ManilaTMO.WinForms.Models;
 using ManilaTMO.WinForms.Services;
 using static ManilaTMO.SmokeTests.AuthenticationTests;
 using static ManilaTMO.SmokeTests.DriverTests;
@@ -9,16 +12,17 @@ namespace ManilaTMO.SmokeTests;
 
 internal static class DriverUiTests
 {
-    internal static Task RunAsync(Suite suite)
+    internal static Task RunAsync(Suite suite, bool sql = false)
     {
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(()=>
         {
             try
             {
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
                 Application.SetHighDpiMode(HighDpiMode.SystemAware); Application.EnableVisualStyles();
                 using var host=new Form {Opacity=0,ShowInTaskbar=false,Width=1,Height=1};
-                host.Shown+=async(_,_)=>{try{await ChecksAsync(suite);done.SetResult();}catch(Exception e){done.SetException(e);}finally{host.Close();}};
+                host.Shown+=async(_,_)=>{try{if(sql) await SqlReadChecksAsync(suite); else await ChecksAsync(suite);done.SetResult();}catch(Exception e){done.SetException(e);}finally{host.Close();}};
                 Application.Run(host);
             }
             catch(Exception e){done.TrySetException(e);}
@@ -31,6 +35,7 @@ internal static class DriverUiTests
         {
             var list=new DriversForm();var edit=new DriverEditForm();
             Require(C<DataGridView>(list,"grid").Columns.Count==8 && !C<DataGridView>(list,"grid").AutoGenerateColumns);
+            Require(C<DataGridView>(list,"grid").DataSource is BindingSource { DataSource: Type type } && type == typeof(ManilaTMO.WinForms.Models.DriverRecord));
             Require(C<TableLayoutPanel>(edit,"fieldsPanel").Controls.Count>30);
             Require(C<Panel>(edit,"scrollPanel").AutoScroll && C<DateTimePicker>(edit,"birthDatePicker").ShowCheckBox);
             list.Dispose();list.Dispose();edit.Dispose();edit.Dispose();
@@ -42,9 +47,17 @@ internal static class DriverUiTests
         });
         await suite.Check("Driver grid supports search, empty results, age feedback and Clear",async()=>
         {
-            var repo=new FakeRepository();using var list=new DriversForm(Service(repo),()=>Service(repo));list.Show();
+            var repo=new FakeRepository();using var list=new DriversForm(Service(repo),()=>Service(repo));
+            C<DataGridView>(list,"grid").DataError += (_, e) => e.ThrowException = true;
+            list.Show();
             await Until(()=>C<DataGridView>(list,"grid").Rows.Count==1);
             var grid=C<DataGridView>(list,"grid");Require(grid.ReadOnly&&!grid.AllowUserToDeleteRows&&!grid.AllowUserToAddRows);
+            Require(grid.Columns.Count==8 && !grid.AutoGenerateColumns);
+            Require(grid.Columns.Cast<DataGridViewColumn>().Select(c=>c.DataPropertyName).SequenceEqual(new[]
+                { "LicenseNumber", "LicenseTypeName", "DisplayName", "CurrentAge", "Gender", "CityName", "ProvinceName", "Status" }));
+            Require(Convert.ToString(grid.Rows[0].Cells["licenseColumn"].Value)==Edit.LicenseNumber
+                && Convert.ToString(grid.Rows[0].Cells["nameColumn"].Value)==repo.Row.DisplayName
+                && Convert.ToInt32(grid.Rows[0].Cells["ageColumn"].Value)==repo.Row.CurrentAge);
             Snapshot(list,suite.Directory,"drivers-default");list.Size=list.MinimumSize;Snapshot(list,suite.Directory,"drivers-minimum");
             C<TextBox>(list,"ageTextBox").Text="bad";C<Button>(list,"searchButton").PerformClick();Require(C<Label>(list,"statusLabel").Text.Contains("whole number"));
             C<TextBox>(list,"ageTextBox").Text="25";C<TextBox>(list,"licenseSearchTextBox").Text=Edit.LicenseNumber;
@@ -114,6 +127,42 @@ internal static class DriverUiTests
         {
             var repo=new FakeRepository {Throw=true};using var edit=new DriverEditForm(Service(repo),1);edit.Show();await Until(()=>C<Button>(edit,"reloadButton").Enabled);
             Require(!C<Button>(edit,"saveButton").Enabled);repo.Throw=false;C<Button>(edit,"reloadButton").PerformClick();await Loaded(edit);edit.Close();
+        });
+    }
+    private static async Task SqlReadChecksAsync(Suite suite)
+    {
+        await suite.Check("Real application drivers render bound cell values for Active, All and Inactive without writes", async () =>
+        {
+            var repo = new SqlDriverRepository(new());
+            var session = PersonnelTests.Session(); // Test identity only; this mode never calls a write or login operation.
+            DriverService CreateService() => new(repo, new SqlPersonnelRepository(new()), session,
+                new FileExceptionLogger(Path.Combine(suite.Directory, "logs")));
+            using var service = CreateService();
+            using var list = new DriversForm(service, CreateService);
+            var grid = C<DataGridView>(list, "grid");
+            grid.DataError += (_, e) => e.ThrowException = true;
+            list.Show();
+            await Until(() => C<Button>(list, "searchButton").Enabled);
+            foreach (var filter in new[] { DriverStatusFilter.Active, DriverStatusFilter.All, DriverStatusFilter.Inactive })
+            {
+                C<ComboBox>(list, "statusComboBox").SelectedIndex = (int)filter;
+                await list.RefreshRecordsAsync();
+                var expected = await repo.SearchAsync(new(Status: filter), service.LastSearchDate ?? service.Today, default);
+                Require(grid.Columns.Count == 8 && !grid.AutoGenerateColumns && grid.Rows.Count == expected.Count);
+                Require(C<Label>(list, "statusLabel").Text == (expected.Count == 0 ? "No matching drivers." :
+                    $"{expected.Count} driver(s). Age as of {service.LastSearchDate:dd MMM yyyy}."));
+                foreach (DataGridViewRow row in grid.Rows)
+                {
+                    var driver = (DriverRecord)row.DataBoundItem;
+                    Require(expected.Any(d => d.DriverID == driver.DriverID));
+                    Require(Convert.ToString(row.Cells["licenseColumn"].Value) == driver.LicenseNumber
+                        && Convert.ToString(row.Cells["nameColumn"].Value) == driver.DisplayName
+                        && Convert.ToInt32(row.Cells["ageColumn"].Value) == driver.CurrentAge
+                        && Convert.ToString(row.Cells["statusColumn"].Value) == driver.Status);
+                }
+                Console.WriteLine($"Verified {filter}: {expected.Count} displayed driver(s).");
+            }
+            list.Close();
         });
     }
     private static T C<T>(Control parent,string name) where T:Control => (T)parent.Controls.Find(name,true).Single();

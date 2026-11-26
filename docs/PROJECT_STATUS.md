@@ -1,8 +1,21 @@
 # Manila-TMO project status
 
-Last updated: **24 November 2026 (Asia/Manila)**.
+Last updated: **27 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **P3-A grid repair completed on 27 November after the interrupted repair.**
+  Reviewed all P3-A changelog entries. Missing Designer columns caused the original
+  blank grid despite a successful driver count. Completed the persisted partial
+  repair with a typed Designer BindingSource and a safe teardown guard. Verified
+  actual Visual Studio 2026 save/close/reopen/save with all eight columns retained.
+  Full build: 17 existing warnings / zero errors; driver service 16/16, driver UI
+  10/10, vehicle UI 12/12. New read-only live grid check passed: Active 1, All 2,
+  Inactive 1, with visible cell values verified. No database writes. Current branch
+  was already `P3-A` on resumption; preserved it and all existing uncommitted P3-B
+  work. The owner subsequently approved committing and pushing the driver fix
+  to P3-A; unrelated P3-B work remains excluded. No merge or P3-C work. See the 27 November follow-up in
+  [P3_A_VERIFICATION.md](P3_A_VERIFICATION.md).
 
 - **P3-A complete; owner form review and local checkpoint approval recorded.**
   Driver registration, viewing/editing, deactivation and all three required SQL

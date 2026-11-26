@@ -43,7 +43,7 @@ public partial class DriversForm : Form
         var result = await _service!.SearchAsync(new(licenseSearchTextBox.Text, lastNameSearchTextBox.Text, age,
             (DriverStatusFilter)Math.Max(0, statusComboBox.SelectedIndex)), _lifetime.Token);
         if (!Alive) return;
-        grid.DataSource = result.Success ? result.Value!.ToList() : null;
+        driversBindingSource.DataSource = result.Success ? result.Value!.ToList() : new List<DriverRecord>();
         statusLabel.Text = result.Success ? (result.Value!.Count == 0 ? "No matching drivers." : $"{result.Value.Count} driver(s). Age as of {_service.LastSearchDate:dd MMM yyyy}.") : result.Message;
         Busy(false);
     }
@@ -53,7 +53,13 @@ public partial class DriversForm : Form
         grid.Enabled = !busy; SelectionChanged();
     }
     private void SelectionChanged()
-    { editButton.Enabled = !_busy && Selected is not null; deactivateButton.Enabled = !_busy && Selected?.IsActive == true; }
+    {
+        // Disposing the BindingSource clears its currency manager before the grid
+        // finishes clearing selection. Do not read DataBoundItem during teardown.
+        if (_closed || Disposing || IsDisposed) return;
+        editButton.Enabled = !_busy && Selected is not null;
+        deactivateButton.Enabled = !_busy && Selected?.IsActive == true;
+    }
     private void grid_SelectionChanged(object? sender, EventArgs e) => SelectionChanged();
     private async void searchButton_Click(object? sender, EventArgs e) => await RefreshRecordsAsync();
     private async void clearButton_Click(object? sender, EventArgs e)

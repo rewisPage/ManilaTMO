@@ -182,3 +182,20 @@ address cascades, validation/confirmations, resizing/tab order and logout with a
 editor open. Cancel mutations against demo records; SQL persistence is already
 tested on rolled-back scratch fixtures. Constructor tests do not establish an
 actual Visual Studio Designer round-trip. Do not begin P3-B without approval.
+
+### P3-A read-only grid check
+
+P3-A follow-up (27 November): the driver UI suite now checks the typed Designer
+BindingSource, exact column bindings and displayed license/name/age cells. UI
+exceptions fail the test instead of waiting on a modal exception dialog. Close
+and logout tests cover BindingSource teardown. For a read-only live-data check:
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers-ui-sql
+```
+
+This separate mode opens the real driver list against the configured application
+database and checks Active/All/Inactive row counts and displayed cell values. It
+uses a test in-memory session, does not log in or modify records, and prints only
+counts. It is not a password/authentication test. Normal Windows SQL access is
+required. See the 27 November P3-A verification follow-up for actual results.

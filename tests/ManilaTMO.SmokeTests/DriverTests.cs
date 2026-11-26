@@ -22,10 +22,11 @@ internal static class DriverTests
         bool offline = args.SequenceEqual(new[] { "--drivers" });
         bool sql = args.SequenceEqual(new[] { "--drivers-sql", "--allow-scratch-writes" });
         bool ui = args.SequenceEqual(new[] { "--drivers-ui" });
-        if (!offline && !sql && !ui) { Console.WriteLine("FAIL: use --drivers, --drivers-ui, or --drivers-sql --allow-scratch-writes."); return 1; }
+        bool uiSql = args.SequenceEqual(new[] { "--drivers-ui-sql" });
+        if (!offline && !sql && !ui && !uiSql) { Console.WriteLine("FAIL: use --drivers, --drivers-ui, --drivers-ui-sql (read only), or --drivers-sql --allow-scratch-writes."); return 1; }
         string directory = Path.Combine(root, "tmp", "p3-a", Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         var suite = new Suite(directory, "driver");
-        try { if (offline) await OfflineAsync(suite); else if (sql) await DriverSqlTests.RunAsync(suite, root); else await DriverUiTests.RunAsync(suite); }
+        try { if (offline) await OfflineAsync(suite); else if (sql) await DriverSqlTests.RunAsync(suite, root); else await DriverUiTests.RunAsync(suite, uiSql); }
         catch (Exception e) { suite.Fail("Driver infrastructure", e); }
         return suite.Finish();
     }

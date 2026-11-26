@@ -227,3 +227,107 @@ This publication record is saved in a follow-up documentation commit. Earlier
 push-unauthorized statements describe the state before this explicit approval.
 No application changes, database operations, test reruns, merge or P3-B work.
 The unrelated untracked fines PDF remains untouched and excluded.
+
+## 27 November — recurring blank driver grid repaired
+
+The owner requested investigation after the 24 November repair was interrupted,
+explicitly excluding P3-C. Reviewed the P3-A implementation, checkpoint review and
+publication entries in CHANGELOG.md, the P3-A plan and this report. On resumption
+the working branch was already `P3-A` at `6aa1dbd`, with uncommitted P3-B work and
+partial driver repair edits. No branch switch, staging, commit, push or merge was
+performed; all unrelated work and assets were retained.
+
+### Cause and completed correction
+
+The original screenshot showed `2 driver(s)` but no column headers or rows.
+The earlier inspection confirmed missing creation/configuration/AddRange for all
+eight columns, while the constructor still disabled automatic column generation.
+The query succeeded, but the grid had no display columns. The 24 November
+checkpoint record documents the same Designer reserialization symptom. Its
+restoration was tested at runtime, but no Designer save/reopen was then verified.
+
+The interrupted tool edits had persisted on disk even without an owner IDE save.
+They restored the columns and introduced `driversBindingSource` with the
+DriverRecord type. Finished and verified this typed Designer binding, retaining
+the explicit editable columns and updating the BindingSource when searches finish.
+There is no runtime column-generation loop or form-layout replacement.
+
+The unfinished change also caused a separate close/logout error: disposing the
+BindingSource clears its currency manager and raises grid SelectionChanged before
+grid teardown finishes. The handler accessed DataBoundItem on a stale row and
+threw IndexOutOfRangeException. Added an early guard for closed/disposing/disposed
+forms before accessing selection. Existing close/logout tests exercise this path.
+
+Driver UI tests now verify the design-time source type, all eight DataPropertyName
+bindings and actual license/name/age cell values. Thread exceptions fail tests
+instead of leaving a modal error dialog open. A separate `--drivers-ui-sql` mode
+checks real application rows in the displayed grid without performing any write.
+It uses an in-memory test session and is not a private login/password test.
+
+### Actual Designer verification
+
+Opened the existing solution in installed Visual Studio 2026. DriversForm showed
+all eight headers and `driversBindingSource` in the component tray. Saved the form,
+closed its Designer tab, reopened DriversForm from Solution Explorer, inspected
+the retained headers, saved again and closed that tab. Inspection of the generated
+file after both saves confirmed column construction, AddRange, bindings and
+AutoGenerateColumns=false remained present. Retained Visual Studio's generated
+ordering and `.resx` component-tray metadata. Normalized only trailing comment
+whitespace afterward; no behavioral change. This supersedes the earlier unverified
+save/reopen limitation specifically for this driver list on VS 2026. VS 2022 and
+other DPI/monitor configurations were not tested.
+
+### Commands and observed results
+
+| Command/action | Result |
+|---|---|
+| `dotnet build ManilaTMO.sln --no-restore --no-incremental -c Debug` | Initial and final full builds: 17 existing warnings, zero errors |
+| `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers-ui` | Initial resumed run stalled after two checks; interrupted with Ctrl+C. After adding DataError propagation, another run stalled and was interrupted. After enabling thrown thread exceptions: 8/10, exposing teardown errors. After guard: 10/10; final post-Designer run also 10/10 |
+| `dotnet build tests/ManilaTMO.SmokeTests --no-restore -c Debug` | Diagnostic harness rebuilds passed, zero errors |
+| `dotnet build ManilaTMO.sln --no-restore -c Debug` | Repair build passed, 17 existing warnings, zero errors |
+| `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers` | 16/16 |
+| `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --vehicles-ui` | 12/12 regression checks |
+| `dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers-ui-sql` | 1/1 read-only grid integration check; Active 1, All 2, Inactive 1, with bound cell values verified |
+| `git diff --check` | Passed; only Git LF-to-CRLF notices |
+
+Live SQL grid verification ran with normal Windows authentication outside the
+restricted sandbox. It queried existing application data only. No database writes,
+schema changes, account changes or seed resets were performed. Write-related SQL
+suites were not rerun because this correction is confined to UI binding/lifecycle;
+their prior results remain historical. Full-build warnings remain the existing
+seven CS8600 resource casts and ten CS0414 personnel-column fields.
+
+Evidence under ignored `tmp/`:
+
+- Diagnostic 8/10: `p3-a/2c3eb90fe84048bc8868587cbd38f5f7`.
+- First repaired UI 10/10: `p3-a/fdbdbf2d17694c43aa7809630908deb2`.
+- Final driver service: `p3-a/7d01c5a4406e40589fd26846d4f8876c`.
+- Final driver UI/captures: `p3-a/505e4f01621b464c8b4d0b14301d3d03`.
+- Read-only live grid: `p3-a/20b813a0ce3a49f084d603b2b6d646e4`.
+- Vehicle UI regression: `p3-b/c841b407fc404722861d3c8c7b33d5ec`.
+
+The final synthetic runtime capture was visually inspected and shows populated
+columns. The earlier 24 November missing-column reproduction remains in
+`p3-a/5721f0163a244cd0a60dc8f1a976b513` (7/10). Its subsequent interrupted run
+`p3-a/06f43859889047c3beb2f7e767bf9126` recorded only two checks and is not a pass.
+Files and rebuilt binaries are saved. No P3-C work was started.
+
+## 27 November — repair publication approval
+
+Owner approved committing and pushing the fixed files to branch P3-A. Publication
+is restricted to this driver-grid repair and its tests/documentation. Existing
+uncommitted P3-B implementation remains outside the checkpoint; no merge or P3-C
+work is authorized. The exact checkpoint is identified by the Git commit titled
+`Fix driver grid binding and preserve Designer columns`.
+
+Before publication, exported the exact staged P3-A tree with `git checkout-index`
+to ignored `tmp/p3-a-checkpoint-validation-20261127`, excluding local P3-B code.
+`dotnet restore ManilaTMO.sln --ignore-failed-sources` succeeded from available
+packages. `dotnet build ManilaTMO.sln --no-restore -c Debug` passed with zero
+errors and three NU1900 warnings: NuGet vulnerability data was unavailable, so
+the dependency vulnerability lookup was not verified. From that isolated tree,
+`dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --drivers` passed
+16/16 and the same command with `--drivers-ui` passed 10/10. Evidence is in its
+`tmp/p3-a/cc155d85779c4890b581148ec7386f98` and
+`tmp/p3-a/eb20e8121cb94d7f9a0d32fb5eb18944` directories. `git diff --cached --check`
+passed, and SHA-256 comparison confirmed staging had not changed any working file.

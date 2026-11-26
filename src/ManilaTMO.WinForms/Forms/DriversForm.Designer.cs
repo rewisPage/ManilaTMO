@@ -16,6 +16,7 @@ partial class DriversForm
     private Label statusComboBoxLabel = null!;
     private ComboBox statusComboBox = null!;
     private DataGridView grid = null!;
+    private BindingSource driversBindingSource = null!;
     private DataGridViewTextBoxColumn licenseColumn = null!;
     private DataGridViewTextBoxColumn typeColumn = null!;
     private DataGridViewTextBoxColumn nameColumn = null!;
@@ -39,6 +40,8 @@ partial class DriversForm
     }
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
+        driversBindingSource = new BindingSource(components);
         rootLayout = new TableLayoutPanel();
         titleLabel = new Label();
         searchPanel = new TableLayoutPanel();
@@ -67,11 +70,16 @@ partial class DriversForm
         deactivateButton = new Button();
         closeButton = new Button();
         statusLabel = new Label();
+        ((System.ComponentModel.ISupportInitialize)driversBindingSource).BeginInit();
         rootLayout.SuspendLayout();
         searchPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
         actionsPanel.SuspendLayout();
         SuspendLayout();
+        //
+        // driversBindingSource
+        //
+        driversBindingSource.DataSource = typeof(Models.DriverRecord);
         //
         // rootLayout
         //
@@ -213,57 +221,10 @@ partial class DriversForm
         grid.AllowUserToAddRows = false;
         grid.AllowUserToDeleteRows = false;
         grid.AutoGenerateColumns = false;
-        grid.Columns.AddRange(new DataGridViewColumn[] { licenseColumn, typeColumn, nameColumn, ageColumn, genderColumn, cityColumn, provinceColumn, statusColumn });
-        licenseColumn.Name = "licenseColumn";
-        licenseColumn.HeaderText = "License / permit";
-        licenseColumn.DataPropertyName = "LicenseNumber";
-        licenseColumn.MinimumWidth = 140;
-        licenseColumn.FillWeight = 140F;
-        licenseColumn.ReadOnly = true;
-        typeColumn.Name = "typeColumn";
-        typeColumn.HeaderText = "Type";
-        typeColumn.DataPropertyName = "LicenseTypeName";
-        typeColumn.MinimumWidth = 140;
-        typeColumn.FillWeight = 140F;
-        typeColumn.ReadOnly = true;
-        nameColumn.Name = "nameColumn";
-        nameColumn.HeaderText = "Driver name";
-        nameColumn.DataPropertyName = "DisplayName";
-        nameColumn.MinimumWidth = 190;
-        nameColumn.FillWeight = 190F;
-        nameColumn.ReadOnly = true;
-        ageColumn.Name = "ageColumn";
-        ageColumn.HeaderText = "Age";
-        ageColumn.DataPropertyName = "CurrentAge";
-        ageColumn.MinimumWidth = 60;
-        ageColumn.FillWeight = 60F;
-        ageColumn.ReadOnly = true;
-        genderColumn.Name = "genderColumn";
-        genderColumn.HeaderText = "Gender";
-        genderColumn.DataPropertyName = "Gender";
-        genderColumn.MinimumWidth = 90;
-        genderColumn.FillWeight = 90F;
-        genderColumn.ReadOnly = true;
-        cityColumn.Name = "cityColumn";
-        cityColumn.HeaderText = "City / municipality";
-        cityColumn.DataPropertyName = "CityName";
-        cityColumn.MinimumWidth = 150;
-        cityColumn.FillWeight = 150F;
-        cityColumn.ReadOnly = true;
-        provinceColumn.Name = "provinceColumn";
-        provinceColumn.HeaderText = "Province";
-        provinceColumn.DataPropertyName = "ProvinceName";
-        provinceColumn.MinimumWidth = 130;
-        provinceColumn.FillWeight = 130F;
-        provinceColumn.ReadOnly = true;
-        statusColumn.Name = "statusColumn";
-        statusColumn.HeaderText = "Status";
-        statusColumn.DataPropertyName = "Status";
-        statusColumn.MinimumWidth = 80;
-        statusColumn.FillWeight = 80F;
-        statusColumn.ReadOnly = true;
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         grid.BackgroundColor = Color.White;
+        grid.Columns.AddRange(new DataGridViewColumn[] { licenseColumn, typeColumn, nameColumn, ageColumn, genderColumn, cityColumn, provinceColumn, statusColumn });
+        grid.DataSource = driversBindingSource;
         grid.Dock = DockStyle.Fill;
         grid.Location = new Point(23, 151);
         grid.MultiSelect = false;
@@ -275,6 +236,78 @@ partial class DriversForm
         grid.TabIndex = 1;
         grid.CellDoubleClick += grid_CellDoubleClick;
         grid.SelectionChanged += grid_SelectionChanged;
+        //
+        // licenseColumn
+        //
+        licenseColumn.DataPropertyName = "LicenseNumber";
+        licenseColumn.FillWeight = 140F;
+        licenseColumn.HeaderText = "License / permit";
+        licenseColumn.MinimumWidth = 140;
+        licenseColumn.Name = "licenseColumn";
+        licenseColumn.ReadOnly = true;
+        //
+        // typeColumn
+        //
+        typeColumn.DataPropertyName = "LicenseTypeName";
+        typeColumn.FillWeight = 140F;
+        typeColumn.HeaderText = "Type";
+        typeColumn.MinimumWidth = 140;
+        typeColumn.Name = "typeColumn";
+        typeColumn.ReadOnly = true;
+        //
+        // nameColumn
+        //
+        nameColumn.DataPropertyName = "DisplayName";
+        nameColumn.FillWeight = 190F;
+        nameColumn.HeaderText = "Driver name";
+        nameColumn.MinimumWidth = 190;
+        nameColumn.Name = "nameColumn";
+        nameColumn.ReadOnly = true;
+        //
+        // ageColumn
+        //
+        ageColumn.DataPropertyName = "CurrentAge";
+        ageColumn.FillWeight = 60F;
+        ageColumn.HeaderText = "Age";
+        ageColumn.MinimumWidth = 60;
+        ageColumn.Name = "ageColumn";
+        ageColumn.ReadOnly = true;
+        //
+        // genderColumn
+        //
+        genderColumn.DataPropertyName = "Gender";
+        genderColumn.FillWeight = 90F;
+        genderColumn.HeaderText = "Gender";
+        genderColumn.MinimumWidth = 90;
+        genderColumn.Name = "genderColumn";
+        genderColumn.ReadOnly = true;
+        //
+        // cityColumn
+        //
+        cityColumn.DataPropertyName = "CityName";
+        cityColumn.FillWeight = 150F;
+        cityColumn.HeaderText = "City / municipality";
+        cityColumn.MinimumWidth = 150;
+        cityColumn.Name = "cityColumn";
+        cityColumn.ReadOnly = true;
+        //
+        // provinceColumn
+        //
+        provinceColumn.DataPropertyName = "ProvinceName";
+        provinceColumn.FillWeight = 130F;
+        provinceColumn.HeaderText = "Province";
+        provinceColumn.MinimumWidth = 130;
+        provinceColumn.Name = "provinceColumn";
+        provinceColumn.ReadOnly = true;
+        //
+        // statusColumn
+        //
+        statusColumn.DataPropertyName = "Status";
+        statusColumn.FillWeight = 80F;
+        statusColumn.HeaderText = "Status";
+        statusColumn.MinimumWidth = 80;
+        statusColumn.Name = "statusColumn";
+        statusColumn.ReadOnly = true;
         //
         // actionsPanel
         //
@@ -376,6 +409,7 @@ partial class DriversForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Drivers — Manila-TMO";
         WindowState = FormWindowState.Maximized;
+        ((System.ComponentModel.ISupportInitialize)driversBindingSource).EndInit();
         rootLayout.ResumeLayout(false);
         searchPanel.ResumeLayout(false);
         searchPanel.PerformLayout();

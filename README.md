@@ -52,6 +52,13 @@ field/search/action containers. Retain names, event handlers and column bindings
 when changing appearance. Details, owner review and verification limits:
 [P3-A verification](docs/P3_A_VERIFICATION.md).
 
+The driver grid uses the Designer component `driversBindingSource`, typed to
+`DriverRecord`, with eight explicit columns. Keep its DataSource and the columns'
+DataPropertyName bindings when refining appearance. A missing-column regression
+was repaired on 27 November and verified by saving/reopening in Visual Studio.
+Rebuild before running; `--drivers-ui` checks visible cell values and disposal,
+and `--drivers-ui-sql` checks the grid against existing local data without writes.
+
 ## Structure
 
 ```text

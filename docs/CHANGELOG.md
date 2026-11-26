@@ -455,3 +455,41 @@ This publication record is saved in a follow-up documentation commit. Earlier
 push-unauthorized statements describe the state before this explicit approval.
 No application changes, database operations, test reruns, merge or P3-B work.
 The unrelated untracked fines PDF remains untouched and excluded.
+
+
+
+## 2026-11-27 - P3-A missing driver-grid data repair completed
+
+- Resumed at owner's request after the 24 November repair was interrupted. Read
+  all P3-A changelog entries and the plan/verification record. Current branch was
+  already P3-A; kept it and the existing uncommitted P3-B work. No P3-C work.
+- Original screenshot showed two loaded drivers but no headers or rows. Prior
+  inspection and the 24 November 7/10 UI failure confirmed all eight grid columns
+  had been omitted from Designer output while AutoGenerateColumns remained false.
+  The earlier checkpoint repair restored columns, but did not verify an actual
+  Designer save/reopen. Restoring column declarations alone had not prevented recurrence.
+- Despite no manual IDE save, the interrupted tool edits were present on disk:
+  restored columns plus an unfinished typed BindingSource. Completed that repair.
+  The Designer now retains `driversBindingSource` typed to DriverRecord and all
+  explicit columns; runtime search refreshes that source. Existing layout is retained.
+- Initial resumed UI runs stalled in an exception dialog. Enabled fail-fast test
+  exceptions; the diagnostic run reported 8/10 and exposed IndexOutOfRangeException
+  during close/logout, when BindingSource disposal raised SelectionChanged against
+  a cleared currency manager. Guarded teardown before reading DataBoundItem.
+- Saved, closed, reopened and saved DriversForm in Visual Studio 2026. All eight
+  columns/bindings survived. Retained Designer-generated source ordering and
+  BindingSource tray metadata, with comment trailing whitespace normalized.
+- Final non-incremental build passed: 17 existing warnings / zero errors. Driver
+  service 16/16, driver UI 10/10, vehicle UI regression 12/12. New read-only
+  `--drivers-ui-sql` test passed 1/1 against actual application data: Active 1,
+  All 2, Inactive 1, checking bound cell values. No database/schema/account writes.
+- Updated status, verification and editing/test guidance. Recorded owner's vehicle
+  management form confirmation without claiming every editor/manual checklist item.
+  No staging, commit, push, merge or new phase. Unrelated fines PDF preserved.
+
+## 2026-11-27 - P3-A driver-grid publication authorized
+
+- Owner approved committing and pushing the repaired driver files to P3-A.
+  The checkpoint includes only driver form/binding/lifecycle fixes, driver tests
+  and their documentation. Unrelated uncommitted P3-B work and the fines PDF are
+  excluded and preserved locally. P3-C remains unstarted; no merge is authorized.
