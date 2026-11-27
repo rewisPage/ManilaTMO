@@ -456,7 +456,46 @@ push-unauthorized statements describe the state before this explicit approval.
 No application changes, database operations, test reruns, merge or P3-B work.
 The unrelated untracked fines PDF remains untouched and excluded.
 
+## 2026-11-24 - P3-B Vehicle Registration plan prepared
 
+- Owner authorized planning only. Reviewed P3-B instructions, approved scope,
+  existing vehicle constraints/relationships, P3-A owner lookup/session patterns
+  and Designer regression evidence. Saved P3_B_PLAN.md and updated current status.
+- Proposed two Designer-editable forms, existing-table CRUD/deactivation, exact
+  plate/owner searches, active-owner registration and guarded writes. Fixed owner
+  after registration and restricted referenced-plate corrections are explicit
+  proposals awaiting approval, not claims about current SQL constraints.
+- Local/live origin P3-A matched 6aa1dbd; implementation a6f327a remains preserved.
+  Untracked fines PDF untouched. No build/tests or live SQL run; no application,
+  database, original planning or asset edits. No branch/staging/commit/push/merge.
+  Stop pending P3-B implementation approval; no P3-C/P3-D/P4 work.
+
+## 2026-11-24 - P3-B Vehicle Registration implemented
+
+- Owner explicitly approved implementation and requested easy manual form editing.
+  Created `codex/p3-b-vehicle-registration` from published P3-A `6aa1dbd`.
+- Added Vehicle model/repository/service and two standard Designer-editable forms.
+  Main now opens vehicle registration/search/edit/deactivation. Named controls,
+  explicit grid columns, grouped layout and `.resx` companions support refinement.
+- Exact plate/owner searches combine with status filters. Registration resolves an
+  active existing driver and rechecks eligibility in the write transaction. Owner
+  is fixed; any ticket, including deleted tickets, prevents plate changes. Allowed
+  descriptive edits and deactivation preserve inactive owners and ticket history.
+- Added input validation, original-value conflict checks, actor/session guards,
+  frozen pending inputs, safe errors and uncertain-save reload reconciliation.
+  Existing architecture, assets, forms, SQL schema/scripts and data are retained.
+- Final full build: 17 existing warnings / 0 errors. Vehicle service 15/15, UI
+  12/12, SQL 20/20. Driver/personnel/authentication/startup regressions, offline
+  schema/syntax/setup checks, four scratch rollback cases, scratch SQL acceptance
+  and both CLI verifiers pass. Initial SQL 12/20 exposed an invalid table/scalar
+  DECLARE; corrected and rerun to 20/20 without weakening assertions.
+- Application seed acceptance exits 1 on pre-existing Drivers MobileNumber,
+  IsActive and UpdatedAt differences (one row per field). All-ten-table before/after
+  fingerprints confirm preservation; read-only DBCC found zero failures and both
+  databases retain 42,030 rows. No reset or overwrite attempted. Details and exact
+  commands are in P3_B_VERIFICATION.md.
+- Owner Designer save/reopen/runtime review remains pending. No staging, commit,
+  push, merge or P3-C/P3-D/P4 work. Untracked fines PDF remains untouched.
 
 ## 2026-11-27 - P3-A missing driver-grid data repair completed
 
@@ -493,3 +532,19 @@ The unrelated untracked fines PDF remains untouched and excluded.
   The checkpoint includes only driver form/binding/lifecycle fixes, driver tests
   and their documentation. Unrelated uncommitted P3-B work and the fines PDF are
   excluded and preserved locally. P3-C remains unstarted; no merge is authorized.
+
+## 2026-11-27 - P3-B checkpoint publication approved
+
+- Owner requested committing and pushing local P3-B files under new branch P3-B.
+  Created the branch from published P3-A repair `2d7caaf`; live remote inspection
+  confirmed P3-B did not already exist. Preserve the P3-A branch and driver repair.
+- Checkpoint includes vehicle implementation, tests, phase documentation, and
+  current owner Main Designer/resources with both Main artwork source images.
+  Unrelated fines PDF remains untouched and excluded. No database writes or P3-C.
+- Full Debug build passed with 21 warnings and zero errors: the previous 17 plus
+  four CS8600 casts in the current Main Designer. Fresh test commands/results and
+  publication scope are recorded in P3_B_VERIFICATION.md.
+- Fresh vehicle service 15/15, vehicle UI 12/12 and driver UI 10/10 passed. Main UI
+  initially passed 11/12 because its old test required empty artwork placeholders.
+  Updated the two assertions to require loaded images; rebuilt and passed 12/12.
+  Normalized Main Designer comment whitespace; no production behavior change.

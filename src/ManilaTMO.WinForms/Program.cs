@@ -39,9 +39,11 @@ internal static class Program
                 new Pbkdf2PasswordVerifier(), session, logger);
             var personnel = new SqlPersonnelRepository(new());
             var drivers = new SqlDriverRepository(new());
+            var vehicles = new SqlVehicleRepository(new());
             using var context = new ManilaApplicationContext(service, authentication, session, logger,
                 () => new PersonnelService(personnel, personnel, session, logger),
-                () => new DriverService(drivers, personnel, session, logger));
+                () => new DriverService(drivers, personnel, session, logger),
+                () => new VehicleService(vehicles, session, logger));
             Application.Run(context);
         }
         catch (Exception exception)

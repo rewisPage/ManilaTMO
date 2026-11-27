@@ -4,6 +4,13 @@ Last updated: **27 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **P3-B checkpoint publication approved on 27 November 2026.** The owner requested
+  committing and pushing the local P3-B files under new branch `P3-B`. Created it
+  from published P3-A driver repair `2d7caaf`. The checkpoint includes vehicle
+  implementation/tests, documentation and the owner's current Main Designer/artwork.
+  The unrelated fines PDF stays excluded. This approval supersedes earlier P3-B
+  commit/push restrictions below; no merge or P3-C work is authorized.
+
 - **P3-A grid repair completed on 27 November after the interrupted repair.**
   Reviewed all P3-A changelog entries. Missing Designer columns caused the original
   blank grid despite a successful driver count. Completed the persisted partial
@@ -16,6 +23,26 @@ Last updated: **27 November 2026 (Asia/Manila)**.
   work. The owner subsequently approved committing and pushing the driver fix
   to P3-A; unrelated P3-B work remains excluded. No merge or P3-C work. See the 27 November follow-up in
   [P3_A_VERIFICATION.md](P3_A_VERIFICATION.md).
+  Owner reported the vehicle management form working fine; this records that
+  review without claiming every vehicle Designer/editor checklist item passed.
+
+- **P3-B implemented after explicit approval on 24 November; owner vehicle-management review recorded.**
+  Vehicle registration, exact plate/owner searches, permitted edits, deactivation
+  and Main navigation are implemented on `codex/p3-b-vehicle-registration` from
+  published P3-A `6aa1dbd`. VehiclesForm and VehicleEditForm have named controls,
+  explicit bound columns and ordinary Designer files for manual refinement.
+  Full build: 17 existing warnings / zero errors. Vehicle checks: 15/15 service,
+  20/20 SQL, 12/12 UI; driver/personnel/authentication/UI regressions passed.
+  Scratch SQL acceptance and both CLI verifiers passed. Application seed acceptance
+  exits 1 because existing Drivers values differ in MobileNumber, IsActive and
+  UpdatedAt (one row per field); no reset was attempted. DBCC found zero constraint
+  failures, both databases retain 42,030 rows, and all-ten-table fingerprints show
+  P3-B preserved existing values. See [P3_B_PLAN.md](P3_B_PLAN.md) and
+  [P3_B_VERIFICATION.md](P3_B_VERIFICATION.md) for commands, the corrected initial
+  SQL failure, evidence and limits. Owner confirmed the vehicle management form
+  works; individual editor/Designer checklist results remain unverified.
+  P3-B commit/push is now approved as recorded above; no merge. P3-C/P3-D/P4 remain
+  unauthorized and unstarted. Earlier authorization statements below are historical.
 
 - **P3-A complete; owner form review and local checkpoint approval recorded.**
   Driver registration, viewing/editing, deactivation and all three required SQL
@@ -116,8 +143,13 @@ editor. Profile saves update only allowed contact/address fields and UpdatedAt;
 session end closes child windows. Main also opens Driver Management and its editor:
 all driver fields, nationwide province-aware addresses, type-aware license validation,
 DOB-based age/search and deactivation retaining historical references. Inactive
-drivers remain viewable. Vehicle/violation/enforcer CRUD, ticket entry, reports,
-dashboard and detailed Activity Log remain unimplemented.
+drivers remain viewable. Main also opens Vehicles: registration against an active
+existing driver, exact plate/owner searches, descriptive edits and deactivation.
+The registered owner is fixed; a plate can change only before any ticket references
+it, including deleted tickets. Inactive vehicles are view-only. An owner becoming
+inactive does not prevent descriptive edits or deactivate the vehicle.
+Violation/enforcer CRUD, ticket entry, reports, dashboard and detailed Activity Log
+remain unimplemented.
 
 ## Application architecture
 

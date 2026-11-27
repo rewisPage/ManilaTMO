@@ -181,7 +181,7 @@ verify ordinary layout/control editing, privately sign in, check all searches,
 address cascades, validation/confirmations, resizing/tab order and logout with an
 editor open. Cancel mutations against demo records; SQL persistence is already
 tested on rolled-back scratch fixtures. Constructor tests do not establish an
-actual Visual Studio Designer round-trip. Do not begin P3-B without approval.
+actual Visual Studio Designer round-trip. P3-B was subsequently approved as recorded below.
 
 ### P3-A read-only grid check
 
@@ -199,3 +199,43 @@ database and checks Active/All/Inactive row counts and displayed cell values. It
 uses a test in-memory session, does not log in or modify records, and prints only
 counts. It is not a password/authentication test. Normal Windows SQL access is
 required. See the 27 November P3-A verification follow-up for actual results.
+
+## P3-B vehicle checks
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --vehicles
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --vehicles-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --vehicles-sql --allow-scratch-writes
+```
+
+The service mode runs 15 groups: plate normalization/character rules, required
+fields, fixed owner, protected plates, legacy plate casing, inactive-owner edits,
+status/search semantics, snapshots, session isolation, cancellation and safe errors.
+The UI mode runs 12 groups on a real STA message loop with synthetic repositories.
+It checks named Designer controls and eight column bindings before/after loading,
+exact owner lookup and invalidation, search/Clear, read-only modes, save freezing,
+uncertain registration reconciliation, stale edits, retry, child reuse and logout.
+Default/minimum PNGs and safe logs are saved in ignored `tmp/p3-b/<run-id>/`.
+
+The SQL mode runs 20 groups, using the production queries and only new synthetic
+scratch fixtures. It checks `ManilaTMO_P1A_Verification` before writes and rolls
+back all fixtures. It never commits or updates existing demo rows. All ten tables
+are fingerprinted before/after, including existing rows before rollback. Application
+reads use `ManilaTMO`; scratch identity counters may advance. Missing the explicit
+write gate exits 1 before database access. Shared driver SQL fixture/fingerprint
+helpers retain their original default behavior.
+
+SQL coverage includes registration, duplicate active/inactive plates, missing and
+newly inactive owners, both exact searches, literal injection/wildcard inputs,
+permitted corrections, immutable owner, case-only conflicts, actor eligibility,
+late/deleted ticket references, independent owner/violating driver, preserved
+charges and safe failure. A separate scratch connection verifies owner-lock
+contention through an exclusive SELECT; it changes no existing owner values.
+The late-ticket test inserts a reference after loading the editor snapshot, within
+the rollback transaction. It is not a simultaneous two-session committed race.
+
+Owner review is pending for actual Designer edit/save/reopen and interactive
+confirmation, keyboard, resizing and logout behavior. Constructor/binding tests
+alone do not establish a Designer round-trip. Cancel changes to existing demo data.
+Full evidence and the pre-existing application seed-value discrepancy are in
+`docs/P3_B_VERIFICATION.md`. No P3-C work is authorized.

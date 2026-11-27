@@ -58,8 +58,8 @@ internal static class P2BUiTests
             Require(Control<PictureBox>(login, "logoPictureBox").Image is not null && login.Icon is not null);
             Require(Control<PictureBox>(main, "logoPictureBox").Image is not null && main.Icon is not null);
             Require(Control<PictureBox>(login, "loginPosterPictureBox").Parent is not null);
-            Require(Control<PictureBox>(main, "mainBannerPictureBox").Image is null);
-            Require(Control<PictureBox>(main, "mainPosterPictureBox").Image is null);
+            Require(Control<PictureBox>(main, "mainBannerPictureBox").Image is { Width: > 0, Height: > 0 });
+            Require(Control<PictureBox>(main, "mainPosterPictureBox").Image is { Width: > 0, Height: > 0 });
             login.Dispose(); login.Dispose(); main.Dispose(); main.Dispose();
             return Task.CompletedTask;
         });

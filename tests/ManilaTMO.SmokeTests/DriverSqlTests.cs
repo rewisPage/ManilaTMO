@@ -13,7 +13,7 @@ namespace ManilaTMO.SmokeTests;
 
 internal static class DriverSqlTests
 {
-    private static readonly (string Table, string Key)[] Tables = [("Drivers","DriverID"),("Vehicles","VehicleID"),("Tickets","TicketID"),
+    internal static readonly (string Table, string Key)[] Tables = [("Drivers","DriverID"),("Vehicles","VehicleID"),("Tickets","TicketID"),
         ("TicketViolations","TicketViolationID"),("LicenseTypes","LicenseTypeID"),("GeographicLocations","GeographicLocationID"),
         ("AgencyPersonnel","PersonnelID"),("UserAccounts","UserAccountID"),("Violations","ViolationID"),("TrafficEnforcers","TrafficEnforcerID")];
     internal static async Task RunAsync(Suite suite, string root)
@@ -198,9 +198,9 @@ internal static class DriverSqlTests
         });
         await suite.Check("Existing rows in all ten tables remain unchanged before fixture rollback",async()=>Require(before.SequenceEqual(await FingerprintAllAsync(connection,tx,keys))));
     }
-    private static async Task<(AuthenticatedSession Actor,DriverEdit Edit)> SeedContextAsync(SqlConnection c,SqlTransaction tx)
+    internal static async Task<(AuthenticatedSession Actor,DriverEdit Edit)> SeedContextAsync(SqlConnection c,SqlTransaction tx, string prefix = "P3A")
     {
-        string tag="P3A"+Guid.NewGuid().ToString("N")[..14];
+        string tag=prefix+Guid.NewGuid().ToString("N")[..14];
         await using var command=new SqlCommand("""
             INSERT dbo.AgencyPersonnel(PersonnelNumber,FirstName,LastName,StreetSubdivision,GeographicLocationID,ZipCode)
             SELECT @tag,N'Rollback',N'Only',N'Test',MIN(GeographicLocationID),'1000' FROM dbo.GeographicLocations WHERE CityMunicipalityCode='1380600000';
@@ -216,7 +216,7 @@ internal static class DriverSqlTests
             DateOfBirth=new(2000,11,23),RegionCode=r.GetString(1),ProvinceCode=r.IsDBNull(2)?null:r.GetString(2),CityCode=r.GetString(3),Contact=DriverTests.Edit.Contact with {GeographicLocationID=r.GetInt32(0)}};
         return(new(account,person,tag,tag,"Rollback only"),edit);
     }
-    private static async Task<byte[]> FingerprintAllAsync(SqlConnection c,SqlTransaction? tx=null,Dictionary<string,int>? maxKeys=null)
+    internal static async Task<byte[]> FingerprintAllAsync(SqlConnection c,SqlTransaction? tx=null,Dictionary<string,int>? maxKeys=null)
     {
         using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         foreach(var (table,key) in Tables)

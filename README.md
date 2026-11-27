@@ -1,7 +1,8 @@
 # Manila-TMO Driver Violations Management System
 
 Event-Driven Programming coursework. **Phase P2 and P3-A Driver Management complete:
-automated verification passed and owner form review was confirmed on 24 November.**
+automated verification passed and owner form review was confirmed on 24 November.
+P3-B Vehicle Registration is implemented; owner Designer/runtime review is pending.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -18,7 +19,7 @@ clicks are disabled, and closing cancels an active check.
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
 Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
-Agency Personnel, My Profile and Drivers are available from Main. Other module
+Agency Personnel, My Profile, Drivers and Vehicles are available from Main. Other module
 navigation is disabled until its phase is approved.
 
 The read-only directory searches actual personnel by exact Personnel ID Number or
@@ -31,8 +32,8 @@ both windows. Failed or interrupted saves require reloading to check stored valu
 
 The application uses the local SQL Server **ManilaTMO** database. Profile saves
 update allowed fields and UpdatedAt; account identity/passwords and other personnel
-cannot be edited. There is no staff registration or account administration. Vehicle,
-violation and enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
+cannot be edited. There is no staff registration or account administration.
+Violation and enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
 [P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
 
 Drivers supports registration, view/edit and confirmed deactivation. Search by
@@ -58,6 +59,31 @@ DataPropertyName bindings when refining appearance. A missing-column regression
 was repaired on 27 November and verified by saving/reopening in Visual Studio.
 Rebuild before running; `--drivers-ui` checks visible cell values and disposal,
 and `--drivers-ui-sql` checks the grid against existing local data without writes.
+
+Vehicles supports registration, view/edit and confirmed deactivation. Search by
+exact plate number, exact owner license/permit number, or both, with Active/Inactive/All
+status. Registration requires finding an existing active driver as the owner.
+Changing the lookup input clears that selection; the database rechecks eligibility
+on Save. The owner cannot change after registration. Plates are trimmed and saved
+in uppercase, accept 1–20 printable ASCII characters including a letter or digit,
+and retain interior spaces/punctuation. No universal plate mask is imposed.
+Plate corrections are allowed only before any ticket references the vehicle;
+deleted tickets also protect the plate. Type, color and make remain editable on
+active vehicles even if their owner becomes inactive. Deactivation retains history.
+
+Open `VehiclesForm.cs` and `VehicleEditForm.cs` with **View Designer**. Select named
+controls through Document Outline; edit their text, size, layout, docking, fonts
+and colors normally. The editor groups fields under `vehicleDetailsGroup` and
+`registeredOwnerGroup`; the list's eight named grid columns retain explicit
+DataPropertyName bindings. Preserve control names, event handlers and bindings.
+Save and reopen Designer, then rerun `--vehicles-ui` after visual refinements.
+The parameterless constructors do no database work; layout is separate from
+services and SQL. See [P3-B verification](docs/P3_B_VERIFICATION.md).
+
+P3-B verification passed 15 service, 20 SQL and 12 UI groups with existing data
+preserved. The older application seed comparison flags current driver mobile/status/
+timestamp differences from the original demo values; constraints and both setup-tool
+verifiers pass. These existing differences were retained, not reset.
 
 ## Structure
 
