@@ -1,8 +1,40 @@
 # Manila-TMO project status
 
-Last updated: **27 November 2026 (Asia/Manila)**.
+Last updated: **30 November 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **30 November: P3-C checkpoint publication approved.** All edited/new project
+  files, including regression safeguards and the reference-only PDF, are included.
+  Owner restored Driver Designer from P3-B and reports Vehicles working. Current
+  checkpoint branch: P3-C. No P3-D or PDF import. See the latest verification entry.
+  Earlier publication restrictions below are historical.
+
+- **P3-C implementation delivered after explicit approval on 27 November.**
+  Branch `codex/p3-c-violations-catalog` from published P3-B `60103ca`. Added
+  Designer-editable Violations list/editor, typed grid binding, SQL paging,
+  validation, legacy-category retention, protected codes and historical snapshot
+  preservation. Full build: 21 existing warnings / zero errors. New checks:
+  service 14/14, UI 10/10, SQL 17/17; earlier module regressions pass. Both databases
+  retain 42,030 rows; all-ten-table fingerprints prove existing data preservation.
+  Application seed acceptance still reports the known driver-value conflict;
+  scratch acceptance, both CLI verifiers and constraint checks pass. No reset.
+  Owner Driver/Personnel Designer edits and compiled PDF hashes are unchanged.
+  Manual Designer save/reopen/runtime review is pending; see
+  [P3_C_VERIFICATION.md](P3_C_VERIFICATION.md). No commit/push/merge. Stop before P3-D;
+  P3.5 reference review/import remains separately gated after P3-D and before P4.
+
+- **P3-C planning authorized on 27 November; implementation not yet approved.**
+  Reread the original pasted P3 request and prepared [P3_C_PLAN.md](P3_C_PLAN.md).
+  Scope: existing-table Violations CRUD/search/deactivation, historical fine/name
+  preservation, Designer-friendly forms and paged browsing for a larger catalog.
+  Preserve legacy `Fictional sample` categories; test using fictional data only.
+  Compiled-reference review/import is deferred to separately approved **P3.5 after
+  P3-D and before P4**. No import, complex fine schedule schema or official-rate
+  claim in P3-C. P3-B publication is verified at local/live `60103ca`; P3-A repair
+  remains included. Current Driver/Personnel Designer edits and the untracked fines
+  PDF are untouched. No code, build/tests, SQL, branch changes or publication in
+  this planning task. Earlier phase authorization statements below are historical.
 
 - **P3-B checkpoint publication approved on 27 November 2026.** The owner requested
   committing and pushing the local P3-B files under new branch `P3-B`. Created it
@@ -461,3 +493,4 @@ This publication record is saved in a follow-up documentation commit. Earlier
 push-unauthorized statements describe the state before this explicit approval.
 No application changes, database operations, test reruns, merge or P3-B work.
 The unrelated untracked fines PDF remains untouched and excluded.
+

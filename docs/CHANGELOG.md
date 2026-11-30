@@ -548,3 +548,80 @@ The unrelated untracked fines PDF remains untouched and excluded.
   initially passed 11/12 because its old test required empty artwork placeholders.
   Updated the two assertions to require loaded images; rebuilt and passed 12/12.
   Normalized Main Designer comment whitespace; no production behavior change.
+
+## 2026-11-27 - P3-C Violations Catalog plan prepared
+
+- Owner authorized the implementation plan, with a separate coding approval gate.
+  Reread original Pasted text.txt and case-study requirements; inspected planning,
+  handoff, verification, schema/trigger/seed and existing source contracts.
+- Confirmed published P3-B local/live commit `60103ca`. Preserved local Driver and
+  Personnel Designer edits and untracked compiled fines PDF. No branch/staging/
+  commit/push/merge or application edits in this task.
+- Added P3_C_PLAN.md: Designer-friendly CRUD, decimal validation, protected
+  referenced codes, unchanged historical fine/name snapshots, legacy category
+  retention and SQL-paged browsing for the future larger catalog.
+- Recorded owner's **P3.5 after P3-D and before P4** boundary for separate reference
+  review/import. No PDF import, automatic official-penalty claims, complex schedule
+  schema or new category table. Existing demo data is read-only in tests; planned
+  mutation/scale checks use new fictional rollback-only scratch fixtures.
+- No build/test/live SQL run. First case-study text extraction hit Windows encoding;
+  UTF-8 rerun succeeded. Plan records actual inspection evidence and proposed tests.
+  Stop pending P3-C implementation approval; later phases remain separately gated.
+
+## 2026-11-27 - P3-C Violations Catalog implemented
+
+- Owner approved implementing P3-C only. Created `codex/p3-c-violations-catalog`
+  from published P3-B `60103ca`, preserving owner Driver/Personnel Designer edits.
+- Added model/repository/service, two ordinary Designer forms with typed catalog
+  BindingSource, explicit columns and Main navigation. SQL searches page 50 rows
+  with literal code/name matching, category and status filters. Full description
+  editing and readonly inactive browsing support a larger future catalog.
+- Added decimal bounds/precision validation, project category choices with legacy
+  retention, guarded referenced codes, actor/session checks, original-value
+  concurrency checks and reload reconciliation for uncertain saves. Catalog writes
+  never update historical ticket name/fine snapshots. No schema/seed/package edits.
+- Service 14/14, UI 10/10, SQL 17/17 passed, including 1,000-row fictional paging
+  and historical snapshot preservation. Visual review prompted Windows newline
+  display normalization and scrollable/selectable inactive descriptions; final UI
+  10/10. Baseline/final full build: 21 existing warnings, zero errors.
+- Earlier module service/UI/SQL checks, P0/P1, schema dictionary/syntax and setup
+  self-tests pass. All-ten-table fingerprints preserve existing values; both DBs
+  retain 42,030 rows. Application seed verifier exits 1 for the known driver-value
+  conflict; scratch seed verification, both CLI verifiers and DBCC checks pass.
+- Whole-tree whitespace check reports pre-existing owner Designer trailing spaces;
+  those files are preserved byte-for-byte. P3-C-only whitespace checks and remaining
+  manual limits are recorded in P3_C_VERIFICATION.md. No commit/push/merge or P3-D.
+  Compiled PDF untouched: no import/official penalty claims; P3.5 remains deferred.
+
+## 2026-11-30 - P3-C checkpoint approval and grid regression protection
+
+Owner requested committing and pushing all edited/new project files to new branch
+P3-C, reported Vehicles working, and restored DriversForm.Designer.cs from P3-B.
+The restored Driver Designer matches HEAD and is preserved. This approval supersedes
+historical publication restrictions. No P3-D, P3.5 import, P4 or merge is authorized.
+The compiled fines PDF is included as a reference only, without importing records
+or claiming its amounts are verified government penalties.
+
+Vehicle repair restored eight explicit columns removed by Designer serialization,
+added a typed Designer BindingSource, and guarded selection during disposal.
+The original query returned records but AutoGenerateColumns=false and absent column
+initialization made the grid blank. Baseline vehicle UI was 9/12; repaired UI 12/12.
+Added populated cell-value checks across implemented grids and the reusable
+Test-ImplementedModules.ps1 gate; AGENTS.md requires it after future form/module work.
+The first runner attempt incorrectly lost the PowerShell process ExitCode; retaining
+the process handle fixed it. The 29 November full gate then passed all 15 entries.
+
+An agent IDE save/reopen check was interrupted by conflicting unsaved buffers.
+Automatic approval review blocked overwriting repaired files with stale IDE contents.
+Owner later authorized reload and now reports Vehicles working; an agent-completed
+Designer round trip is not claimed. Preserve the owner's current files for publication.
+
+Checkpoint verification (30 November):
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql`
+completed exit 0: all 15 build/test entries passed, no timeouts; full build 21 existing
+warnings, zero errors. Evidence: tmp/regression-20261130-114116-2096fb37/results.csv.
+No SQL mutation suites were run for this publication. Earlier SQL write checks
+remain historical. `git diff --check` reports only preserved Personnel Designer
+comment whitespace; no behavioral edits were made to normalize owner output.
+Initial sandboxed git ls-remote failed connectivity; elevated retry succeeded and
+confirmed P3-C absent. Publication uses ordinary push, without force or merge.

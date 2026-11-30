@@ -1,5 +1,8 @@
 using System.Diagnostics;
 using System.Drawing.Imaging;
+using ManilaTMO.WinForms.Data;
+using ManilaTMO.WinForms.Infrastructure;
+using ManilaTMO.WinForms.Services;
 using ManilaTMO.WinForms.Forms;
 using ManilaTMO.WinForms.Models;
 using static ManilaTMO.SmokeTests.AuthenticationTests;
@@ -9,16 +12,17 @@ namespace ManilaTMO.SmokeTests;
 
 internal static class VehicleUiTests
 {
-    internal static Task RunAsync(Suite suite)
+    internal static Task RunAsync(Suite suite, bool sql = false)
     {
         var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread = new Thread(() =>
         {
             try
             {
+                Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
                 Application.SetHighDpiMode(HighDpiMode.SystemAware); Application.EnableVisualStyles();
                 using var host = new Form { Opacity = 0, ShowInTaskbar = false, Width = 1, Height = 1 };
-                host.Shown += async (_, _) => { try { await ChecksAsync(suite); done.SetResult(); } catch (Exception e) { done.SetException(e); } finally { host.Close(); } };
+                host.Shown += async (_, _) => { try { if (sql) await SqlReadChecksAsync(suite); else await ChecksAsync(suite); done.SetResult(); } catch (Exception e) { done.SetException(e); } finally { host.Close(); } };
                 Application.Run(host);
             }
             catch (Exception e) { done.TrySetException(e); }
@@ -31,6 +35,7 @@ internal static class VehicleUiTests
         {
             var list = new VehiclesForm(); var edit = new VehicleEditForm(); var grid = C<DataGridView>(list, "grid");
             Require(grid.Columns.Count == 8 && !grid.AutoGenerateColumns);
+            Require(grid.DataSource is BindingSource { DataSource: Type type } && type == typeof(VehicleRecord));
             Require(grid.Columns.Cast<DataGridViewColumn>().Select(c => c.DataPropertyName).SequenceEqual(new[] { "PlateNumber", "VehicleType", "VehicleColor", "VehicleMake", "OwnerLicenseNumber", "OwnerName", "OwnerStatus", "Status" }));
             Require(C<GroupBox>(edit, "vehicleDetailsGroup").Controls.Count == 1 && C<GroupBox>(edit, "registeredOwnerGroup").Controls.Count == 1);
             Require(C<TextBox>(edit, "plateTextBox").MaxLength == 20 && C<Panel>(edit, "scrollPanel").AutoScroll);
@@ -43,10 +48,13 @@ internal static class VehicleUiTests
         });
         await suite.Check("Bound list keeps eight columns; search, empty results and Clear work", async () =>
         {
-            var repo = new FakeRepository(); using var list = new VehiclesForm(Service(repo), () => Service(repo), () => DriverTests.Service(new())); list.Show();
+            var repo = new FakeRepository(); using var list = new VehiclesForm(Service(repo), () => Service(repo), () => DriverTests.Service(new()));
+            C<DataGridView>(list, "grid").DataError += (_, e) => e.ThrowException = true;
+            list.Show();
             await Until(() => C<DataGridView>(list, "grid").Rows.Count == 1);
             var grid = C<DataGridView>(list, "grid"); Require(grid.Columns.Count == 8 && !grid.AutoGenerateColumns);
-            Require(Convert.ToString(grid.Rows[0].Cells[0].Value) == Edit.PlateNumber);
+            GridChecks.AssertBoundValues(grid);
+            AssertCells(grid.Rows[0], repo.Row);
             Snapshot(list, suite.Directory, "vehicles-list");
             C<TextBox>(list, "plateSearchTextBox").Text = "MISS"; C<Button>(list, "searchButton").PerformClick(); await Until(() => grid.Rows.Count == 0);
             Require(!C<Button>(list, "editButton").Enabled && !C<Button>(list, "deactivateButton").Enabled);
@@ -134,6 +142,42 @@ internal static class VehicleUiTests
             var edit = list.OwnedForms.OfType<VehicleEditForm>().Single(); await Loaded(edit); C<TextBox>(edit, "makeTextBox").Text = "Unsaved";
             main.LogoutRequested += (_, _) => session.Clear(); C<Button>(main, "logoutButton").PerformClick();
             await Until(() => main.IsDisposed && list.IsDisposed && edit.IsDisposed); Require(repo.Writes == 0);
+        });
+    }
+    private static void AssertCells(DataGridViewRow row, VehicleRecord record)
+    {
+        foreach (var (column, value) in new[] { ("plateColumn", record.PlateNumber), ("typeColumn", record.VehicleType),
+            ("colorColumn", record.VehicleColor), ("makeColumn", record.VehicleMake), ("ownerLicenseColumn", record.OwnerLicenseNumber),
+            ("ownerNameColumn", record.OwnerName), ("ownerStatusColumn", record.OwnerStatus), ("statusColumn", record.Status) })
+            Require(row.DataGridView!.Columns[column].Visible && Convert.ToString(row.Cells[column].FormattedValue) == value);
+    }
+    private static async Task SqlReadChecksAsync(Suite suite)
+    {
+        await suite.Check("Actual application vehicle rows render all eight cells for every status without writes", async () =>
+        {
+            var repo = new SqlVehicleRepository(new());
+            var session = PersonnelTests.Session(); // Test identity: no login or write calls in this check.
+            var logger = new FileExceptionLogger(Path.Combine(suite.Directory, "logs"));
+            VehicleService CreateService() => new(repo, session, logger);
+            using var list = new VehiclesForm(CreateService(), CreateService,
+                () => new DriverService(new SqlDriverRepository(new()), new SqlPersonnelRepository(new()), session, logger));
+            var grid = C<DataGridView>(list, "grid"); grid.DataError += (_, e) => e.ThrowException = true;
+            list.Show(); await Until(() => C<Button>(list, "searchButton").Enabled);
+            foreach (var status in new[] { VehicleStatusFilter.Active, VehicleStatusFilter.All, VehicleStatusFilter.Inactive })
+            {
+                C<ComboBox>(list, "statusComboBox").SelectedIndex = (int)status;
+                await list.RefreshRecordsAsync();
+                var expected = await repo.SearchAsync(new(Status: status), default);
+                Require(grid.Columns.Count == 8 && !grid.AutoGenerateColumns && grid.Rows.Count == expected.Count);
+                Require(C<Label>(list, "statusLabel").Text == (expected.Count == 0 ? "No matching vehicles." : $"{expected.Count} vehicle(s)."));
+                foreach (DataGridViewRow row in grid.Rows)
+                {
+                    var record = (VehicleRecord)row.DataBoundItem;
+                    Require(expected.Any(r => r.VehicleID == record.VehicleID)); AssertCells(row, record);
+                }
+                Console.WriteLine($"Verified {status}: {expected.Count} vehicle(s) with bound cell values.");
+            }
+            list.Close();
         });
     }
     private static VehicleEditForm Editor(FakeRepository repo, DriverTests.FakeRepository? drivers = null, int? id = null)

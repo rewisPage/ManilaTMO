@@ -17,10 +17,11 @@ internal static class VehicleTests
         bool offline = args.SequenceEqual(new[] { "--vehicles" });
         bool sql = args.SequenceEqual(new[] { "--vehicles-sql", "--allow-scratch-writes" });
         bool ui = args.SequenceEqual(new[] { "--vehicles-ui" });
-        if (!offline && !sql && !ui) { Console.WriteLine("FAIL: use --vehicles, --vehicles-ui, or --vehicles-sql --allow-scratch-writes."); return 1; }
+        bool uiSql = args.SequenceEqual(new[] { "--vehicles-ui-sql" });
+        if (!offline && !sql && !ui && !uiSql) { Console.WriteLine("FAIL: use --vehicles, --vehicles-ui, --vehicles-ui-sql, or --vehicles-sql --allow-scratch-writes."); return 1; }
         string directory = Path.Combine(root, "tmp", "p3-b", Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         var suite = new Suite(directory, "vehicle");
-        try { if (offline) await OfflineAsync(suite); else if (sql) await VehicleSqlTests.RunAsync(suite, root); else await VehicleUiTests.RunAsync(suite); }
+        try { if (offline) await OfflineAsync(suite); else if (sql) await VehicleSqlTests.RunAsync(suite, root); else await VehicleUiTests.RunAsync(suite, uiSql); }
         catch (Exception e) { suite.Fail("Vehicle infrastructure", e); }
         return suite.Finish();
     }

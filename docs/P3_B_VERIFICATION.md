@@ -242,3 +242,26 @@ vehicle UI `p3-b/9e4947330b4d452dafd2762fd67a9aa5`, driver UI
 An inspection command used an unsupported Windows rg wildcard path and another
 used nonexistent UiTests.cs; corrected to explicit Main paths and P2BUiTests.cs.
 These inspection failures were not test passes.
+
+## 2026-11-30 - P3-C checkpoint approval and grid regression protection
+
+Owner requested committing and pushing all edited/new project files to new branch
+P3-C, reported Vehicles working, and restored DriversForm.Designer.cs from P3-B.
+The restored Driver Designer matches HEAD and is preserved. This approval supersedes
+historical publication restrictions. No P3-D, P3.5 import, P4 or merge is authorized.
+The compiled fines PDF is included as a reference only, without importing records
+or claiming its amounts are verified government penalties.
+
+Vehicle repair restored eight explicit columns removed by Designer serialization,
+added a typed Designer BindingSource, and guarded selection during disposal.
+The original query returned records but AutoGenerateColumns=false and absent column
+initialization made the grid blank. Baseline vehicle UI was 9/12; repaired UI 12/12.
+Added populated cell-value checks across implemented grids and the reusable
+Test-ImplementedModules.ps1 gate; AGENTS.md requires it after future form/module work.
+The first runner attempt incorrectly lost the PowerShell process ExitCode; retaining
+the process handle fixed it. The 29 November full gate then passed all 15 entries.
+
+An agent IDE save/reopen check was interrupted by conflicting unsaved buffers.
+Automatic approval review blocked overwriting repaired files with stale IDE contents.
+Owner later authorized reload and now reports Vehicles working; an agent-completed
+Designer round trip is not claimed. Preserve the owner's current files for publication.

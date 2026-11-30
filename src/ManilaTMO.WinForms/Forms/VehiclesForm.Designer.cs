@@ -14,6 +14,7 @@ partial class VehiclesForm
     private Label statusComboBoxLabel = null!;
     private ComboBox statusComboBox = null!;
     private DataGridView grid = null!;
+    private BindingSource vehiclesBindingSource = null!;
     private DataGridViewTextBoxColumn plateColumn = null!;
     private DataGridViewTextBoxColumn typeColumn = null!;
     private DataGridViewTextBoxColumn colorColumn = null!;
@@ -38,19 +39,7 @@ partial class VehiclesForm
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
-        rootLayout = new TableLayoutPanel();
-        rootLayout.SuspendLayout();
-        titleLabel = new Label();
-        searchPanel = new TableLayoutPanel();
-        searchPanel.SuspendLayout();
-        plateSearchTextBoxLabel = new Label();
-        plateSearchTextBox = new TextBox();
-        ownerSearchTextBoxLabel = new Label();
-        ownerSearchTextBox = new TextBox();
-        statusComboBoxLabel = new Label();
-        statusComboBox = new ComboBox();
-        grid = new DataGridView();
-        ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
+        vehiclesBindingSource = new BindingSource(components);
         plateColumn = new DataGridViewTextBoxColumn();
         typeColumn = new DataGridViewTextBoxColumn();
         colorColumn = new DataGridViewTextBoxColumn();
@@ -59,8 +48,17 @@ partial class VehiclesForm
         ownerNameColumn = new DataGridViewTextBoxColumn();
         ownerStatusColumn = new DataGridViewTextBoxColumn();
         statusColumn = new DataGridViewTextBoxColumn();
+        rootLayout = new TableLayoutPanel();
+        titleLabel = new Label();
+        searchPanel = new TableLayoutPanel();
+        plateSearchTextBoxLabel = new Label();
+        plateSearchTextBox = new TextBox();
+        ownerSearchTextBoxLabel = new Label();
+        ownerSearchTextBox = new TextBox();
+        statusComboBoxLabel = new Label();
+        statusComboBox = new ComboBox();
+        grid = new DataGridView();
         actionsPanel = new FlowLayoutPanel();
-        actionsPanel.SuspendLayout();
         searchButton = new Button();
         clearButton = new Button();
         addButton = new Button();
@@ -68,78 +66,129 @@ partial class VehiclesForm
         deactivateButton = new Button();
         closeButton = new Button();
         statusLabel = new Label();
+        rootLayout.SuspendLayout();
+        searchPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
+        actionsPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)vehiclesBindingSource).BeginInit();
+        vehiclesBindingSource.DataSource = typeof(Models.VehicleRecord);
         SuspendLayout();
-        rootLayout.Name = "rootLayout";
-        rootLayout.Dock = DockStyle.Fill;
+        //
+        // rootLayout
+        //
         rootLayout.ColumnCount = 1;
-        rootLayout.RowCount = 5;
         rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        rootLayout.Controls.Add(titleLabel, 0, 0);
+        rootLayout.Controls.Add(searchPanel, 0, 1);
+        rootLayout.Controls.Add(grid, 0, 2);
+        rootLayout.Controls.Add(actionsPanel, 0, 3);
+        rootLayout.Controls.Add(statusLabel, 0, 4);
+        rootLayout.Dock = DockStyle.Fill;
+        rootLayout.Location = new Point(0, 0);
+        rootLayout.Name = "rootLayout";
+        rootLayout.Padding = new Padding(20);
+        rootLayout.RowCount = 5;
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 82F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-        rootLayout.Padding = new Padding(20);
+        rootLayout.Size = new Size(1140, 680);
         rootLayout.TabIndex = 0;
-        titleLabel.Name = "titleLabel";
-        titleLabel.Text = "Vehicle Registration";
+        //
+        // titleLabel
+        //
         titleLabel.Dock = DockStyle.Fill;
-        titleLabel.TextAlign = ContentAlignment.MiddleLeft;
         titleLabel.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
         titleLabel.ForeColor = Color.FromArgb(24, 53, 80);
-        searchPanel.Name = "searchPanel";
-        searchPanel.Dock = DockStyle.Fill;
+        titleLabel.Location = new Point(23, 20);
+        titleLabel.Name = "titleLabel";
+        titleLabel.Size = new Size(1094, 44);
+        titleLabel.TabIndex = 0;
+        titleLabel.Text = "Vehicle Registration";
+        titleLabel.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // searchPanel
+        //
         searchPanel.ColumnCount = 3;
-        searchPanel.RowCount = 2;
         searchPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 37F));
         searchPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
         searchPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-        searchPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
-        searchPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
-        searchPanel.TabIndex = 0;
-        plateSearchTextBoxLabel.Name = "plateSearchTextBoxLabel";
-        plateSearchTextBoxLabel.Text = "Exact plate number";
-        plateSearchTextBoxLabel.Dock = DockStyle.Fill;
-        plateSearchTextBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
-        plateSearchTextBox.Name = "plateSearchTextBox";
-        plateSearchTextBox.Dock = DockStyle.Fill;
-        plateSearchTextBox.MaxLength = 20;
-        plateSearchTextBox.TabIndex = 0;
         searchPanel.Controls.Add(plateSearchTextBoxLabel, 0, 0);
         searchPanel.Controls.Add(plateSearchTextBox, 0, 1);
-        ownerSearchTextBoxLabel.Name = "ownerSearchTextBoxLabel";
-        ownerSearchTextBoxLabel.Text = "Exact owner license / permit number";
-        ownerSearchTextBoxLabel.Dock = DockStyle.Fill;
-        ownerSearchTextBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
-        ownerSearchTextBox.Name = "ownerSearchTextBox";
-        ownerSearchTextBox.Dock = DockStyle.Fill;
-        ownerSearchTextBox.MaxLength = 25;
-        ownerSearchTextBox.TabIndex = 1;
         searchPanel.Controls.Add(ownerSearchTextBoxLabel, 1, 0);
         searchPanel.Controls.Add(ownerSearchTextBox, 1, 1);
-        statusComboBoxLabel.Name = "statusComboBoxLabel";
-        statusComboBoxLabel.Text = "Record status";
-        statusComboBoxLabel.Dock = DockStyle.Fill;
-        statusComboBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
         searchPanel.Controls.Add(statusComboBoxLabel, 2, 0);
-        statusComboBox.Name = "statusComboBox";
+        searchPanel.Controls.Add(statusComboBox, 2, 1);
+        searchPanel.Dock = DockStyle.Fill;
+        searchPanel.Location = new Point(23, 67);
+        searchPanel.Name = "searchPanel";
+        searchPanel.RowCount = 2;
+        searchPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
+        searchPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+        searchPanel.Size = new Size(1094, 76);
+        searchPanel.TabIndex = 0;
+        //
+        // plateSearchTextBoxLabel
+        //
+        plateSearchTextBoxLabel.Dock = DockStyle.Fill;
+        plateSearchTextBoxLabel.Location = new Point(3, 0);
+        plateSearchTextBoxLabel.Name = "plateSearchTextBoxLabel";
+        plateSearchTextBoxLabel.Size = new Size(398, 28);
+        plateSearchTextBoxLabel.TabIndex = 0;
+        plateSearchTextBoxLabel.Text = "Exact plate number";
+        plateSearchTextBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // plateSearchTextBox
+        //
+        plateSearchTextBox.Dock = DockStyle.Fill;
+        plateSearchTextBox.Location = new Point(3, 31);
+        plateSearchTextBox.MaxLength = 20;
+        plateSearchTextBox.Name = "plateSearchTextBox";
+        plateSearchTextBox.Size = new Size(398, 25);
+        plateSearchTextBox.TabIndex = 0;
+        //
+        // ownerSearchTextBoxLabel
+        //
+        ownerSearchTextBoxLabel.Dock = DockStyle.Fill;
+        ownerSearchTextBoxLabel.Location = new Point(407, 0);
+        ownerSearchTextBoxLabel.Name = "ownerSearchTextBoxLabel";
+        ownerSearchTextBoxLabel.Size = new Size(409, 28);
+        ownerSearchTextBoxLabel.TabIndex = 1;
+        ownerSearchTextBoxLabel.Text = "Exact owner license / permit number";
+        ownerSearchTextBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // ownerSearchTextBox
+        //
+        ownerSearchTextBox.Dock = DockStyle.Fill;
+        ownerSearchTextBox.Location = new Point(407, 31);
+        ownerSearchTextBox.MaxLength = 25;
+        ownerSearchTextBox.Name = "ownerSearchTextBox";
+        ownerSearchTextBox.Size = new Size(409, 25);
+        ownerSearchTextBox.TabIndex = 1;
+        //
+        // statusComboBoxLabel
+        //
+        statusComboBoxLabel.Dock = DockStyle.Fill;
+        statusComboBoxLabel.Location = new Point(822, 0);
+        statusComboBoxLabel.Name = "statusComboBoxLabel";
+        statusComboBoxLabel.Size = new Size(269, 28);
+        statusComboBoxLabel.TabIndex = 2;
+        statusComboBoxLabel.Text = "Record status";
+        statusComboBoxLabel.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // statusComboBox
+        //
         statusComboBox.Dock = DockStyle.Fill;
         statusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-        statusComboBox.TabIndex = 2;
         statusComboBox.Items.AddRange(new object[] { "Active", "Inactive", "All" });
-        searchPanel.Controls.Add(statusComboBox, 2, 1);
-        grid.Name = "grid";
-        grid.Dock = DockStyle.Fill;
-        grid.AutoGenerateColumns = false;
-        grid.AllowUserToAddRows = false;
-        grid.AllowUserToDeleteRows = false;
-        grid.ReadOnly = true;
-        grid.MultiSelect = false;
-        grid.RowHeadersVisible = false;
-        grid.BackgroundColor = Color.White;
-        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        grid.TabIndex = 1;
+        statusComboBox.Location = new Point(822, 31);
+        statusComboBox.Name = "statusComboBox";
+        statusComboBox.Size = new Size(269, 25);
+        statusComboBox.TabIndex = 2;
+        //
+        // grid
+        //
         plateColumn.Name = "plateColumn";
         plateColumn.HeaderText = "Plate";
         plateColumn.DataPropertyName = "PlateNumber";
@@ -189,82 +238,129 @@ partial class VehiclesForm
         statusColumn.FillWeight = 95F;
         statusColumn.ReadOnly = true;
         grid.Columns.AddRange(new DataGridViewColumn[] { plateColumn, typeColumn, colorColumn, makeColumn, ownerLicenseColumn, ownerNameColumn, ownerStatusColumn, statusColumn });
-        grid.SelectionChanged += grid_SelectionChanged;
+        grid.AutoGenerateColumns = false;
+        grid.DataSource = vehiclesBindingSource;
+        grid.AllowUserToAddRows = false;
+        grid.AllowUserToDeleteRows = false;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.BackgroundColor = Color.White;
+        grid.Dock = DockStyle.Fill;
+        grid.Location = new Point(23, 149);
+        grid.MultiSelect = false;
+        grid.Name = "grid";
+        grid.ReadOnly = true;
+        grid.RowHeadersVisible = false;
+        grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.Size = new Size(1094, 416);
+        grid.TabIndex = 1;
         grid.CellDoubleClick += grid_CellDoubleClick;
-        actionsPanel.Name = "actionsPanel";
+        grid.SelectionChanged += grid_SelectionChanged;
+        //
+        // actionsPanel
+        //
+        actionsPanel.Controls.Add(searchButton);
+        actionsPanel.Controls.Add(clearButton);
+        actionsPanel.Controls.Add(addButton);
+        actionsPanel.Controls.Add(editButton);
+        actionsPanel.Controls.Add(deactivateButton);
+        actionsPanel.Controls.Add(closeButton);
         actionsPanel.Dock = DockStyle.Fill;
-        actionsPanel.WrapContents = false;
+        actionsPanel.Location = new Point(23, 571);
+        actionsPanel.Name = "actionsPanel";
+        actionsPanel.Size = new Size(1094, 42);
         actionsPanel.TabIndex = 2;
+        actionsPanel.WrapContents = false;
+        //
+        // searchButton
+        //
+        searchButton.Location = new Point(3, 3);
         searchButton.Name = "searchButton";
-        searchButton.Text = "&Search";
         searchButton.Size = new Size(128, 34);
         searchButton.TabIndex = 0;
+        searchButton.Text = "&Search";
         searchButton.UseVisualStyleBackColor = true;
         searchButton.Click += searchButton_Click;
-        actionsPanel.Controls.Add(searchButton);
+        //
+        // clearButton
+        //
+        clearButton.Location = new Point(137, 3);
         clearButton.Name = "clearButton";
-        clearButton.Text = "C&lear";
         clearButton.Size = new Size(128, 34);
         clearButton.TabIndex = 1;
+        clearButton.Text = "C&lear";
         clearButton.UseVisualStyleBackColor = true;
         clearButton.Click += clearButton_Click;
-        actionsPanel.Controls.Add(clearButton);
+        //
+        // addButton
+        //
+        addButton.Location = new Point(271, 3);
         addButton.Name = "addButton";
-        addButton.Text = "&Register";
         addButton.Size = new Size(128, 34);
         addButton.TabIndex = 2;
+        addButton.Text = "&Register";
         addButton.UseVisualStyleBackColor = true;
         addButton.Click += addButton_Click;
-        actionsPanel.Controls.Add(addButton);
+        //
+        // editButton
+        //
+        editButton.Location = new Point(405, 3);
         editButton.Name = "editButton";
-        editButton.Text = "&View / Edit";
         editButton.Size = new Size(128, 34);
         editButton.TabIndex = 3;
+        editButton.Text = "&View / Edit";
         editButton.UseVisualStyleBackColor = true;
         editButton.Click += editButton_Click;
-        actionsPanel.Controls.Add(editButton);
+        //
+        // deactivateButton
+        //
+        deactivateButton.Location = new Point(539, 3);
         deactivateButton.Name = "deactivateButton";
-        deactivateButton.Text = "&Deactivate";
         deactivateButton.Size = new Size(128, 34);
         deactivateButton.TabIndex = 4;
+        deactivateButton.Text = "&Deactivate";
         deactivateButton.UseVisualStyleBackColor = true;
         deactivateButton.Click += deactivateButton_Click;
-        actionsPanel.Controls.Add(deactivateButton);
+        //
+        // closeButton
+        //
+        closeButton.Location = new Point(673, 3);
         closeButton.Name = "closeButton";
-        closeButton.Text = "&Close";
         closeButton.Size = new Size(128, 34);
         closeButton.TabIndex = 5;
+        closeButton.Text = "&Close";
         closeButton.UseVisualStyleBackColor = true;
         closeButton.Click += closeButton_Click;
-        actionsPanel.Controls.Add(closeButton);
-        statusLabel.Name = "statusLabel";
-        statusLabel.Text = "Ready.";
+        //
+        // statusLabel
+        //
         statusLabel.Dock = DockStyle.Fill;
+        statusLabel.Location = new Point(23, 616);
+        statusLabel.Name = "statusLabel";
+        statusLabel.Size = new Size(1094, 44);
+        statusLabel.TabIndex = 3;
+        statusLabel.Text = "Ready.";
         statusLabel.TextAlign = ContentAlignment.MiddleLeft;
-        rootLayout.Controls.Add(titleLabel, 0, 0);
-        rootLayout.Controls.Add(searchPanel, 0, 1);
-        rootLayout.Controls.Add(grid, 0, 2);
-        rootLayout.Controls.Add(actionsPanel, 0, 3);
-        rootLayout.Controls.Add(statusLabel, 0, 4);
+        //
+        // VehiclesForm
+        //
         AcceptButton = searchButton;
-        CancelButton = closeButton;
         AutoScaleDimensions = new SizeF(7F, 17F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.White;
+        CancelButton = closeButton;
         ClientSize = new Size(1140, 680);
-        MinimumSize = new Size(960, 540);
-        Font = new Font("Segoe UI", 10F);
         Controls.Add(rootLayout);
+        Font = new Font("Segoe UI", 10F);
+        MinimumSize = new Size(960, 540);
         Name = "VehiclesForm";
-        Text = "Vehicles — Manila-TMO";
         StartPosition = FormStartPosition.CenterScreen;
+        Text = "Vehicles — Manila-TMO";
         rootLayout.ResumeLayout(false);
-        rootLayout.PerformLayout();
         searchPanel.ResumeLayout(false);
         searchPanel.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)grid).EndInit();
         actionsPanel.ResumeLayout(false);
-        actionsPanel.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)vehiclesBindingSource).EndInit();
         ResumeLayout(false);
     }
 }

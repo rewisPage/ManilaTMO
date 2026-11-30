@@ -58,6 +58,7 @@ internal static class DriverUiTests
             Require(Convert.ToString(grid.Rows[0].Cells["licenseColumn"].Value)==Edit.LicenseNumber
                 && Convert.ToString(grid.Rows[0].Cells["nameColumn"].Value)==repo.Row.DisplayName
                 && Convert.ToInt32(grid.Rows[0].Cells["ageColumn"].Value)==repo.Row.CurrentAge);
+            GridChecks.AssertBoundValues(grid);
             Snapshot(list,suite.Directory,"drivers-default");list.Size=list.MinimumSize;Snapshot(list,suite.Directory,"drivers-minimum");
             C<TextBox>(list,"ageTextBox").Text="bad";C<Button>(list,"searchButton").PerformClick();Require(C<Label>(list,"statusLabel").Text.Contains("whole number"));
             C<TextBox>(list,"ageTextBox").Text="25";C<TextBox>(list,"licenseSearchTextBox").Text=Edit.LicenseNumber;

@@ -2,7 +2,8 @@
 
 Event-Driven Programming coursework. **Phase P2 and P3-A Driver Management complete:
 automated verification passed and owner form review was confirmed on 24 November.
-P3-B Vehicle Registration is implemented; owner Designer/runtime review is pending.**
+P3-B Vehicle Registration is published. P3-C Violations Catalog is implemented;
+owner Designer/runtime review is pending.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -19,7 +20,7 @@ clicks are disabled, and closing cancels an active check.
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
 Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
-Agency Personnel, My Profile, Drivers and Vehicles are available from Main. Other module
+Agency Personnel, My Profile, Drivers, Vehicles and Violations are available from Main. Other module
 navigation is disabled until its phase is approved.
 
 The read-only directory searches actual personnel by exact Personnel ID Number or
@@ -33,7 +34,7 @@ both windows. Failed or interrupted saves require reloading to check stored valu
 The application uses the local SQL Server **ManilaTMO** database. Profile saves
 update allowed fields and UpdatedAt; account identity/passwords and other personnel
 cannot be edited. There is no staff registration or account administration.
-Violation and enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
+Enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
 [P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
 
 Drivers supports registration, view/edit and confirmed deactivation. Search by
@@ -157,6 +158,27 @@ dotnet run --project src/ManilaTMO.WinForms --no-build
 
 The default executable is `src\ManilaTMO.WinForms\bin\Debug\net8.0-windows\ManilaTMO.exe`.
 It requires the .NET 8 Desktop Runtime when run without the SDK.
+
+## P3-C catalog and form editing
+
+Violations supports add/view/edit/deactivate with literal code/name search,
+category and Active/Inactive/All filters. Press Search to apply filters; Clear
+resets them. Previous/Next browse 50 rows per page, ordered by code and ID.
+Open View/Edit to see the full description. Inactive definitions remain readable.
+Referenced codes are protected, while current fine/name edits leave historical
+ticket charge snapshots unchanged. Enter PHP with digits and a decimal point,
+up to two decimals; no currency symbol or thousands separator is accepted.
+
+Open `ViolationsForm.cs` or `ViolationEditForm.cs` in Visual Studio Designer.
+Named controls, layout tables, explicit columns, typed BindingSource and `.resx`
+files support manual styling. Keep names, event handlers and DataPropertyName
+bindings intact. After saving/reopening Designer, rebuild and run `--violations-ui`.
+Inactive description controls are read-only but remain scrollable/selectable.
+
+Demo definitions remain clearly fictional. The compiled fines PDF has not been
+imported or legally verified. Its review/import belongs to separately approved
+P3.5 after P3-D and before P4. See [P3-C verification](docs/P3_C_VERIFICATION.md)
+for test evidence, existing seed-verifier discrepancy and manual review limits.
 
 ## Local connection configuration
 

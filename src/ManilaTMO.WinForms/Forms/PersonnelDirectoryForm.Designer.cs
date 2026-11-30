@@ -45,9 +45,9 @@ partial class PersonnelDirectoryForm
         searchPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
         SuspendLayout();
-        //
+        // 
         // rootLayout
-        //
+        // 
         rootLayout.ColumnCount = 1;
         rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         rootLayout.Controls.Add(searchPanel, 0, 0);
@@ -63,9 +63,9 @@ partial class PersonnelDirectoryForm
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 55F));
         rootLayout.Size = new Size(1120, 660);
         rootLayout.TabIndex = 0;
-        //
+        // 
         // searchPanel
-        //
+        // 
         searchPanel.Controls.Add(fieldComboBox);
         searchPanel.Controls.Add(searchTextBox);
         searchPanel.Controls.Add(searchButton);
@@ -76,9 +76,9 @@ partial class PersonnelDirectoryForm
         searchPanel.Name = "searchPanel";
         searchPanel.Size = new Size(1074, 64);
         searchPanel.TabIndex = 0;
-        //
+        // 
         // fieldComboBox
-        //
+        // 
         fieldComboBox.AccessibleName = "Search field";
         fieldComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         fieldComboBox.Items.AddRange(new object[] { "Personnel ID Number", "Last Name" });
@@ -86,18 +86,18 @@ partial class PersonnelDirectoryForm
         fieldComboBox.Name = "fieldComboBox";
         fieldComboBox.Size = new Size(190, 25);
         fieldComboBox.TabIndex = 0;
-        //
+        // 
         // searchTextBox
-        //
+        // 
         searchTextBox.AccessibleName = "Search text";
         searchTextBox.Location = new Point(199, 3);
         searchTextBox.MaxLength = 60;
         searchTextBox.Name = "searchTextBox";
         searchTextBox.Size = new Size(190, 25);
         searchTextBox.TabIndex = 1;
-        //
+        // 
         // searchButton
-        //
+        // 
         searchButton.AutoSize = true;
         searchButton.Location = new Point(395, 3);
         searchButton.Name = "searchButton";
@@ -105,9 +105,9 @@ partial class PersonnelDirectoryForm
         searchButton.TabIndex = 2;
         searchButton.Text = "Search";
         searchButton.Click += searchButton_Click;
-        //
+        // 
         // clearButton
-        //
+        // 
         clearButton.AutoSize = true;
         clearButton.Location = new Point(476, 3);
         clearButton.Name = "clearButton";
@@ -115,9 +115,9 @@ partial class PersonnelDirectoryForm
         clearButton.TabIndex = 3;
         clearButton.Text = "Show all";
         clearButton.Click += clearButton_Click;
-        //
+        // 
         // closeButton
-        //
+        // 
         closeButton.AutoSize = true;
         closeButton.Location = new Point(557, 3);
         closeButton.Name = "closeButton";
@@ -125,13 +125,14 @@ partial class PersonnelDirectoryForm
         closeButton.TabIndex = 4;
         closeButton.Text = "Close";
         closeButton.Click += closeButton_Click;
-        //
+        // 
         // grid
-        //
+        // 
         grid.AllowUserToAddRows = false;
         grid.AllowUserToDeleteRows = false;
-        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         grid.BackgroundColor = Color.White;
+        grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
         dataGridViewCellStyle1.BackColor = SystemColors.Window;
         dataGridViewCellStyle1.Font = new Font("Segoe UI", 10F);
@@ -149,9 +150,9 @@ partial class PersonnelDirectoryForm
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.Size = new Size(1074, 489);
         grid.TabIndex = 1;
-        //
+        // 
         // statusLabel
-        //
+        // 
         statusLabel.AccessibleName = "Directory status";
         statusLabel.Dock = DockStyle.Fill;
         statusLabel.Location = new Point(23, 585);
@@ -159,9 +160,9 @@ partial class PersonnelDirectoryForm
         statusLabel.Size = new Size(1074, 55);
         statusLabel.TabIndex = 2;
         statusLabel.TextAlign = ContentAlignment.MiddleLeft;
-        //
+        // 
         // PersonnelDirectoryForm
-        //
+        // 
         AcceptButton = searchButton;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -171,8 +172,9 @@ partial class PersonnelDirectoryForm
         Font = new Font("Segoe UI", 10F);
         MinimumSize = new Size(840, 500);
         Name = "PersonnelDirectoryForm";
-        StartPosition = FormStartPosition.CenterParent;
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Agency Personnel — Manila-TMO";
+        WindowState = FormWindowState.Maximized;
         rootLayout.ResumeLayout(false);
         searchPanel.ResumeLayout(false);
         searchPanel.PerformLayout();

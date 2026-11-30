@@ -1,6 +1,6 @@
-using System.ComponentModel;
 using ManilaTMO.WinForms.Models;
 using ManilaTMO.WinForms.Services;
+using System.ComponentModel;
 
 namespace ManilaTMO.WinForms.Forms;
 
@@ -37,7 +37,7 @@ public partial class VehiclesForm : Form
         var result = await _service!.SearchAsync(new(plateSearchTextBox.Text, ownerSearchTextBox.Text,
             (VehicleStatusFilter)Math.Max(0, statusComboBox.SelectedIndex)), _lifetime.Token);
         if (!Alive) return;
-        grid.DataSource = result.Success ? result.Value!.ToList() : null;
+        vehiclesBindingSource.DataSource = result.Success ? result.Value!.ToList() : new List<VehicleRecord>();
         statusLabel.Text = result.Success ? (result.Value!.Count == 0 ? "No matching vehicles." : $"{result.Value.Count} vehicle(s).") : result.Message;
         Busy(false);
     }
@@ -47,7 +47,12 @@ public partial class VehiclesForm : Form
         grid.Enabled = !busy; SelectionChanged();
     }
     private void SelectionChanged()
-    { editButton.Enabled = !_busy && Selected is not null; deactivateButton.Enabled = !_busy && Selected?.IsActive == true; }
+    {
+        // BindingSource disposal can raise selection events after its currency manager clears.
+        if (_closed || Disposing || IsDisposed) return;
+        editButton.Enabled = !_busy && Selected is not null;
+        deactivateButton.Enabled = !_busy && Selected?.IsActive == true;
+    }
     private void grid_SelectionChanged(object? sender, EventArgs e) => SelectionChanged();
     private async void searchButton_Click(object? sender, EventArgs e) => await RefreshRecordsAsync();
     private async void clearButton_Click(object? sender, EventArgs e)

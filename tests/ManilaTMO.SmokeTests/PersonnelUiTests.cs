@@ -56,6 +56,7 @@ internal static class PersonnelUiTests
             var grid = Control<DataGridView>(form, "grid");
             Require(grid.ReadOnly && !grid.AllowUserToAddRows && !grid.AllowUserToDeleteRows && grid.Columns.Count == 10);
             Require(grid.Columns.Cast<DataGridViewColumn>().All(c => c.DataPropertyName is not ("PersonnelID" or "PasswordHash" or "Username")));
+            GridChecks.AssertBoundValues(grid);
             Control<TextBox>(form, "searchTextBox").Text = "TEST-1";
             Control<Button>(form, "searchButton").PerformClick(); await Until(() => repository.SearchText == "TEST-1");
             Control<ComboBox>(form, "fieldComboBox").SelectedIndex = 1;

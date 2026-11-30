@@ -238,4 +238,37 @@ Owner review is pending for actual Designer edit/save/reopen and interactive
 confirmation, keyboard, resizing and logout behavior. Constructor/binding tests
 alone do not establish a Designer round-trip. Cancel changes to existing demo data.
 Full evidence and the pre-existing application seed-value discrepancy are in
-`docs/P3_B_VERIFICATION.md`. No P3-C work is authorized.
+`docs/P3_B_VERIFICATION.md`. P3-C was subsequently approved as recorded below.
+
+## P3-C violation checks
+
+```powershell
+dotnet build ManilaTMO.sln --no-restore --no-incremental -c Debug
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --violations
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --violations-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --violations-sql --allow-scratch-writes
+```
+
+Service: 14 groups for normalization, fields/categories, decimal precision,
+referenced code, conflict/deactivation, paging, session/cancellation and safe errors.
+UI: 10 groups with a real STA message loop and synthetic repositories, including
+1,000-row/20-page binding, legacy/inactive editors, validation, uncertain create
+reconciliation, Main reuse and logout. Default/minimum captures are in `tmp/p3-c`.
+SQL: 17 groups using production repository queries; existing demos are read-only.
+New fictional scratch rows/charges and 1,000 scale records always roll back; identity
+counters can advance. Both databases' existing values across all ten tables are
+fingerprinted; no existing sample is modified, committed or re-seeded. The exact
+database name and explicit write flag guard mutation access. No PDF data is used.
+
+Historical snapshot tests change only a new fixture's current name/fine and verify
+the fixture ticket's recorded name/fine/sum remain unchanged, including a deleted
+ticket. Late-reference checks add a charge after loading the editor snapshot;
+these are not simultaneous committed two-session race tests. SQL count and page
+queries show a live catalog rather than a frozen snapshot across navigation.
+
+Actual Designer save/reopen and interactive confirmation remain owner-review steps;
+constructor tests cannot establish an IDE round-trip. See `docs/P3_C_VERIFICATION.md`
+for executed commands, evidence and the pre-existing application seed discrepancy.
+Do not begin P3-D or import the compiled reference PDF without separate approval.
+
+Run all implemented modules after form/module changes: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql`. The SQL option checks driver/vehicle displayed values without mutation suites. Logs/results are saved under ignored tmp/regression-* directories.

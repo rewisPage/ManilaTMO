@@ -13,6 +13,8 @@ public partial class MainForm : Form
     private DriversForm? _drivers;
     private readonly Func<VehicleService>? _vehicleFactory;
     private VehiclesForm? _vehicles;
+    private readonly Func<ViolationService>? _violationFactory;
+    private ViolationsForm? _violations;
     private PersonnelDirectoryForm? _directory;
     private MyProfileForm? _profile;
     private bool _invalidated, _cleaned;
@@ -22,17 +24,19 @@ public partial class MainForm : Form
     public MainForm() => InitializeComponent();
 
     public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null,
-        Func<VehicleService>? vehicleFactory = null)
+        Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
         _personnelFactory = personnelFactory;
         _driverFactory = driverFactory;
         _vehicleFactory = vehicleFactory;
+        _violationFactory = violationFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
         driversButton.Enabled = driverFactory is not null;
         vehiclesButton.Enabled = vehicleFactory is not null && driverFactory is not null;
+        violationsButton.Enabled = violationFactory is not null;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -66,6 +70,14 @@ public partial class MainForm : Form
         if (_directory is { IsDisposed: false }) { _directory.Activate(); return; }
         _directory = new PersonnelDirectoryForm(_personnelFactory());
         _directory.Show(this);
+    }
+
+    private void violationsButton_Click(object? sender, EventArgs e)
+    {
+        if (_violationFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_violations is { IsDisposed: false }) { _violations.Activate(); return; }
+        _violations = new ViolationsForm(_violationFactory(), _violationFactory);
+        _violations.Show(this);
     }
 
     private void vehiclesButton_Click(object? sender, EventArgs e)
@@ -119,6 +131,7 @@ public partial class MainForm : Form
         _profile?.Dispose();
         _drivers?.Dispose();
         _vehicles?.Dispose();
+        _violations?.Dispose();
         if (_session is not null) _session.SessionEnded -= SessionEnded;
         _identity = null;
         identityLabel.Text = "";

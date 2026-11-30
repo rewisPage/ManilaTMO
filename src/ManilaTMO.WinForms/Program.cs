@@ -40,10 +40,12 @@ internal static class Program
             var personnel = new SqlPersonnelRepository(new());
             var drivers = new SqlDriverRepository(new());
             var vehicles = new SqlVehicleRepository(new());
+            var violations = new SqlViolationRepository(new());
             using var context = new ManilaApplicationContext(service, authentication, session, logger,
                 () => new PersonnelService(personnel, personnel, session, logger),
                 () => new DriverService(drivers, personnel, session, logger),
-                () => new VehicleService(vehicles, session, logger));
+                () => new VehicleService(vehicles, session, logger),
+                () => new ViolationService(violations, session, logger));
             Application.Run(context);
         }
         catch (Exception exception)

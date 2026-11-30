@@ -212,6 +212,7 @@ partial class MainForm
         violationsButton.TabIndex = 2;
         violationsButton.Text = "Violations";
         violationsButton.UseVisualStyleBackColor = false;
+        violationsButton.Click += violationsButton_Click;
         //
         // enforcersButton
         //
