@@ -14,7 +14,9 @@ public partial class MainForm : Form
     private readonly Func<VehicleService>? _vehicleFactory;
     private VehiclesForm? _vehicles;
     private readonly Func<ViolationService>? _violationFactory;
+    private readonly Func<TrafficEnforcerService>? _enforcerFactory;
     private ViolationsForm? _violations;
+    private TrafficEnforcersForm? _enforcers;
     private PersonnelDirectoryForm? _directory;
     private MyProfileForm? _profile;
     private bool _invalidated, _cleaned;
@@ -24,7 +26,7 @@ public partial class MainForm : Form
     public MainForm() => InitializeComponent();
 
     public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null,
-        Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null)
+        Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
@@ -32,11 +34,13 @@ public partial class MainForm : Form
         _driverFactory = driverFactory;
         _vehicleFactory = vehicleFactory;
         _violationFactory = violationFactory;
+        _enforcerFactory = enforcerFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
         driversButton.Enabled = driverFactory is not null;
         vehiclesButton.Enabled = vehicleFactory is not null && driverFactory is not null;
         violationsButton.Enabled = violationFactory is not null;
+        enforcersButton.Enabled = enforcerFactory is not null;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -70,6 +74,14 @@ public partial class MainForm : Form
         if (_directory is { IsDisposed: false }) { _directory.Activate(); return; }
         _directory = new PersonnelDirectoryForm(_personnelFactory());
         _directory.Show(this);
+    }
+
+    private void enforcersButton_Click(object? sender, EventArgs e)
+    {
+        if (_enforcerFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_enforcers is { IsDisposed: false }) { _enforcers.Activate(); return; }
+        _enforcers = new TrafficEnforcersForm(_enforcerFactory(), _enforcerFactory);
+        _enforcers.Show(this);
     }
 
     private void violationsButton_Click(object? sender, EventArgs e)
@@ -132,6 +144,7 @@ public partial class MainForm : Form
         _drivers?.Dispose();
         _vehicles?.Dispose();
         _violations?.Dispose();
+        _enforcers?.Dispose();
         if (_session is not null) _session.SessionEnded -= SessionEnded;
         _identity = null;
         identityLabel.Text = "";

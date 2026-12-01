@@ -231,3 +231,5 @@ Launch the app, confirm a friendly failure and a diagnostic file, restore the ou
 copy from the source, then click Retry. Verify success without restarting. Also
 verify Exit and closing during a pending attempt. Do not change or stop a shared
 SQL service solely for this test.
+
+P3-D adds Traffic Enforcer registration, badge/name search, editing and deactivation from Main. Forms remain Designer-editable. Verification and limitations: docs/P3_D_VERIFICATION.md and docs/P3_VERIFICATION.md. P3.5 import and P4 remain deferred.

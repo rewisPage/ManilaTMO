@@ -272,3 +272,5 @@ for executed commands, evidence and the pre-existing application seed discrepanc
 Do not begin P3-D or import the compiled reference PDF without separate approval.
 
 Run all implemented modules after form/module changes: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql`. The SQL option checks driver/vehicle displayed values without mutation suites. Logs/results are saved under ignored tmp/regression-* directories.
+
+P3-D: use --enforcers, --enforcers-ui, or --enforcers-sql --allow-scratch-writes with the existing dotnet run command. SQL uses new rollback-only scratch fixtures and fingerprints existing rows. The full gate now includes enforcer service/UI checks. See docs/P3_D_VERIFICATION.md.

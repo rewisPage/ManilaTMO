@@ -225,6 +225,7 @@ partial class MainForm
         enforcersButton.TabIndex = 3;
         enforcersButton.Text = "Traffic Enforcers";
         enforcersButton.UseVisualStyleBackColor = false;
+        enforcersButton.Click += enforcersButton_Click;
         //
         // personnelButton
         //

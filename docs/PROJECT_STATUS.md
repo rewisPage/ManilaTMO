@@ -1,8 +1,18 @@
 # Manila-TMO project status
 
-Last updated: **30 November 2026 (Asia/Manila)**.
+Last updated: **1 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **P3-D implemented and owner-reviewed; P3-D checkpoint publication approved.**
+  Enforcer CRUD and final P3 regression evidence are in [P3_D_VERIFICATION.md](P3_D_VERIFICATION.md)
+  and [P3_VERIFICATION.md](P3_VERIFICATION.md). Earlier forms/assets remain hash-preserved.
+  No P3.5 import or P4. Historical authorization statements follow.
+
+- **30 November: P3-D planning authorized; implementation awaits approval.**
+  See [P3_D_PLAN.md](P3_D_PLAN.md) for Traffic Enforcer CRUD and final P3 integration.
+  Starting checkpoint P3-C / 00b51a7 is published. No application or database changes
+  in this planning task. P3.5 import remains after P3-D and before P4, separately gated.
 
 - **30 November: P3-C checkpoint publication approved.** All edited/new project
   files, including regression safeguards and the reference-only PDF, are included.
@@ -493,4 +503,3 @@ This publication record is saved in a follow-up documentation commit. Earlier
 push-unauthorized statements describe the state before this explicit approval.
 No application changes, database operations, test reruns, merge or P3-B work.
 The unrelated untracked fines PDF remains untouched and excluded.
-

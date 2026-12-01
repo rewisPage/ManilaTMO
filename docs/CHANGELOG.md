@@ -625,3 +625,26 @@ remain historical. `git diff --check` reports only preserved Personnel Designer
 comment whitespace; no behavioral edits were made to normalize owner output.
 Initial sandboxed git ls-remote failed connectivity; elevated retry succeeded and
 confirmed P3-C absent. Publication uses ordinary push, without force or merge.
+
+## 2026-11-30 - P3-D implementation planning
+
+Owner requested rereading the original Pasted text.txt and planning P3-D only.
+Created P3_D_PLAN.md for enforcer CRUD and final four-module P3 integration, with
+Designer-editable forms, typed binding, session lifecycle, existing-schema rules,
+rollback-only testing and the complete regression gate. Badge format is a proposed
+project validation policy; no official badge pattern or new history schema is assumed.
+P3-C checkpoint 00b51a7 and local origin/P3-C match; planning began with a clean tree.
+No application/build/test/SQL/branch/commit/push work. An initial missing-directory
+rg search was corrected. P3-D implementation awaits approval; P3.5 import and P4
+remain separately gated. Current planning authorization supersedes earlier statements
+that P3-D planning had not yet been authorized.
+
+## 2026-12-01 - P3-D implementation and checkpoint approval
+
+Implemented approved Traffic Enforcer CRUD/search/deactivation, typed Designer grid,
+safe SQL/session lifecycle and Main navigation. Owner reviewed the form and approved
+commit/push to new P3-D. Earlier forms/assets/schema/PDF are hash-preserved; only Main
+navigation and factory wiring alter existing production files. Added enforcer tests
+and extended the regression gate. See P3_D_VERIFICATION.md and P3_VERIFICATION.md
+for actual commands, corrected Designer issue, preserved data and known seed mismatch.
+No P3.5 import, P4 or merge. Publication supersedes earlier planning-only restrictions.
