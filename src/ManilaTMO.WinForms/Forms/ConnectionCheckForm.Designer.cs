@@ -185,8 +185,8 @@ partial class ConnectionCheckForm
         // pictureBox1
         // 
         pictureBox1.BackColor = Color.Transparent;
-        pictureBox1.BackgroundImage = (Image?)resources.GetObject("pictureBox1.BackgroundImage");
-        pictureBox1.Image = (Image?)resources.GetObject("pictureBox1.Image");
+        pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+        pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
         pictureBox1.InitialImage = null;
         pictureBox1.Location = new Point(24, 24);
         pictureBox1.Name = "pictureBox1";
@@ -205,7 +205,7 @@ partial class ConnectionCheckForm
         // 
         // pictureBox3
         // 
-        pictureBox3.Image = (Image?)resources.GetObject("pictureBox3.Image");
+        pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
         pictureBox3.Location = new Point(344, 24);
         pictureBox3.Name = "pictureBox3";
         pictureBox3.Size = new Size(312, 253);
@@ -226,6 +226,7 @@ partial class ConnectionCheckForm
         Controls.Add(layout);
         Controls.Add(pictureBox2);
         Font = new Font("Segoe UI", 9F);
+        Icon = (Icon)resources.GetObject("$this.Icon");
         MaximizeBox = false;
         MinimumSize = new Size(650, 490);
         Name = "ConnectionCheckForm";

@@ -1,0 +1,21 @@
+{
+  "sourceVersion": "PSA PSGC 2026-Q3 (2026-09-30)",
+  "sourceUrl": "https://psa.gov.ph/system/files/scd/PSGC-3Q-2026-Publication-Datafile.xlsx",
+  "sourceFile": "PSGC-3Q-2026-Publication-Datafile.xlsx",
+  "sourceSha256": "8aad47f84e4f6317dc4222b9fe35d36b5d71f2b74ad8f0c7622289c131dc9a59",
+  "receivedOn": "2026-11-17",
+  "acquisition": "Owner downloaded from PSA; supplied local workbook",
+  "csvSha256": "ab4c7fba62d365f7ccaf6bfde17223d929a95532ab0d94d7e5f587a5dab06877",
+  "rowCount": 42010,
+  "manilaCount": 897,
+  "levels": {
+    "Reg": 18,
+    "City": 149,
+    "Bgy": 42010,
+    "SubMun": 14,
+    "Mun": 1493,
+    "Prov": 82
+  },
+  "mapping": "PSGC B/C/E; explicit level parents; SubMun -> Manila; absent Prov -> NULL; trim names; preserve annotations",
+  "excludedSheet": "Prov Sum contains stale June 2020 totals; not used"
+}

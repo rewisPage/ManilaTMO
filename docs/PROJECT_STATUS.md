@@ -1,19 +1,166 @@
 # Manila-TMO project status
 
-Last updated: **15 November 2026 (Asia/Manila)**.
+Last updated: **1 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **1 December: owner authorized merging published P3-D into main.**
+  Conflict-free merge of checkpoint 5740727; implementation files match the tested
+  checkpoint exactly. P3-D is retained. No P3.5 import or P4 work is authorized.
+  See the merge record in CHANGELOG.md and P3_D_VERIFICATION.md.
+
+- **P3-D implemented and owner-reviewed; P3-D checkpoint publication approved.**
+  Enforcer CRUD and final P3 regression evidence are in [P3_D_VERIFICATION.md](P3_D_VERIFICATION.md)
+  and [P3_VERIFICATION.md](P3_VERIFICATION.md). Earlier forms/assets remain hash-preserved.
+  No P3.5 import or P4. Historical authorization statements follow.
+
+- **30 November: P3-D planning authorized; implementation awaits approval.**
+  See [P3_D_PLAN.md](P3_D_PLAN.md) for Traffic Enforcer CRUD and final P3 integration.
+  Starting checkpoint P3-C / 00b51a7 is published. No application or database changes
+  in this planning task. P3.5 import remains after P3-D and before P4, separately gated.
+
+- **30 November: P3-C checkpoint publication approved.** All edited/new project
+  files, including regression safeguards and the reference-only PDF, are included.
+  Owner restored Driver Designer from P3-B and reports Vehicles working. Current
+  checkpoint branch: P3-C. No P3-D or PDF import. See the latest verification entry.
+  Earlier publication restrictions below are historical.
+
+- **P3-C implementation delivered after explicit approval on 27 November.**
+  Branch `codex/p3-c-violations-catalog` from published P3-B `60103ca`. Added
+  Designer-editable Violations list/editor, typed grid binding, SQL paging,
+  validation, legacy-category retention, protected codes and historical snapshot
+  preservation. Full build: 21 existing warnings / zero errors. New checks:
+  service 14/14, UI 10/10, SQL 17/17; earlier module regressions pass. Both databases
+  retain 42,030 rows; all-ten-table fingerprints prove existing data preservation.
+  Application seed acceptance still reports the known driver-value conflict;
+  scratch acceptance, both CLI verifiers and constraint checks pass. No reset.
+  Owner Driver/Personnel Designer edits and compiled PDF hashes are unchanged.
+  Manual Designer save/reopen/runtime review is pending; see
+  [P3_C_VERIFICATION.md](P3_C_VERIFICATION.md). No commit/push/merge. Stop before P3-D;
+  P3.5 reference review/import remains separately gated after P3-D and before P4.
+
+- **P3-C planning authorized on 27 November; implementation not yet approved.**
+  Reread the original pasted P3 request and prepared [P3_C_PLAN.md](P3_C_PLAN.md).
+  Scope: existing-table Violations CRUD/search/deactivation, historical fine/name
+  preservation, Designer-friendly forms and paged browsing for a larger catalog.
+  Preserve legacy `Fictional sample` categories; test using fictional data only.
+  Compiled-reference review/import is deferred to separately approved **P3.5 after
+  P3-D and before P4**. No import, complex fine schedule schema or official-rate
+  claim in P3-C. P3-B publication is verified at local/live `60103ca`; P3-A repair
+  remains included. Current Driver/Personnel Designer edits and the untracked fines
+  PDF are untouched. No code, build/tests, SQL, branch changes or publication in
+  this planning task. Earlier phase authorization statements below are historical.
+
+- **P3-B checkpoint publication approved on 27 November 2026.** The owner requested
+  committing and pushing the local P3-B files under new branch `P3-B`. Created it
+  from published P3-A driver repair `2d7caaf`. The checkpoint includes vehicle
+  implementation/tests, documentation and the owner's current Main Designer/artwork.
+  The unrelated fines PDF stays excluded. This approval supersedes earlier P3-B
+  commit/push restrictions below; no merge or P3-C work is authorized.
+
+- **P3-A grid repair completed on 27 November after the interrupted repair.**
+  Reviewed all P3-A changelog entries. Missing Designer columns caused the original
+  blank grid despite a successful driver count. Completed the persisted partial
+  repair with a typed Designer BindingSource and a safe teardown guard. Verified
+  actual Visual Studio 2026 save/close/reopen/save with all eight columns retained.
+  Full build: 17 existing warnings / zero errors; driver service 16/16, driver UI
+  10/10, vehicle UI 12/12. New read-only live grid check passed: Active 1, All 2,
+  Inactive 1, with visible cell values verified. No database writes. Current branch
+  was already `P3-A` on resumption; preserved it and all existing uncommitted P3-B
+  work. The owner subsequently approved committing and pushing the driver fix
+  to P3-A; unrelated P3-B work remains excluded. No merge or P3-C work. See the 27 November follow-up in
+  [P3_A_VERIFICATION.md](P3_A_VERIFICATION.md).
+  Owner reported the vehicle management form working fine; this records that
+  review without claiming every vehicle Designer/editor checklist item passed.
+
+- **P3-B implemented after explicit approval on 24 November; owner vehicle-management review recorded.**
+  Vehicle registration, exact plate/owner searches, permitted edits, deactivation
+  and Main navigation are implemented on `codex/p3-b-vehicle-registration` from
+  published P3-A `6aa1dbd`. VehiclesForm and VehicleEditForm have named controls,
+  explicit bound columns and ordinary Designer files for manual refinement.
+  Full build: 17 existing warnings / zero errors. Vehicle checks: 15/15 service,
+  20/20 SQL, 12/12 UI; driver/personnel/authentication/UI regressions passed.
+  Scratch SQL acceptance and both CLI verifiers passed. Application seed acceptance
+  exits 1 because existing Drivers values differ in MobileNumber, IsActive and
+  UpdatedAt (one row per field); no reset was attempted. DBCC found zero constraint
+  failures, both databases retain 42,030 rows, and all-ten-table fingerprints show
+  P3-B preserved existing values. See [P3_B_PLAN.md](P3_B_PLAN.md) and
+  [P3_B_VERIFICATION.md](P3_B_VERIFICATION.md) for commands, the corrected initial
+  SQL failure, evidence and limits. Owner confirmed the vehicle management form
+  works; individual editor/Designer checklist results remain unverified.
+  P3-B commit/push is now approved as recorded above; no merge. P3-C/P3-D/P4 remain
+  unauthorized and unstarted. Earlier authorization statements below are historical.
+
+- **P3-A complete; owner form review and local checkpoint approval recorded.**
+  Driver registration, viewing/editing, deactivation and all three required SQL
+  searches are implemented. Both forms use ordinary named Designer controls for
+  manual refinement. Driver checks passed 16/16 service, 18/18 SQL and 10/10 UI;
+  applicable P0/P1/P2 regressions and both database verifiers passed. Full build:
+  17 existing warnings / zero errors. Both databases retain 42,030 rows; only new
+  rollback-only scratch fixtures were mutated. See [P3_A_PLAN.md](P3_A_PLAN.md)
+  and [P3_A_VERIFICATION.md](P3_A_VERIFICATION.md) for actual commands and limits.
+  Branch: `codex/p3-a-driver-management` from published P2-C `8e76788` (implementation
+  `80cf8da`). On 24 November the owner stated, "I reviewed the forms, I approve
+  committing the P3- A checkpoint." This records overall form acceptance without
+  claiming individual manual checklist results. The approved local checkpoint is
+  titled `Complete P3-A driver management checkpoint`; use `git log -1 --oneline`
+  for its hash. Push and merge remain unauthorized. The owner's untracked fines PDF remains
+  untouched. P3-B/P3-C/P3-D/P4 are unauthorized and unstarted. Earlier authorization
+  statements below are historical; this is the current handoff.
+  Checkpoint review preserved owner Designer output and repaired omitted driver
+  grid columns. Initial UI 9/10 and build 25 warnings; final UI 10/10 and full build
+  17 warnings/zero errors. No database operations in this follow-up; details in
+  P3_A_VERIFICATION.md.
+
+- **P2-C complete after explicit plan approval on 21 November.** Personnel
+  directory/search, restricted My Profile editing, nationwide address selection
+  and Main child navigation are implemented. Full build passed with seven existing
+  Designer warnings; personnel checks passed 15/15 service, 14/14 SQL and 8/8 UI.
+  All applicable P0/P1/P2 regressions and both database verifiers passed. The owner
+  confirmed opening/checking both new forms and that they work. This is overall
+  confirmation, not a separate result for every manual checklist item.
+  See [P2_C_VERIFICATION.md](P2_C_VERIFICATION.md)
+  and [P2_VERIFICATION.md](P2_VERIFICATION.md) for commands, failures and limits.
+  Owner authorized staging and committing the checkpoint on new branch P2-C on
+  22 November. No push, merge or P3 authorization was given.
+
 - **Phase P0 remains complete**, with the verification limitations below.
-  The six nullable-reference warnings are resolved.
+  Current Designer baseline has seven CS8600 warnings (four checker, three Login)
+  plus ten CS0414 unused PersonnelDirectoryForm Designer fields, 17 total.
 - **P1-A artifact implementation is authorized.** The owner approved the reviewed
   schema plan and requested SQL scripts, verification scripts, and documentation.
 - **P1-A execution was explicitly approved and completed.** Both named databases
   have the verified schema; all 85 scratch behavioral cases passed and rolled back.
-- **P1-B and P1-C are not authorized.** Do not import PSGC data, seed application
-  records, provision usable accounts, or change the application connection target.
+- **P1-B is complete after approved execution.** Both databases contain 42,030
+  verified rows, including two locally provisioned personnel accounts each.
+  Matching reruns preserved all table values, account hashes, IDs and timestamps;
+  integrity checks passed. No P1-B execution steps remain.
+- The owner's `pwsh` launch failed before script startup. Use **`powershell.exe`**
+  for the interactive helper; Windows PowerShell 5.1 parsing passed. Agent-bundled
+  `pwsh` is absent from the owner's normal PATH. No additional installation is needed.
+- **P1-C passed on 20 November.** Startup targets ManilaTMO. The build succeeded, all 15 smoke checks and four populated-scratch cases passed, and both databases passed final verification. See [P1_VERIFICATION.md](P1_VERIFICATION.md).
+- **P2-A complete, including private owner-password verification.** The owner approved
+  [P2_A_PLAN.md](P2_A_PLAN.md), including rollback-only scratch tests. Build passed
+  with four preserved Designer warnings; authentication checks passed 24/24 offline
+  and 13/13 SQL; P0/P1 regressions and both database verifiers passed. The owner's
+  private checks passed for both `demo.encoder01` / `DEMO-P001 (Amihan Demo)` and
+  `demo.encoder02` / `DEMO-P002 (Habagat Demo)`, including logout, relogin and unchanged
+  account/personnel data; screenshots and saved evidence agree. Actual commands,
+  results and limits: [P2_A_VERIFICATION.md](P2_A_VERIFICATION.md). The owner authorized
+  staging, committing and publishing all reviewed changes on a new `P2-A` checkpoint
+  branch. This publication is complete; see the Git record below.
+- **P2-B complete.** Login/Main interfaces, startup/navigation/logout and three
+  Designer-editable poster/banner PictureBoxes are implemented. Full build passed
+  with four existing warnings; UI checks passed 12/12, authentication 24/24 and
+  P0/P1 smoke 15/15. Owner confirmed all three forms work well after the manual
+  Designer/runtime checklist. See [P2_B_VERIFICATION.md](P2_B_VERIFICATION.md).
+  The owner authorized publication on checkpoint branch P2-B; that publication is complete.
+  P2-C was subsequently approved as recorded above. Merging remains unauthorized.
 - P1-A implementation and verification are complete. See
   [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md) for actual evidence and approval gates.
+- P1-B execution evidence and verification limits are in
+  [P1_B_VERIFICATION.md](P1_B_VERIFICATION.md); the execution runbook is
+  [database/p1-b/README.md](../database/p1-b/README.md).
 
 ## Completed implementation
 
@@ -29,15 +176,37 @@ Last updated: **15 November 2026 (Asia/Manila)**.
   `assets/Traffic-Image-Logo-Wide.jpg`.
 
 P1-A schema is deployed to `ManilaTMO` and `ManilaTMO_P1A_Verification`.
-All ten tables in each database are empty. Authentication, CRUD, ticket
-entry, reports, dashboard, and detailed Activity Log remain unimplemented.
+Approved P1-B execution on 17 November populated both databases with **42,030 rows
+each**: 42,010 official barangays (897 Manila), four license types, fictional demo
+records and two securely hashed personnel accounts. Final SQL/CLI checks and
+matching reruns passed without changing existing account hashes or other values.
+P2-A now provides authentication services, compatible password verification and
+in-memory session/logout handling, verified through the console test harness.
+Startup now runs the P0 connection checker, then Login and an authenticated Main
+shell. Logout clears the session and disposes Main before returning to a fresh Login.
+Login retains owner artwork and Main reserves poster/banner PictureBoxes for future
+artwork. Main now opens the read-only personnel directory and restricted own-profile
+editor. Profile saves update only allowed contact/address fields and UpdatedAt;
+session end closes child windows. Main also opens Driver Management and its editor:
+all driver fields, nationwide province-aware addresses, type-aware license validation,
+DOB-based age/search and deactivation retaining historical references. Inactive
+drivers remain viewable. Main also opens Vehicles: registration against an active
+existing driver, exact plate/owner searches, descriptive edits and deactivation.
+The registered owner is fixed; a plate can change only before any ticket references
+it, including deleted tickets. Inactive vehicles are view-only. An owner becoming
+inactive does not prevent descriptive edits or deactivate the vehicle.
+Violation/enforcer CRUD, ticket entry, reports, dashboard and detailed Activity Log
+remain unimplemented.
 
 ## Application architecture
 
-`ManilaTMO.sln` contains one production project, `src/ManilaTMO.WinForms`, and
-one console verification project, `tests/ManilaTMO.SmokeTests`. Both target
-`net8.0-windows` with C# 12. The production project pins
+`ManilaTMO.sln` contains one production project, `src/ManilaTMO.WinForms`,
+one console verification project, `tests/ManilaTMO.SmokeTests`, and the standalone
+P1-B setup tool, `tools/ManilaTMO.DatabaseSetup`. The first two target
+`net8.0-windows`; the setup tool targets `net8.0`. All use C# 12. The production project pins
 Microsoft.Data.SqlClient **6.1.7** and includes `packages.lock.json`.
+The setup tool pins the same package with its own lockfile; the application does
+not reference or invoke it. No application-layer architecture was changed.
 
 Preserve the existing Forms, Services, Data, Models, Configuration, and
 Infrastructure folders and designer resource files. Forms call services; the
@@ -86,7 +255,7 @@ The six warnings at that time were three **CS8618** warnings for `pictureBox1`,
 `ConnectionCheckForm.Designer.cs:188`, `:189`, and `:208`. They were recorded,
 not changed, because this setup preserves the existing form and source.
 
-### Current warning-fix verification: 15 November 2026
+### Historical warning-fix verification: 15 November 2026
 
 The three PictureBox fields now follow the existing designer initialization
 convention (`= null!`); `InitializeComponent` creates each control before use.
@@ -104,6 +273,31 @@ No visual layout or VS designer interaction was performed in this maintenance ru
 
 ## Database status
 
+### P1-B: 17 November 2026 — complete
+
+- Owner supplied the official 30 September 2026 workbook after automated PSA
+  download failures. Checked metadata, SHA-256, all levels and 18 regional totals;
+  normalized **42,010 unique barangays / 897 Manila**. Tracked CSV and provenance
+  support offline import. The workbook's stale June 2020 Prov Sum sheet is excluded.
+- Prepared insertion-only, gated license/demo seeds, bulk geographic import and
+  two predefined personnel accounts with locally entered salted PBKDF2 hashes.
+  One fictional ticket has two fictional fine snapshots; no official fine claims.
+- Offline converter tests: **8/8**; setup self-tests: **20/20**; P0 regression:
+  **15/15**. Full build passed with **4 pre-existing designer warnings / 0 errors**.
+- SQL Server 2017 offline parsing passed all **15 SQL files**, 93 embedded batches
+  and two parser checks. Approved schema dictionary still matches all 107 columns.
+- Approved scratch-first execution and owner-entered passphrases completed for
+  both targets. Each contains **42,030 rows**, including two predefined accounts.
+  All 14 interactive steps exited 0; SQL/CLI acceptance and DBCC integrity passed.
+- `Test-SeedRerun.ps1` passed on both targets: zero new geographic/account rows,
+  every table count and all stored values unchanged, including credential hashes,
+  identity values and timestamps. No credentials were printed or logged.
+- Final P0 regression passed **15/15**. No login screen or password-authentication
+  workflow was added or tested. P1-B has no pending execution steps.
+- No P1-C or production configuration/forms edits. Authorized GitHub publication
+  is recorded below. Detailed commands,
+  failures, preserved user edits and verification limits: [P1_B_VERIFICATION.md](P1_B_VERIFICATION.md).
+
 ### P1-A completed execution: 15 November 2026
 
 - Creation, schema, indexes and guards passed for both databases. Matching reruns
@@ -116,7 +310,7 @@ No visual layout or VS designer interaction was performed in this maintenance ru
   changing database settings. No existing records were deleted or overwritten.
 - Post-deployment build: **0 warnings / 0 errors**; P0 smoke: **15/15**.
 - Evidence: `tmp/p1-a/execution-20261115-171755/`; detailed commands/results in
-  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md). App still targets `master` until P1-C.
+  [P1_A_VERIFICATION.md](P1_A_VERIFICATION.md). At that checkpoint the app targeted `master`.
 
 ### Historical P1-A artifact verification before execution approval
 
@@ -137,7 +331,7 @@ No visual layout or VS designer interaction was performed in this maintenance ru
   Setup commands: [database/README.md](../database/README.md).
 
 The source configuration uses **`.\SQLEXPRESS`**, Windows Integrated Security,
-and the existing **`master`** database. The local SQL service was observed running.
+and the **`ManilaTMO`** database. The local SQL service was observed running.
 P0 executes only `SELECT 1`; it does not execute schema scripts. P1-A adds
 SQL artifacts now applied after separate approval. No SQL services or pre-existing
 database records were changed; scratch fixtures were rolled back.
@@ -151,8 +345,12 @@ query returned 1. These permissions do not replace owner approval to execute SQL
 
 ## Known limitations and unresolved issues
 
-- Current success text says "Entering the application...", but no onward screen
-  or navigation is implemented. Preserve the existing text during this setup.
+- P2-A private owner-password demonstrations passed for both predefined accounts.
+  P2-B automated UI/authentication/P0-P1 checks and the owner's three-form review
+  passed. Other display DPI settings and screen-reader behavior remain unverified.
+
+- Connection success now proceeds to Login; the existing checker text/layout and
+  Retry/Exit behavior are preserved.
 - Screenshot, high-DPI, mouse interaction, and VS 2022 designer checks remain
   unverified. The setup smoke run did not verify visual layout or interact with
   the displayed application. The prior accessibility checks are historical.
@@ -161,16 +359,48 @@ query returned 1. These permissions do not replace owner approval to execute SQL
   12-numeric-character requirement and must remain disclosed. Student Permit
   and Conductor's License identifier rules still need confirmation; do not
   silently apply the regular-license regex to them.
-- Future violation catalog/fine seeds must be labeled fictional sample data
-  unless an authoritative schedule is supplied. PSGC import/version selection
-  and application schema verification remain future phase work.
+- Violation/fine seeds are explicitly fictional. The official PSGC release has
+  been imported and verified in both scratch and application databases.
 - P1-A creation, constraints, trigger behavior, rollback and matching reruns are
   verified. Deliberately corrupting an existing schema was not tested; the scripts
-  retain fail-closed definition checks. P1-B and P1-C remain unauthorized.
+  retain fail-closed definition checks. P1-B execution and matching reruns are
+  verified. Deliberate concurrent writers and forced mid-import interruption were
+  not tested. P1-C passed on 20 November.
 
 ## Version control and publication
 
-Git is initialized locally on `main`. The **private** repository
+The previous checkpoint branch is [P2-A](https://github.com/rewisPage/ManilaTMO/tree/P2-A),
+tracking `origin/P2-A`. The owner-approved 21-file checkpoint was committed and
+published as [554c62a](https://github.com/rewisPage/ManilaTMO/commit/554c62a88e442b10184a2e080e5c92141d436b23),
+from `P1-C` at `6656950`. It includes authentication implementation, tests,
+documentation and the previously local Designer/resource/icon files.
+`git push --set-upstream origin P2-A` succeeded and `git ls-remote` confirmed the
+matching remote hash. This publication record is saved in a follow-up documentation
+commit; use `git log -2 --oneline` and `git status --short --branch` for current HEAD.
+The published P1-C integration commit remains [fc53feb](https://github.com/rewisPage/ManilaTMO/commit/fc53feb408bb7a62934b3f5e5395a432be0f9d7f).
+
+The 20 November P2-A planning review confirmed HEAD and the live remote P1-C tip
+both equal `66569507b89c535d901950b6ceb5722b2425ac63`. No P1-C integration changes
+remained uncommitted. Earlier Designer/resource/icon edits were preserved locally.
+The owner's subsequent request to publish all new/edited files on the exact branch
+`P2-A` supersedes the earlier proposal for a separate branding commit and
+`codex/p2-a-authentication` branch. P2-B was subsequently approved and is now
+approved for publication on the new P2-B checkpoint branch; no merge is authorized.
+
+During the earlier planning review, read-only inspection confirmed the live UserAccounts contract and two accounts
+linked to active personnel. Restricted-network Git and sandbox SQL attempts failed;
+read-only retries with normal access succeeded. No hashes/passwords were returned,
+database data changed, or build/tests rerun at that planning stage. The subsequent
+approved implementation and fresh automated verification are recorded in
+[P2_A_VERIFICATION.md](P2_A_VERIFICATION.md).
+
+Git was initialized locally on `main`. The previous milestone branch was **`P1-B`**, tracking
+`origin/P1-B`, created from P1-A commit **`7b6ac66`** at the owner's request.
+P1-B implementation commit **`4b51a871a288a79f2b2c37cca77e329789ab252c`** was
+pushed successfully; `git ls-remote` confirmed the matching GitHub branch tip.
+This publication record is saved in a follow-up documentation commit.
+Pre-existing user form/resource changes and the untracked app icon remain local
+and unchanged; they were not included in the P1-B commit. The **private** repository
 [rewisPage/ManilaTMO](https://github.com/rewisPage/ManilaTMO) has been created;
 the owner explicitly selected this account over the separate connected-app
 account. The baseline was committed and pushed successfully:
@@ -188,8 +418,8 @@ account. The baseline was committed and pushed successfully:
 
 On 15 November, the requested pre-edit checks showed a clean working tree and
 these two commits: `75e086a` (publication record) and `3d8d410` (P0 baseline).
-The warning fix and its handoff/changelog updates are local, uncommitted changes;
-they have not been pushed to GitHub.
+At that point the warning fix and its handoff/changelog updates were local and
+uncommitted. P1-A was subsequently published in commit `7b6ac66`.
 
 Never put credentials or tokens in a remote URL or a tracked file.
 
@@ -226,3 +456,55 @@ the approved instructions, handoff, ignore rules, and changelog were edited.
   inspect the working tree and confirm the explicitly authorized phase.
   Finish that phase's checks, update this handoff and [CHANGELOG.md](CHANGELOG.md)
   with actual outcomes and open issues, and stop before the next phase.
+
+## P2-B publication checkpoint
+
+Owner approved staging all new/edited files and publishing on P2-B. Included the
+new ManilaTMO-Login-Image.jfif and owner Login Designer/resource edits unchanged.
+Fresh full build passed with seven CS8600 warnings (four checker, three Login),
+zero errors. Checkpoint 08b918a (19 files) was committed and pushed successfully to P2-B,
+tracking origin/P2-B. This record is saved in a follow-up documentation commit.
+P2-C implementation was subsequently approved and remains local, with automated
+verification passed and owner confirmation that both new forms work recorded.
+
+
+## 2026-11-22 - P2-C local checkpoint
+
+Owner authorized a new local P2-C checkpoint branch from P2-B at 7973afc,
+including all reviewed added/edited implementation, test and documentation files.
+The checkpoint commit is titled `Complete P2-C personnel checkpoint`.
+Git inspection found only the expected P2-C changes; whitespace checks passed.
+Owner Designer output is preserved; staged checking found trailing whitespace,
+which was normalized without changing form behavior. A fresh build and personnel
+UI check were run for checkpoint verification; no SQL operations were performed.
+Ignored evidence/build output is excluded. No push, merge or P3 work is included.
+
+Checkpoint checks: `dotnet build ManilaTMO.sln --no-restore -c Debug` passed
+with zero errors and 17 warnings (seven CS8600 resource casts and ten CS0414
+unused directory-column fields in current Designer output).
+`dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --personnel-ui`
+passed 8/8; evidence: `tmp/p2-c/4d7e69ffc53e4ebfba96709d5be04177/`.
+The earlier seven-warning result is historical; this is the current build result.
+
+
+## 2026-11-22 - P2-C GitHub publication completed
+
+Owner explicitly approved pushing P2-C. `git push --set-upstream origin P2-C`
+succeeded for checkpoint `80cf8da88c50cddb991ac46d263fd726449e19c6`.
+`git ls-remote origin refs/heads/P2-C` matched local HEAD; the clean local branch
+tracks origin/P2-C at https://github.com/rewisPage/ManilaTMO.
+This publication record is saved in a follow-up documentation commit. Earlier
+local-only/push-unauthorized statements describe the state before this approval.
+No application changes, test reruns, database operations, merge or P3 work occurred.
+
+## 2026-11-24 - P3-A GitHub publication completed
+
+Owner explicitly requested publication under the new checkpoint branch P3-A.
+Created P3-A from a6f327a (Complete P3-A driver management checkpoint).
+`git push --set-upstream origin P3-A` succeeded; `git ls-remote --heads origin
+refs/heads/P3-A` confirmed a6f327a24e87c2abf6fcae4e5a12eb8b6d14d14c.
+The local branch tracks origin/P3-A at https://github.com/rewisPage/ManilaTMO/tree/P3-A.
+This publication record is saved in a follow-up documentation commit. Earlier
+push-unauthorized statements describe the state before this explicit approval.
+No application changes, database operations, test reruns, merge or P3-B work.
+The unrelated untracked fines PDF remains untouched and excluded.

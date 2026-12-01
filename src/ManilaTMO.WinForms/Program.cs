@@ -34,7 +34,21 @@ internal static class Program
             ApplicationConfiguration.Initialize();
             var service = new ConnectionCheckService(
                 new ConnectionSettingsProvider(), new SqlServerConnectionProbe(), logger);
-            Application.Run(new ConnectionCheckForm(service, logger));
+            var session = new SessionContext();
+            var authentication = new AuthenticationService(new SqlAuthenticationRepository(new()),
+                new Pbkdf2PasswordVerifier(), session, logger);
+            var personnel = new SqlPersonnelRepository(new());
+            var drivers = new SqlDriverRepository(new());
+            var vehicles = new SqlVehicleRepository(new());
+            var violations = new SqlViolationRepository(new());
+            var enforcers = new SqlTrafficEnforcerRepository(new());
+            using var context = new ManilaApplicationContext(service, authentication, session, logger,
+                () => new PersonnelService(personnel, personnel, session, logger),
+                () => new DriverService(drivers, personnel, session, logger),
+                () => new VehicleService(vehicles, session, logger),
+                () => new ViolationService(violations, session, logger),
+                () => new TrafficEnforcerService(enforcers, session, logger));
+            Application.Run(context);
         }
         catch (Exception exception)
         {

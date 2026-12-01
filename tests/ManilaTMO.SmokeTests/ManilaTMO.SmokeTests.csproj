@@ -8,6 +8,7 @@
     <LangVersion>12.0</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../tools/ManilaTMO.DatabaseSetup/PasswordHash.cs" Link="Provisioning/PasswordHash.cs" />
     <ProjectReference Include="../../src/ManilaTMO.WinForms/ManilaTMO.WinForms.csproj" />
   </ItemGroup>
 </Project>

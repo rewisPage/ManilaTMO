@@ -1,6 +1,9 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Implemented milestone: Phase P0 only.**
+Event-Driven Programming coursework. **Phase P2 and P3-A Driver Management complete:
+automated verification passed and owner form review was confirmed on 24 November.
+P3-B Vehicle Registration is published. P3-C Violations Catalog is implemented;
+owner Designer/runtime review is pending.**
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -10,15 +13,78 @@ The professor's [case study](docs/Case_Study_7.pdf) defines the course requireme
 ## What runs now
 
 A C# .NET 8 Windows Forms window checks the local SQL Server connection at startup.
-It shows success or a friendly failure with **Retry** and **Exit**. Retry reloads the
+Success opens the personnel Login form; failure offers **Retry** and **Exit**. Retry reloads the
 configuration and opens a fresh connection. Checks are asynchronous, duplicate
 clicks are disabled, and closing cancels an active check.
 
-P0 uses the existing SQL Server **master** database and executes only `SELECT 1`.
-It does not create or modify a database, tables, users, or records. A successful
-probe confirms connectivity only; it does not prove an application schema exists.
-There is no login, CRUD, ticket entry, report, dashboard, or Activity Log yet.
-**Phase P1 requires the project owner's approval.**
+Predefined personnel log in using the existing P1-B passwords; Main displays their
+identity. Logout clears session and returns to an empty Login; closing exits cleanly.
+Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
+Agency Personnel, My Profile, Drivers, Vehicles and Violations are available from Main. Other module
+navigation is disabled until its phase is approved.
+
+The read-only directory searches actual personnel by exact Personnel ID Number or
+partial Last Name. Empty search/Show all displays all personnel, including inactive
+records. My Profile shows the signed-in identity and permits only that person's
+contact/address edits. Select Region, City/Municipality and Barangay from the local
+nationwide geography; supply a four-digit ZIP. Save validates fields and detects
+concurrent edits; Reload discards unsaved changes after confirmation. Logout closes
+both windows. Failed or interrupted saves require reloading to check stored values.
+
+The application uses the local SQL Server **ManilaTMO** database. Profile saves
+update allowed fields and UpdatedAt; account identity/passwords and other personnel
+cannot be edited. There is no staff registration or account administration.
+Enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
+[P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
+
+Drivers supports registration, view/edit and confirmed deactivation. Search by
+exact license/permit number, partial last name and calculated age; combined filters
+use AND. Use Active/Inactive/All to retain access to historical records. A saved
+license number cannot change. Select nationwide Region, Province where applicable,
+City/Municipality and Barangay; complete the separate street and ZIP fields.
+Professional/Non-Professional use the approved A00-00-000000 project pattern;
+Student/Conductor identifiers use a documented provisional character/length rule,
+not official LTO verification. Age is calculated from DOB using the Manila date.
+Inactive records are view-only; deactivation preserves vehicle/ticket references.
+
+Both new forms are easy to refine using View Designer in Visual Studio. Layout,
+styling, named controls and explicit grid columns live in the Designer files;
+business logic remains separate. Use Document Outline to edit rootLayout and the
+field/search/action containers. Retain names, event handlers and column bindings
+when changing appearance. Details, owner review and verification limits:
+[P3-A verification](docs/P3_A_VERIFICATION.md).
+
+The driver grid uses the Designer component `driversBindingSource`, typed to
+`DriverRecord`, with eight explicit columns. Keep its DataSource and the columns'
+DataPropertyName bindings when refining appearance. A missing-column regression
+was repaired on 27 November and verified by saving/reopening in Visual Studio.
+Rebuild before running; `--drivers-ui` checks visible cell values and disposal,
+and `--drivers-ui-sql` checks the grid against existing local data without writes.
+
+Vehicles supports registration, view/edit and confirmed deactivation. Search by
+exact plate number, exact owner license/permit number, or both, with Active/Inactive/All
+status. Registration requires finding an existing active driver as the owner.
+Changing the lookup input clears that selection; the database rechecks eligibility
+on Save. The owner cannot change after registration. Plates are trimmed and saved
+in uppercase, accept 1–20 printable ASCII characters including a letter or digit,
+and retain interior spaces/punctuation. No universal plate mask is imposed.
+Plate corrections are allowed only before any ticket references the vehicle;
+deleted tickets also protect the plate. Type, color and make remain editable on
+active vehicles even if their owner becomes inactive. Deactivation retains history.
+
+Open `VehiclesForm.cs` and `VehicleEditForm.cs` with **View Designer**. Select named
+controls through Document Outline; edit their text, size, layout, docking, fonts
+and colors normally. The editor groups fields under `vehicleDetailsGroup` and
+`registeredOwnerGroup`; the list's eight named grid columns retain explicit
+DataPropertyName bindings. Preserve control names, event handlers and bindings.
+Save and reopen Designer, then rerun `--vehicles-ui` after visual refinements.
+The parameterless constructors do no database work; layout is separate from
+services and SQL. See [P3-B verification](docs/P3_B_VERIFICATION.md).
+
+P3-B verification passed 15 service, 20 SQL and 12 UI groups with existing data
+preserved. The older application seed comparison flags current driver mobile/status/
+timestamp differences from the original demo values; constraints and both setup-tool
+verifiers pass. These existing differences were retained, not reset.
 
 ## Structure
 
@@ -28,18 +94,18 @@ src/ManilaTMO.WinForms/
   Program.cs                        Startup, composition, exception handlers
   Forms/                            Windows Forms controls and events
   Services/                         Application workflow and safe results
-  Data/                             SQL connection/probe abstraction
-  Models/                           Result models; future entities belong here
+  Data/                             SQL probe, account/personnel reads, own-profile saves
+  Models/                           Results and authenticated identity
   Configuration/                    JSON settings loading and validation
   Infrastructure/                   Technical exception logging
   appsettings.json
-tests/ManilaTMO.SmokeTests/           Executable P0 behavior checks
+tests/ManilaTMO.SmokeTests/           P0/P1, authentication and UI lifecycle checks
 docs/                               Original requirements and milestone notes
 ```
 
 One application project with separate folders follows the educational option in
 plan section 5.1. Form events call the service; only the data folder executes SQL.
-No database schema or future business models have been scaffolded.
+The ten-table database schema and setup scripts are in database/.
 
 ## Prerequisites
 
@@ -49,7 +115,7 @@ No database schema or future business models have been scaffolded.
   [SDK and Visual Studio compatibility table](https://learn.microsoft.com/en-us/dotnet/core/porting/versioning-sdk-msbuild-vs).
 - SQL Server Express or Developer installed locally and running. SSMS is its
   management client, not the SQL Server service.
-- Your Windows user must be permitted to connect to the local instance and `master`.
+- Your Windows user must be permitted to connect to the local instance and `ManilaTMO`.
 - Internet access for the initial NuGet restore. The project pins
   [Microsoft.Data.SqlClient 6.1.7](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.7),
   which supports .NET 8; the application needs no internet after restore.
@@ -63,13 +129,19 @@ No database schema or future business models have been scaffolded.
 4. In Solution Explorer, right-click **ManilaTMO.WinForms** and choose
    **Set as Startup Project**. The smoke-check console is not the application.
 5. Open `src/ManilaTMO.WinForms/appsettings.json`; adjust the local instance if needed.
-   Keep `Database=master` for P0.
+   Keep `Database=ManilaTMO` for P1.
 6. Right-click the solution and select **Restore NuGet Packages**, then
    **Build > Build Solution** (`Ctrl+Shift+B`).
 7. Run using **Debug > Start Without Debugging** (`Ctrl+F5`), or `F5` for debugging.
-   The connection window should show success. If it fails, follow the guidance and Retry.
-8. To view the form layout, right-click `Forms/ConnectionCheckForm.cs` and choose
+   Connection success opens Login; use a predefined username and its privately
+   provisioned password. If connection fails, follow the guidance and Retry.
+8. To edit layouts, right-click `Forms/ConnectionCheckForm.cs`, `LoginForm.cs` or `MainForm.cs` and choose
    **View Designer**. The parameterless constructor performs no database work.
+
+For future poster assets, select `loginPosterPictureBox`, `mainBannerPictureBox`
+or `mainPosterPictureBox` in Designer and assign its Image resource. Keep SizeMode
+as Zoom to preserve image proportions. See the P2-B verification report for layout
+locations and suggested artwork proportions; existing logo/icon assets are retained.
 
 The repository uses a conventional `.sln`, C# 12 and `net8.0-windows`, with no SDK-10
 pin. The verification machine has SDK 10 and VS 2026, not VS 2022; consult the
@@ -87,10 +159,31 @@ dotnet run --project src/ManilaTMO.WinForms --no-build
 The default executable is `src\ManilaTMO.WinForms\bin\Debug\net8.0-windows\ManilaTMO.exe`.
 It requires the .NET 8 Desktop Runtime when run without the SDK.
 
+## P3-C catalog and form editing
+
+Violations supports add/view/edit/deactivate with literal code/name search,
+category and Active/Inactive/All filters. Press Search to apply filters; Clear
+resets them. Previous/Next browse 50 rows per page, ordered by code and ID.
+Open View/Edit to see the full description. Inactive definitions remain readable.
+Referenced codes are protected, while current fine/name edits leave historical
+ticket charge snapshots unchanged. Enter PHP with digits and a decimal point,
+up to two decimals; no currency symbol or thousands separator is accepted.
+
+Open `ViolationsForm.cs` or `ViolationEditForm.cs` in Visual Studio Designer.
+Named controls, layout tables, explicit columns, typed BindingSource and `.resx`
+files support manual styling. Keep names, event handlers and DataPropertyName
+bindings intact. After saving/reopening Designer, rebuild and run `--violations-ui`.
+Inactive description controls are read-only but remain scrollable/selectable.
+
+Demo definitions remain clearly fictional. The compiled fines PDF has not been
+imported or legally verified. Its review/import belongs to separately approved
+P3.5 after P3-D and before P4. See [P3-C verification](docs/P3_C_VERIFICATION.md)
+for test evidence, existing seed-verifier discrepancy and manual review limits.
+
 ## Local connection configuration
 
 The committed default uses `Server=.\SQLEXPRESS`, Windows authentication,
-`Database=master`, and a five-second connection timeout. JSON represents a single
+`Database=ManilaTMO`, and a five-second connection timeout. JSON represents a single
 backslash as `\\`. For a default instance use `Server=.`; for LocalDB, if installed,
 use `Server=(localdb)\MSSQLLocalDB` with the same JSON escaping.
 
@@ -138,3 +231,5 @@ Launch the app, confirm a friendly failure and a diagnostic file, restore the ou
 copy from the source, then click Retry. Verify success without restarting. Also
 verify Exit and closing during a pending attempt. Do not change or stop a shared
 SQL service solely for this test.
+
+P3-D adds Traffic Enforcer registration, badge/name search, editing and deactivation from Main. Forms remain Designer-editable. Verification and limitations: docs/P3_D_VERIFICATION.md and docs/P3_VERIFICATION.md. P3.5 import and P4 remain deferred.
