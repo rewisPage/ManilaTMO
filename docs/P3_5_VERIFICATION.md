@@ -1,5 +1,25 @@
 # P3.5 verification
 
+## Git publication - 2 December 2026
+
+Owner explicitly authorized committing/pushing all edited and added project files
+under P3-D and merging into main. Fetched origin; both local branches were current.
+After verifying P3-D was an ancestor of main, advanced its local pointer to main,
+switched to P3-D, and staged all 45 non-ignored project changes. This preserved the
+previous main merge history; no remote history was rewritten or force-pushed.
+
+Commit eccd75d was pushed to origin/P3-D. `git merge --no-ff P3-D` created
+conflict-free main merge 56d88c4; `git push origin main` succeeded. Remote head
+inspection confirmed both hashes. `git diff --exit-code P3-D HEAD` passed after
+merge. Current data/artifact checks and all 49 form/asset hashes passed before
+staging. No implementation changed relative to the existing passing regression
+evidence, so no redundant test run or SQL operation was performed. Scoped staged
+whitespace checks passed; owner Designer whitespace remains preserved.
+
+Publication documentation is recorded in a subsequent documentation-only main
+commit. Ignored temporary evidence/build artifacts were not force-added. P4 is
+not authorized. Earlier statements withholding publication describe prior gates.
+
 ## Current final result - 2 December 2026: expanded catalog complete
 
 The owner requested enough candidate data to exercise pagination and removal of

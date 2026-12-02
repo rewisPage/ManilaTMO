@@ -4,6 +4,13 @@ Last updated: **2 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **2 December: P3-D checkpoint and main merge published.** All 45 edited/added
+  project files, including owner UI/resources/assets, were committed as eccd75d
+  and pushed to origin/P3-D. Conflict-free merge 56d88c4 was pushed to origin/main;
+  remote tips were verified. The merge tree exactly matches the checkpoint.
+  P3.5 remains complete with 52 active references; no P4 or database changes in
+  this publication step. Earlier withheld-publication statements are historical.
+
 - **2 December: owner authorized Git publication.** Commit all edited/added
   project files, including owner UI/resources/assets, to checkpoint P3-D, push it,
   then merge and push main. Earlier withheld-publication statements are historical.

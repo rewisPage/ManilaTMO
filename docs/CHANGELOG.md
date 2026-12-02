@@ -1,5 +1,18 @@
 # Implementation changelog
 
+## 2026-12-02 - P3-D checkpoint and main merge published
+
+- Committed all 45 edited/added project files as eccd75d on P3-D, including the
+  owner UI/resource changes and both new JPEG assets; pushed origin/P3-D.
+- Merged P3-D into main without conflicts as 56d88c4 and pushed origin/main.
+  `git ls-remote --heads origin main P3-D` confirmed both published commits.
+- `git diff --exit-code P3-D HEAD` passed immediately after merge, proving the
+  merged tree matches the tested checkpoint. No new implementation or database
+  changes; no additional regression run was needed for identical implementation.
+- Scoped staged whitespace checks passed; existing owner Designer whitespace was
+  preserved. Ignored build/log/scratch artifacts were not force-added. Publication
+  handoff documentation is recorded separately on main. No P4 work.
+
 ## 2026-12-02 - P3-D publication authorized
 
 - Owner authorized committing and pushing all pending project files, including
