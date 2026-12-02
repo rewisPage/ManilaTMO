@@ -1,0 +1,202 @@
+{
+  "review_date": "2026-12-01",
+  "timezone": "Asia/Manila",
+  "sources": [
+    {
+      "source_id": "LTO-DRIVING",
+      "authority": "Land Transportation Office",
+      "title": "Official LTMS driving reference",
+      "url": "https://portal.lto.gov.ph/ords/f?p=ELEARNING:100:0::::P100_TOPICS_FK:AC22D247BD5D85DDE0530D28780AB018",
+      "clauses": "A, G.2, I; remaining driving clauses for comparison",
+      "publication_date": null,
+      "effectivity_date": null,
+      "retrieval_status": "Full official HTML retrieved directly; HTTP 200",
+      "cached_html_sha256": "58F840E72BFFD137ADD883399A8F4682F86F4C1974C41EBC9C9223AAE990FD17",
+      "limits": "Published reference only; undated page; no certification of current law or Manila applicability"
+    },
+    {
+      "source_id": "LTO-REGISTRATION",
+      "authority": "Land Transportation Office",
+      "title": "Official LTMS registration reference",
+      "url": "https://portal.lto.gov.ph/ords/f?p=ELEARNING:100:0::::P100_TOPICS_FK:AC22D247BD6085DDE0530D28780AB018",
+      "clauses": "A-H",
+      "publication_date": null,
+      "effectivity_date": null,
+      "retrieval_status": "Full official HTML retrieved directly; HTTP 200",
+      "cached_html_sha256": "FAE9B0889BA601E00CD6717000664EF24DDB09CAFB43A97250D6633C5D953489",
+      "limits": "Published reference only; undated page; no certification of current law or Manila applicability"
+    },
+    {
+      "source_id": "LTO-LOAD",
+      "authority": "Land Transportation Office",
+      "title": "Official LTMS load reference",
+      "url": "https://portal.lto.gov.ph/ords/f?p=ELEARNING:100:0::::P100_TOPICS_FK:AC22D247BD6385DDE0530D28780AB018",
+      "clauses": "A-C",
+      "publication_date": null,
+      "effectivity_date": null,
+      "retrieval_status": "Full official HTML retrieved directly; HTTP 200",
+      "cached_html_sha256": "E94F656EC4AA7F20E8D88EC2B15AF805967F4446BE9B1AC93AB4C58D835A868C",
+      "limits": "Published reference only; undated page; no certification of current law or Manila applicability"
+    },
+    {
+      "source_id": "LTO-FRANCHISE",
+      "authority": "Land Transportation Office",
+      "title": "Official LTMS franchise reference",
+      "url": "https://portal.lto.gov.ph/ords/f?p=ELEARNING:100:0::::P100_TOPICS_FK:AC22D247BD6685DDE0530D28780AB018",
+      "clauses": "1-25 and closing operator/CPC provisions",
+      "publication_date": null,
+      "effectivity_date": null,
+      "retrieval_status": "Full official HTML retrieved directly; HTTP 200",
+      "cached_html_sha256": "238C0E52A5B0A1FC6E7E47B043461D596806C99F5CE15E20FE3BCA538DCC1ABD",
+      "limits": "Published reference only; undated page; no certification of current law or Manila applicability"
+    },
+    {
+      "source_id": "RA10930",
+      "title": "Republic Act 10930",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/78456",
+      "instrument_date": "2017-08-02",
+      "clauses": "Section 4, inserting section 23-B(b)",
+      "retrieval_status": "Full official HTML read through web tool",
+      "limits": "Conflict/context review; not a complete amendment search or an approved import amount"
+    },
+    {
+      "source_id": "RA10586-IRR",
+      "title": "Implementing rules of Republic Act 10586",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/63134",
+      "instrument_date": null,
+      "clauses": "Rule VI, section 1",
+      "retrieval_status": "Full official HTML read through web tool",
+      "limits": "Conflict/context review; not a complete amendment search or an approved import amount"
+    },
+    {
+      "source_id": "LTO-1930",
+      "title": "LTO MC AVT-2015-1930",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/70893",
+      "instrument_date": "2015-03-30",
+      "clauses": "Clauses 4 and 7; four-wheel context",
+      "retrieval_status": "Full official HTML read through web tool",
+      "limits": "Conflict/context review; not a complete amendment search or an approved import amount"
+    },
+    {
+      "source_id": "RA10913",
+      "title": "Republic Act 10913",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70326",
+      "instrument_date": "2016-07-21",
+      "clauses": "Section 8 and exceptions",
+      "retrieval_status": "Full official HTML read through web tool",
+      "limits": "Conflict/context review; not a complete amendment search or an approved import amount"
+    },
+    {
+      "source_id": "RA10666",
+      "title": "Republic Act 10666",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/63318",
+      "instrument_date": "2015-07-21",
+      "clauses": "Sections 4-6",
+      "retrieval_status": "Full official HTML read through web tool",
+      "limits": "Conflict/context review; not a complete amendment search or an approved import amount"
+    },
+    {
+      "source_id": "RA12209",
+      "title": "Republic Act 12209, official publication copy",
+      "authority": "Senate Legislative Digital Resources",
+      "url": "https://ldr.senate.gov.ph/sites/default/files/2025-08/ra12209_mb_20250514_page13.pdf#page=1",
+      "instrument_date": "2025-05-09",
+      "publication_date": "2025-05-14",
+      "clauses": "Loss of Number Plate",
+      "retrieval_status": "Indexed official text only; full retrieval HTTP 403",
+      "limits": "Provisional conflict evidence: 72-hour reporting and fine not more than PHP 5,000. Not a fixed amount and not proposed for import."
+    },
+    {
+      "source_id": "LTO-EDL",
+      "title": "LTO MC HAV-2023-2410, electronic driver license",
+      "authority": "Land Transportation Office",
+      "url": "https://www.lto.gov.ph/wp-content/uploads/2023/08/MC_HAV-2023-2410.pdf",
+      "instrument_date": "2023-07-10",
+      "clauses": "Sections 5, 9-10",
+      "retrieval_status": "Indexed official guidance only; full document not verified",
+      "limits": "Credential caveat only; not evidence for the fine amount."
+    },
+    {
+      "source_id": "JAO2014",
+      "title": "Joint Administrative Order 2014-01",
+      "authority": "Land Transportation Office",
+      "url": "https://lto.gov.ph/wp-content/uploads/2024/06/JAO-2014-01.pdf",
+      "retrieval_status": "HTTP 403",
+      "limits": "Not relied upon as fully reviewed evidence"
+    },
+    {
+      "source_id": "LTO-LETAS-2024",
+      "title": "LTO fines reference PDF",
+      "authority": "Land Transportation Office",
+      "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf",
+      "retrieval_status": "HTTP 403; indexed fragments only",
+      "limits": "Not the basis of proposed amounts"
+    },
+    {
+      "source_id": "MMDA2025",
+      "title": "MMDA traffic fines CY2025",
+      "authority": "MMDA",
+      "url": "https://mmda.gov.ph/images/pdf/Home/Traffic_FINES_PENALTIES_CY2025.pdf",
+      "retrieval_status": "Inaccessible during review",
+      "limits": "No Manila rate certification established"
+    },
+    {
+      "source_id": "LTO-LETAS-2024-INDEXED",
+      "title": "Official LTO LETAS fines schedule, individually indexed rows",
+      "authority": "Land Transportation Office",
+      "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf",
+      "review_date": "2026-12-02",
+      "retrieval_status": "Indexed official page text reviewed; both full PDF requests HTTP 403",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "printed_pages": [
+        207,
+        208,
+        209,
+        210,
+        211,
+        212
+      ],
+      "clauses": "1e, 1g1, 1h, 1j1 through 1j36",
+      "limits": "No full PDF render claimed. Individual row amounts and driver columns checked; published national coursework references, not certified current Manila rates."
+    },
+    {
+      "source_id": "RA10054",
+      "title": "Republic Act 10054",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/18152",
+      "clauses": "Sections 4 and 7(a)",
+      "review_date": "2026-12-02",
+      "retrieval_status": "Official HTML opened; helmet tier and tricycle-exemption context"
+    },
+    {
+      "source_id": "RA10054-IRR",
+      "title": "DOTC-DTI JAO 2011-01",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/50711",
+      "review_date": "2026-12-02",
+      "retrieval_status": "Official HTML opened; helmet tier context"
+    },
+    {
+      "source_id": "RA8750",
+      "title": "Republic Act 8750",
+      "authority": "Supreme Court E-Library",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/5294",
+      "clauses": "Sections 3, 4 and 12",
+      "review_date": "2026-12-02",
+      "retrieval_status": "Official HTML opened",
+      "limits": "Statutory ranges are not imported as automatically fixed maxima; fixed administrative tier amounts use LETAS/LTMS. Motorcycle/tricycle and child-restraint scope excluded from driver-only records."
+    }
+  ]
+}

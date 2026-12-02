@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-01",
+  "dataset_sha256": "B6C933AA3EF9728036AEB7194152812E6A16A233CF397B6361A2EA99ED555BED",
+  "result": "PASS - scratch only; application execution pending",
+  "durable_import_performed": false,
+  "sqlcmd_validation": {
+    "inserted_before_rollback": 5,
+    "matching": 0,
+    "committed": false,
+    "evidence": "tmp/p3-5-b/sqlcmd-scratch-validation.log"
+  },
+  "catalog_checks": 23,
+  "catalog_evidence": "tmp/p3-5-b/cc084f2086ec4981b594dd6252fc0f5d/results.txt",
+  "regression_checks": [
+    {
+      "Check": "build",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "auth",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "personnel",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "personnel-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "violations",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "violations-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "enforcers",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "enforcers-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "catalog",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "startup-offline",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers-ui-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles-ui-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "connection-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    }
+  ],
+  "regression_evidence": "tmp/regression-20261201-194334-cd07607e/results.csv",
+  "sql_regressions": {
+    "auth": {
+      "passed": 13,
+      "total": 13,
+      "evidence": "tmp/p3-5-b/auth-sql.log"
+    },
+    "personnel": {
+      "passed": 14,
+      "total": 14,
+      "evidence": "tmp/p3-5-b/personnel-sql.log"
+    },
+    "drivers": {
+      "passed": 18,
+      "total": 18,
+      "evidence": "tmp/p3-5-b/drivers-sql.log"
+    },
+    "vehicles": {
+      "passed": 20,
+      "total": 20,
+      "evidence": "tmp/p3-5-b/vehicles-sql.log"
+    },
+    "violations": {
+      "passed": 17,
+      "total": 17,
+      "evidence": "tmp/p3-5-b/violations-sql.log"
+    },
+    "enforcers": {
+      "passed": 13,
+      "total": 13,
+      "evidence": "tmp/p3-5-b/enforcers-sql.log"
+    }
+  },
+  "full_build_errors": 0,
+  "full_build_warnings": 22,
+  "application_definitions_after_tests": 3,
+  "scratch_definitions_after_tests": 3,
+  "application_imported_references": 0,
+  "application_historical_fines": [
+    100,
+    250
+  ],
+  "owner_ui_files": [
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriverEditForm.Designer.cs",
+      "sha256": "14F95820AFDFD7B931EDDECEE5ABC0BA273850B48B9FE251DDEE9F8A2B707616",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriversForm.Designer.cs",
+      "sha256": "586805B3D82EF2E465B511D4E53A18DE02BC252E4993E8337D3490EADDE1B581",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/LoginForm.Designer.cs",
+      "sha256": "EFFABF779EAEB5D96C087DCB8B06E04B0939D3049C0BDD4A8877B175ED8569EE",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MainForm.Designer.cs",
+      "sha256": "FFC8D3E3A8F092F7161DF6AACE72E05491F227CB72C7160AC7CCADDF5A98237B",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MyProfileForm.Designer.cs",
+      "sha256": "FEE6181262D53FF1708D2D163E69169397BA46D9A97696BF6A06EECEA549B8BF",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MyProfileForm.cs",
+      "sha256": "E3EDE9F4D9FB96432A87D8142689D4C7C77B728CE9BBBA06D08A148F77B9DAC8",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/PersonnelDirectoryForm.Designer.cs",
+      "sha256": "4A46A12351C1FD10BC991DDE3B2DC3ADD9BA6577A5979852393BB3CA11E88AE1",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcerEditForm.Designer.cs",
+      "sha256": "4CB0E4CDCD27360313AEB1DAB5D4FA6E9283314B3C7E41E7179A57B638ACD5AE",
+      "unchanged": true
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcersForm.Designer.cs",
+      "sha256": "FBA9E92D8271AB8C31250D66F48456BBE7BA2556A56EE03D267996A63B87F171",
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "database/p3-5/010_import.sql",
+      "sha256": "B276C104803917E5925AC6EB0F8E59C10623D6A044930D422A64A851FF879938"
+    },
+    {
+      "path": "database/p3-5/apply_catalog.sql",
+      "sha256": "52DA54EAEC7EC354F08B036DA98BB1A822863EB5B9C9BC8E163829A66619034C"
+    },
+    {
+      "path": "database/p3-5/catalog.sql",
+      "sha256": "4DC5F150F1A0350950CB2B05BF2EA11AA15C34A1B85F20BB20948AFD1D70B04D"
+    },
+    {
+      "path": "database/p3-5/README.md",
+      "sha256": "C8A349C70C5C42E5FA08366A1351453F6DE9B7E8CFD864239770936187988348"
+    },
+    {
+      "path": "tests/ManilaTMO.SmokeTests/CatalogImportTests.cs",
+      "sha256": "81490AF331A237B1BB6134EC53B8F2A3F665D899A24EC9ED01F0E386AF2D5AF9"
+    }
+  ]
+}

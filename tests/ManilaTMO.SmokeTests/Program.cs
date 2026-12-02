@@ -17,6 +17,10 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         string repository = FindRepository();
+        if (args.Any(a => a.StartsWith("--catalog-expansion", StringComparison.Ordinal)))
+            return await CatalogExpansionTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--catalog", StringComparison.Ordinal)))
+            return await CatalogImportTests.RunAsync(args, repository);
         if (args.Any(a => a.StartsWith("--enforcers", StringComparison.Ordinal)))
             return await TrafficEnforcerTests.RunAsync(args, repository);
         if (args.Any(a => a.StartsWith("--violations", StringComparison.Ordinal)))

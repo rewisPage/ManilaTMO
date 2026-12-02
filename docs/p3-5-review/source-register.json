@@ -1,0 +1,2085 @@
+{
+  "metadata": {
+    "review_version": "P3.5-A-v1",
+    "review_date": "2026-12-01",
+    "timezone": "Asia/Manila",
+    "source_pdf": "Fines_and_Penalties_for_Violations_List.pdf",
+    "source_sha256": "B59D70724446F3C248D7C34227070FDC1B62F797B0A0897355BDA8A049ADA339",
+    "scope": "Non-executable review data only; national reference labels authorized; dataset approval pending",
+    "source_occurrences": 115,
+    "duplicate_occurrences": 18,
+    "canonical_candidates": 97,
+    "proposed_import_records": 5
+  },
+  "occurrences": [
+    {
+      "source_id": "SRC-P1-A",
+      "part": 1,
+      "pdf_page": 1,
+      "printed_page": 1,
+      "item": "A",
+      "original_name": "Driving without a valid driver's license / conductor's permit",
+      "original_description_cell": "A. Driving without a valid driver's license /\nconductor's permit\nThis includes driving with an expired, revoked,\nsuspended, inappropriate driver's license\nrestriction code, inappropriate driver's license\nclassification, fake driver's license, tourist driving a\nmotor vehicle with a valid foreign driving license\nbeyond the 90-day maximum allowable period and\na student driver driving without being accompanied\nby a duly licensed driver.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 3,000.00\nIn addition, the unlicensed or improperly licensed driver shall be\ndisqualified from being granted a driver's license and driving a motor\nvehicle for a period of one (1) year from the payment of the fine."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C001",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-B",
+      "part": 1,
+      "pdf_page": 1,
+      "printed_page": 1,
+      "item": "B",
+      "original_name": "Driving a motor vehicle used in the commission of a crime upon conviction by a regular court of competent jurisdiction",
+      "original_description_cell": "B. Driving a motor vehicle used in the\ncommission of a crime upon conviction by a\nregular court of competent jurisdiction",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 10,000.00\nIn addition, the driver's license shall be confiscated and upon conviction\nfor the crime, revoked and the driver shall be perpetually disqualified\nfrom being granted a driver's license and driving a motor vehicle.\nThe motor vehicle driven by the violator shall likewise be impounded\nuntil ordered to be released by a regular court of competent jurisdiction\nafter payment of appropriate fines and penalties."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C002",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-C",
+      "part": 1,
+      "pdf_page": 1,
+      "printed_page": 1,
+      "item": "C",
+      "original_name": "Commission of a crime in the course of apprehension upon conviction by a regular court of competent jurisdiction",
+      "original_description_cell": "C. Commission of a crime in the course of\napprehension upon conviction by a regular\ncourt of competent jurisdiction",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 10,000.00\nIn addition, the driver's license shall be confiscated, and revoked upon\nconviction for the crime. The driver shall be disqualified from being\ngranted a driver's license for a period of 5 years counted from the date\nof payment of appropriate fines and penalties."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C003",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-D",
+      "part": 1,
+      "pdf_page": 1,
+      "printed_page": 1,
+      "item": "D",
+      "original_name": "Driving a motor vehicle under the influence of alcohol, dangerous drugs and/or similar substance upon final conviction by a regular court of competent jurisdiction (Section 12, R.A. 10586)",
+      "original_description_cell": "D. Driving a motor vehicle under the influence\nof alcohol, dangerous drugs and/or similar\nsubstance upon final conviction by a regular\ncourt of competent jurisdiction (Section 12,\nR.A. 10586)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "In addition to the fines and penalties prescribed by law: the\nnon-professional driver's license of the person shall be confiscated and\nsuspended for a period of twelve (12) months for the first conviction and\nperpetually revoked for the second conviction.\nThe suspension above shall commence upon the payment of the\nappropriate fines and penalties.\nThe professional driver's license of the person shall also be confiscated\nand perpetually revoked for the first conviction. The perpetual\nrevocation of a driver's license shall disqualify the person from being\ngranted any kind of driver's license thereafter."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C004",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-E",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "E",
+      "original_name": "Reckless driving",
+      "original_description_cell": "E. Reckless driving\nNo person shall operate a motor vehicle on any\nhighway recklessly or without reasonable caution\nconsidering the width, traffic, grades, crossing,\ncurvatures, visibility and other condition of the\nhighway and the conditions of the atmosphere and\nweather or so to endanger the property or the\nsafety or rights or so as to cause excessive or\nunreasonable damage to the highway.\nThis includes driving with an improperly registered\nmotor vehicle or a motor vehicle with expired,\nrevoked, suspended or invalid registration,\nunregistered or fake substitute or replacement\nengine, engine block or chassis.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "First Offense - Php 2,000.00\nSecond Offense - Php 3,000.00\nSubsequent Offense - Php 10,000.00\nIn addition, the driver's license shall be suspended for a period of three\n(3) months for the second offense and six (6) months for the third\noffense from payment of fine and revocation of driver's license on the\nsucceeding offense.\nA revoked non-professional driver shall be disqualified from being\ngranted a driver's license for a period of two (2) years counted from date\nof revocation.\nA revoked professional driver shall be perpetually disqualified from\ngetting any driver's license."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C005",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-F",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "F",
+      "original_name": "Submission of fake documents in relation to the application for a driver's license (new/renewal)",
+      "original_description_cell": "F. Submission of fake documents in relation to\nthe application for a driver's license\n(new/renewal)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 3,000.00\nIn addition, the driver's license shall be put on alarm, revoked and the\ndriver shall be disqualified from being granted a driver's license and\ndriving a motor vehicle for a period of one (1) year from the payment of\nthe fine without prejudice to the filing of appropriate criminal charges."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C006",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-G.1",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "G.1",
+      "original_name": "Failure to wear the prescribed seatbelt device",
+      "original_description_cell": "G.1 Failure to wear the prescribed seatbelt\ndevice\nThis includes allowing a child 6 years old and\nbelow to be seated on the front passenger seat.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "First Offense - Php 1,000.00\nSecond Offense - Php 2,000.00\nThird Offense - Php 5,000.00\nIn addition the driver's license shall be suspended for a period of one (1)\nweek from the payment of the fine for the third and each succeeding\noffense."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C007",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-G.2",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "G.2",
+      "original_name": "Failure to require his/her passenger/s to wear the prescribed seatbelt device (Section 12, R.A. 8750)",
+      "original_description_cell": "G.2 Failure to require his/her passenger/s to\nwear the prescribed seatbelt device (Section\n12, R.A. 8750)\nFor Public Utility Vehicle, failure to post appropriate\nsignage instructing front seat passengers to wear\nseatbelts when inside the vehicle.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "For Public Utility Vehicle, both the driver and the operator are liable to\npay a fine of Php 3,000.00 for every violation."
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C008",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-H",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "H",
+      "original_name": "Failure to wear the standard protective motorcycle helmet or failure to require the back rider to wear the standard protective motorcycle helmet, under R.A. 10054",
+      "original_description_cell": "H. Failure to wear the standard protective\nmotorcycle helmet or failure to require the back\nrider to wear the standard protective\nmotorcycle helmet, under R.A. 10054\nWearing a helmet with a fake Philippine standard\n(PS) or import commodity clearance (ICC) sticker\nshall be tantamount to riding a moving motorcycle\nwithout wearing a helmet.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "First Offense - Php 1,500.00\nSecond Offense - Php 3,000.00\nThird Offense - Php 5,000.00\nFourth and Succeeding Offenses - Php 10,000.00"
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C009",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-I",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "I",
+      "original_name": "Failure to carry driver's license, certificate of registration or official receipt while driving a motor vehicle",
+      "original_description_cell": "I. Failure to carry driver's license, certificate of\nregistration or official receipt while driving a\nmotor vehicle",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 1,000.00"
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C010",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P1-J",
+      "part": 1,
+      "pdf_page": 2,
+      "printed_page": 2,
+      "item": "J",
+      "original_name": "All other violations of traffic rules and regulations*",
+      "original_description_cell": "J. All other violations of traffic rules and\nregulations*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 1,000.00"
+        }
+      ],
+      "source_category": "Driving",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C011",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-A",
+      "part": 2,
+      "pdf_page": 3,
+      "printed_page": 3,
+      "item": "A",
+      "original_name": "Driving an unregistered motor vehicle",
+      "original_description_cell": "A. Driving an unregistered motor vehicle\nThis includes driving an improperly registered\nmotor vehicle or a motor vehicle with expired,\nrevoked, suspended or invalid registration,\nunregistered or fake substitute or replacement\nengine, engine block or chassis.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 10,000.00\nIn addition, in case of non-registration and the violation has exceeded\none (1) month, the motor vehicle shall be impounded and shall be\nreleased only upon its valid registration and payment of appropriate\nfines and penalties.\nIn the case of undocumented engines, the motor vehicle shall be\nimpounded and shall be barred for a period of one (1) year from\npayment of the fines.\nThe undocumented engines shall likewise be confiscated in favor of the\ngovernment."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C012",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-B",
+      "part": 2,
+      "pdf_page": 3,
+      "printed_page": 3,
+      "item": "B",
+      "original_name": "Unauthorized motor vehicle modification",
+      "original_description_cell": "B. Unauthorized motor vehicle modification\nThis includes change in color and other\nunauthorized modifications of the standard\nmanufacturer's specification not covered by the\npreceding section A.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 5,000.00\nIn addition, the motor vehicle shall be released only upon inspection,\ncorrection of defect and payment of the fine."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C013",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-C",
+      "part": 2,
+      "pdf_page": 3,
+      "printed_page": 3,
+      "item": "C",
+      "original_name": "Operating a right hand drive motor vehicle",
+      "original_description_cell": "C. Operating a right hand drive motor vehicle",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 50,000.00\nIn addition, the motor vehicle shall be impounded and subject to\ninspection, if defect was corrected and payment of the fine."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C014",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-D",
+      "part": 2,
+      "pdf_page": 3,
+      "printed_page": 3,
+      "item": "D",
+      "original_name": "Motor vehicle operating without or with defective / improper / unauthorized accessories, devices, equipment and parts",
+      "original_description_cell": "D. Motor vehicle operating without or with\ndefective / improper / unauthorized\naccessories, devices, equipment and parts\nThis includes bells / sirens / whistles, blinkers,\nhorns, early warning device (EWD), grill/s,\njalousies, brake (foot and hand brakes), brake\nlights / headlights / interior lights / signal lights / tail\nlights, mirrors, mufflers, metallic tires / spare tire,\nspeedometer, windshield, wipers or any other\naccessory, device, equipment or part that is\nmanifestly prejudicial to road safety.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 5,000.00\nIn addition, the motor vehicle shall be impounded until the accessory,\ndevice, equipment or part is properly installed, corrected or removed, as\nthe case may be and payment of the fine.\nThe improper or unauthorized accessory, device, equipment or part\nshall likewise be confiscated in favour of the government."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C015",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-E",
+      "part": 2,
+      "pdf_page": 3,
+      "printed_page": 3,
+      "item": "E",
+      "original_name": "Failure to attach or improper attachment / tampering of authorized motor vehicle license plates and/or third plate sticker",
+      "original_description_cell": "E. Failure to attach or improper attachment /\ntampering of authorized motor vehicle license\nplates and/or third plate sticker\nThis includes the attachment of any unauthorized\nplate/s or any accessory or device to and/or around\nthe authorized motor vehicle license plate, or any\nmanner of attachment that impedes in any way the\nvisibility or reflectivity of the authorized motor\nvehicle license plate and/or the third plate sticker.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 5,000.00\nIn addition, the authorized motor vehicle license plate/third plate sticker\nshall be properly attached and the unauthorized plate, accessory and/or\ndevice removed and confiscated in favor of the government."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C016",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-F",
+      "part": 2,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "F",
+      "original_name": "Smoke belching (Section 46, RA 8749)",
+      "original_description_cell": "F. Smoke belching (Section 46, RA 8749)\nAny vehicle suspected of violation of emission\nstandards through visual signs, such as, but not\nlimited to, smoke belching, shall be subjected to an\nemission test.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "The motor vehicle shall be impounded and MV licensed plate shall not\nbe released until the vehicle has passed the standard emission test and\npayment of the fine.\nIn addition, the driver and operator of the apprehended vehicle shall\nundergo a seminar on pollution control management conducted by the\nDENR and shall also suffer the following penalties:\na.) First Offense - a fine not to exceed Two Thousand Pesos (Php\n2,000.00);\nb.) Second Offense - a fine not to exceed Four Thousand Pesos (Php\n4,000.00) and\nc.) Third Offense - one (1) year suspension of the Motor Vehicle\nRegistration (MVR) and a fine not more than Six Thousand Pesos (Php\n6,000.00)\nd.) Succeeding Offense - suspension of MV Registration for one (1)\nyear."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C017",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-G",
+      "part": 2,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "G",
+      "original_name": "Fraud in relation to the registration of the motor vehicle and/or its renewal",
+      "original_description_cell": "G. Fraud in relation to the registration of the\nmotor vehicle and/or its renewal",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 3,000.00\nIn addition, the motor vehicle shall be impounded and shall be barred\nfrom registration for a period of one (1) year from the payment of the\nfine."
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C018",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P2-H",
+      "part": 2,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "H",
+      "original_name": "All other violation in connection with motor vehicle registration renewal/operation",
+      "original_description_cell": "H. All other violation in connection with motor\nvehicle registration renewal/operation",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 2,000.00"
+        }
+      ],
+      "source_category": "Registration/renewal/operation",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C019",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P3-A",
+      "part": 3,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "A",
+      "original_name": "Load extending beyond projected width without permit",
+      "original_description_cell": "A. Load extending beyond projected width\nwithout permit",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 1,000.00\nFine shall be imposed upon the driver of the motor vehicle for operating\na motor vehicle with any part of the load extending beyond the projected\nwidth of the vehicle without special permit."
+        }
+      ],
+      "source_category": "Dimensions/specifications/weight/load",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C020",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P3-B",
+      "part": 3,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "B",
+      "original_name": "Axle overloading",
+      "original_description_cell": "B. Axle overloading",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "An amount equivalent to 25% of MVUC at the time of infringement on\nowner/operator or driver of trucks and trailers for loading beyond their\nregistered gross weight, vehicle weight.\nThe penalty shall be waived for loads exceeding the registered GVW by\na tolerance of less than 5%.\nNo motor vehicle shall be allowed to proceed on the roadway if either a\ndual-wheel axle load shall exceed thirteen thousand five hundred\n(13,500.00) kilograms (kgs) or the vehicle load exceeds 150% of the\nmaximum allowable gross weight. To be computed based on formula."
+        }
+      ],
+      "source_category": "Dimensions/specifications/weight/load",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C021",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P3-C",
+      "part": 3,
+      "pdf_page": 4,
+      "printed_page": 4,
+      "item": "C",
+      "original_name": "Operating a passenger bus/truck with cargo exceeding 160 kilograms",
+      "original_description_cell": "C. Operating a passenger bus/truck with cargo\nexceeding 160 kilograms",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 1,000.00\nFine shall be imposed upon the driver and conductor of the motor\nvehicle."
+        }
+      ],
+      "source_category": "Dimensions/specifications/weight/load",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C022",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-1",
+      "part": 4,
+      "pdf_page": 5,
+      "printed_page": 5,
+      "item": "1",
+      "original_name": "Colorum Violation",
+      "original_description_cell": "1. Colorum Violation\nA motor vehicle is considered operating as\n\"colorum\" under any of the following\ncircumstances:\na. A private motor vehicle operating as a PUV\nbut without proper authority from the LTFRB;\nb. A PUV operating outside of its approved route\nor area without a prior permit from the Board or\noutside the exceptions provided under existing\nmemorandum circulars;\nc. A PUV operating differently from its authorized\ndenominations (ex. those approved as school\nservice but operating as UV express, or those\napproved as tourist bus transport but operating\nas city or provincial bus);\nd. A PUV with suspended or cancelled CPC and\nDecision/Order of the suspension or cancellation\nis executory; and\ne. A PUV with expired CPC and without a\npending application for extension of validity\ntimely filed before the Board.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "1st Offense\n(cid:127) BUS - Php 1,000,000.00 and minimum impounding of unit for three (3)\nmonths\n(cid:127) TRUCK - Php 200,000.00 and minimum impounding of unit for three (3)\nmonths\n(cid:127) JEEPNEY - Php 50,000.00 and minimum impounding of unit for three (3)\nmonths\n(cid:127) VAN - Php 200,000.00 and minimum impounding of unit for three (3)\nmonths\n(cid:127) SEDAN - Php 120,000.00 and minimum impounding of unit for three (3)\nmonths\n(cid:127) MC - Php 6,000.00 and minimum impounding of unit for three (3) months\nStatus of CPC:\n1. Revocation of the ENTIRE Certificate of Public Convenience (\"CPC\")\nwhere the apprehended vehicle belongs (except when apprehended\nvehicle is with private/green plate);\n2. Blacklisting of the apprehended vehicle and all other authorized units\nincluded in the CPC from being used as a public utility vehicle; and\n3. Revocation of the registration of the apprehended vehicle and all other\nauthorized units included in the franchise.\n2nd Offense\n1. Revocation of ALL CPCs (entire fleet) of the operator;\n2. Disqualification of the operator, and, in case of a corporation, all its\nstockholders and directors, to operate any kind of public land\ntransportation;\n3. Blacklisting of ALL authorized units (entire fleet) of the operator from\nbeing used as public utility vehicle; and\n4. Revocation of the registration of ALL authorized units (entire fleet) of the\noperator.\nIn determining the frequency of offenses, LTFRB and its RFRBs will count\noffenses against operators and not against a particular motor vehicle or\nCPC. Hence, the second apprehension of a vehicle belonging to the same\noperator, regardless of whether the first and second vehicle apprehended\nare included in the same or different CPCs, shall be counted as (2nd)\noffense.\nIf a private motor vehicle operating as a PUV but without proper authority\nfrom the LTFRB is apprehended, the LTFRB or RFRBs shall, in addition to\nthe abovementioned fines, impounding, and penalty, disqualify the\nregistered owner, and, in case of a corporation, all its stockholders and\ndirectors, to operate any kind of public land transportation."
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C023",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-2",
+      "part": 4,
+      "pdf_page": 5,
+      "printed_page": 5,
+      "item": "2",
+      "original_name": "Refusal to render service to the public or convey passenger to destination*",
+      "original_description_cell": "2. Refusal to render service to the public or\nconvey passenger to destination*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C024",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-3",
+      "part": 4,
+      "pdf_page": 5,
+      "printed_page": 5,
+      "item": "3",
+      "original_name": "Overcharging / undercharging of fare*",
+      "original_description_cell": "3. Overcharging / undercharging of fare*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C025",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-4",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "4",
+      "original_name": "Failure to provide proper body markings",
+      "original_description_cell": "4. Failure to provide proper body markings",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C026",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-5",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "5",
+      "original_name": "No franchise / Certificate of Convenience or evidence of franchise presented during apprehension or carried inside the motor vehicle*",
+      "original_description_cell": "5. No franchise / Certificate of Convenience\nor evidence of franchise presented during\napprehension or carried inside the motor\nvehicle*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C027",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-6",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "6",
+      "original_name": "Fraud and falsities such as presentation of fake and spurious CPC, OR/CR, plates, stickers and tags*",
+      "original_description_cell": "6. Fraud and falsities such as presentation of\nfake and spurious CPC, OR/CR, plates,\nstickers and tags*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Revocation/Cancellation of the franchise/Certificate of Public\nConvenience, after due notice of hearing pursuant to LTFRB\nMemorandum Circular No. 2013-003"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C028",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-7",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "7",
+      "original_name": "Employing reckless, insolent, discourteous or arrogant drivers",
+      "original_description_cell": "7. Employing reckless, insolent,\ndiscourteous or arrogant drivers",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C029",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-8",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "8",
+      "original_name": "Allowing an unauthorized driver to drive PUV or allowing a driver to drive PUV without bringing his/her driver's license",
+      "original_description_cell": "8. Allowing an unauthorized driver to drive\nPUV or allowing a driver to drive PUV without\nbringing his/her driver's license",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C030",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-9",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "9",
+      "original_name": "Operating the units / with defective parts and accessories*",
+      "original_description_cell": "9. Operating the units / with defective parts\nand accessories*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C031",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-10",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "10",
+      "original_name": "Failure to provide fare discount to those entitled under existing laws and pertinent Memorandum circulars of the LTFRB*",
+      "original_description_cell": "10. Failure to provide fare discount to those\nentitled under existing laws and pertinent\nMemorandum circulars of the LTFRB*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C032",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-11",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "11",
+      "original_name": "Failure to provide the Board with complete, correct, and updated operator's information (such as, but not limited to address, contact numbers, list of drivers, etc.) and other forms of misrepresentation",
+      "original_description_cell": "11. Failure to provide the Board with\ncomplete, correct, and updated operator's\ninformation (such as, but not limited to\naddress, contact numbers, list of drivers,\netc.) and other forms of misrepresentation",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C033",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-12",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "12",
+      "original_name": "Failure to display \"No Smoking\" signage and/or allowing personnel or passenger to smoke inside the vehicle",
+      "original_description_cell": "12. Failure to display \"No Smoking\" signage\nand/or allowing personnel or passenger to\nsmoke inside the vehicle",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C034",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-13",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "13",
+      "original_name": "Fast, tampered, defective taximeter or operating without or with an old seal taximeter (TX only)*",
+      "original_description_cell": "13. Fast, tampered, defective taximeter or\noperating without or with an old seal\ntaximeter (TX only)*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C035",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-14",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "14",
+      "original_name": "Tampered, broken, joined, reconnected, fake or altered sealing wire (TX only)*",
+      "original_description_cell": "14. Tampered, broken, joined, reconnected,\nfake or altered sealing wire (TX only)*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C036",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-15",
+      "part": 4,
+      "pdf_page": 6,
+      "printed_page": 6,
+      "item": "15",
+      "original_name": "Violation of color scheme or design / Adoption of new color design without authority from the Board (PUB and TX only)",
+      "original_description_cell": "15. Violation of color scheme or design /\nAdoption of new color design without\nauthority from the Board (PUB and TX only)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C037",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-16",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "16",
+      "original_name": "Unregistered or unauthorized trade/business name (PUB and TX only)",
+      "original_description_cell": "16. Unregistered or unauthorized\ntrade/business name (PUB and TX only)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C038",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-17",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "17",
+      "original_name": "No Panel Route (PUJ, PUB, UV)",
+      "original_description_cell": "17. No Panel Route (PUJ, PUB, UV)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C039",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-18",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "18",
+      "original_name": "No sign board* (PUJ, PUB, UV)",
+      "original_description_cell": "18. No sign board* (PUJ, PUB, UV)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C040",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-19",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "19",
+      "original_name": "Pick and Drop of Passengers outside the terminal (PUJ, PUB, UV)*",
+      "original_description_cell": "19. Pick and Drop of Passengers outside the\nterminal (PUJ, PUB, UV)*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C041",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-20",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "20",
+      "original_name": "Carrying of illegal and/or prohibited cargoes*",
+      "original_description_cell": "20. Carrying of illegal and/or prohibited\ncargoes*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C042",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-21",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "21",
+      "original_name": "Failure to provide fire extinguisher and required \"STOP and GO\" signage for use of each vehicle (STS only)*",
+      "original_description_cell": "21. Failure to provide fire extinguisher and\nrequired \"STOP and GO\" signage for use of\neach vehicle (STS only)*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C043",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-22",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "22",
+      "original_name": "Trip cutting (PUJ, PUB, UV)",
+      "original_description_cell": "22. Trip cutting (PUJ, PUB, UV)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C044",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-23",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "23",
+      "original_name": "Failure to display fare matrix (PUJ, PUB, UV)*",
+      "original_description_cell": "23. Failure to display fare matrix (PUJ, PUB,\nUV)*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C045",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-24",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "24",
+      "original_name": "Failure to display the International Symbol of Accessibility inside the units and/or failure to designate seats specifically for the use of Persons with Disabilities or failure or refusal to transport PWD's (PUJ, PUB, TTS, UV)",
+      "original_description_cell": "24. Failure to display the International\nSymbol of Accessibility inside the units\nand/or failure to designate seats specifically\nfor the use of Persons with Disabilities or\nfailure or refusal to transport PWD's (PUJ,\nPUB, TTS, UV)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 50,000.00\n(cid:127) 2nd Offense - Php 75,000.00 and impounding of unit of forty-five (45)\ndays. An impounding fee of Php 500.00 per day shall be imposed.\n(cid:127) 3rd and subsequent Offenses - Php 100,000.00 and cancellation of CPC"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C046",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P4-25",
+      "part": 4,
+      "pdf_page": 7,
+      "printed_page": 7,
+      "item": "25",
+      "original_name": "Breach of franchise conditions under 2011 Revised Terms and Conditions of CPC not otherwise herein provided.*",
+      "original_description_cell": "25. Breach of franchise conditions under\n2011 Revised Terms and Conditions of CPC\nnot otherwise herein provided.*",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) 1st Offense - Php 5,000.00\n(cid:127) 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n(cid:127) 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized"
+        }
+      ],
+      "source_category": "Franchise",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C047",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.1",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.1",
+      "original_name": "Driving without a valid license",
+      "original_description_cell": "Driving without a valid license",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 3,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "Php 6,000"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "Php 10,000 + suspension"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C001",
+      "duplicate_of": "SRC-P1-A"
+    },
+    {
+      "source_id": "SRC-P5-5.1.2",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.2",
+      "original_name": "Expired license (1-30 days)",
+      "original_description_cell": "Expired license (1-30 days)",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 3,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "-"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "-"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C048",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.3",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.3",
+      "original_name": "Expired license (31+ days)",
+      "original_description_cell": "Expired license (31+ days)",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 10,000 +\nimpoundment"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "-"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "-"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C049",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.4",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.4",
+      "original_name": "Wrong restriction code",
+      "original_description_cell": "Wrong restriction code",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 3,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "Php 6,000"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "Php 10,000 + suspension"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C050",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.5",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.5",
+      "original_name": "Distracted driving (mobile phone) - RA 10913",
+      "original_description_cell": "Distracted driving (mobile\nphone) - RA 10913",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 5,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "Php 10,000"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "3rd: Php 15,000 + 3-month\nsuspension. 4th and succeeding: Php\n20,000+ and revocation possible"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C051",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.6",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.6",
+      "original_name": "Speeding: 1-20 kph over the limit",
+      "original_description_cell": "Speeding: 1-20 kph over the limit",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 1,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "Php 2,400"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "Php 3,600 + suspension"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C052",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.7",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.7",
+      "original_name": "Speeding: 21-40 kph over the limit",
+      "original_description_cell": "Speeding: 21-40 kph over the\nlimit",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 2,000"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "Php 4,000"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "-"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C053",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.8",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.8",
+      "original_name": "Speeding: 41+ kph over the limit",
+      "original_description_cell": "Speeding: 41+ kph over the limit",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 3,000 (suspension\npossible)"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "-"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "-"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C054",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.1.9",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.1.9",
+      "original_name": "Expired registration",
+      "original_description_cell": "Expired registration",
+      "listed_fines": [
+        {
+          "column": "1ST OFFENSE",
+          "text": "Php 10,000 (same\nregardless of how long\nexpired)"
+        },
+        {
+          "column": "2ND OFFENSE",
+          "text": "-"
+        },
+        {
+          "column": "3RD AND SUCCEEDING",
+          "text": "-"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C012",
+      "duplicate_of": "SRC-P2-A"
+    },
+    {
+      "source_id": "SRC-P5-5.2.1",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.2.1",
+      "original_name": "Driving under the influence (DUI) - RA 10586 (fine amounts and BAC limits)",
+      "original_description_cell": "Driving under the influence (DUI) - RA 10586\n(fine amounts and BAC limits)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Non-professional driver's license:\n(cid:127) 1st conviction - Php 20,000 + 12-month license suspension (perpetual\nrevocation under some readings)\n(cid:127) 2nd conviction - Php 80,000 + perpetual revocation\n(cid:127) 3rd and succeeding - up to Php 500,000 + permanent revocation +\ncriminal charges\nProfessional driver's license:\n(cid:127) 1st conviction - Php 20,000 + license confiscation and revocation\nBAC limits: private drivers - above 0.05%; professional drivers - above\n0.0% (zero tolerance). A drug-positive screening triggers DUI penalties\nplus separate RA 9165 charges.\nAdditional consequences: 12-hour mandatory community service,\nvehicle impoundment, up to 12 years imprisonment for repeat or\nfatal-accident DUI."
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C004",
+      "duplicate_of": "SRC-P1-D"
+    },
+    {
+      "source_id": "SRC-P5-5.2.2",
+      "part": 5,
+      "pdf_page": 8,
+      "printed_page": 8,
+      "item": "5.2.2",
+      "original_name": "Carrying children on a motorcycle - Children's Safety on Motorcycles Act (RA 10666)",
+      "original_description_cell": "Carrying children on a motorcycle - Children's\nSafety on Motorcycles Act (RA 10666)\nChildren below knee level (typically under 7) are\ngenerally prohibited on motorcycles on public\nroads. Exception: emergency travel with\nappropriate safety equipment.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 3,000 to Php 10,000, graduated by offense count."
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C055",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.3",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.3",
+      "original_name": "Failure to report loss of plate",
+      "original_description_cell": "Failure to report loss of plate\nUnder Section 11 of RA 11235 (as amended by RA\n12209), motorcycle owners must report lost or\nstolen plates within 24 hours.",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 20,000 to Php 50,000"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C056",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.4",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.4",
+      "original_name": "Fake or tampered driver's license",
+      "original_description_cell": "Fake or tampered driver's license",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 10,000+ and criminal charges. Falsification charges under the\nRevised Penal Code apply on top of the LTO penalty."
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C057",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.5",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.5",
+      "original_name": "Late registration renewal surcharges (in addition to the expired-registration fine)",
+      "original_description_cell": "Late registration renewal surcharges (in\naddition to the expired-registration fine)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) Within 1 month of expiry: fixed Php 200 for cars, Php 100 for\nmotorcycles\n(cid:127) Beyond 1 month: surcharge of 50% of the MVUC\n(cid:127) Long-overdue registration: vehicle impoundment risk"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C058",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.6",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.6",
+      "original_name": "Expressway RFID violations (NLEX, SLEX, TPLEX, Skyway, CAVITEX, CALAX, MCX, STAR, SCTEX)",
+      "original_description_cell": "Expressway RFID violations (NLEX, SLEX,\nTPLEX, Skyway, CAVITEX, CALAX, MCX, STAR,\nSCTEX)",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "(cid:127) Using RFID lane without valid tag: Php 1,000 + manual toll payment\n(cid:127) Insufficient RFID balance: Php 200 + toll amount; Php 500 minimum\nreload required\n(cid:127) Repeated violations within 30 days: RFID account suspension"
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C059",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.7",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.7",
+      "original_name": "Sub-400cc motorcycle on an expressway",
+      "original_description_cell": "Sub-400cc motorcycle on an expressway",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 3,000 (LTO) + Php 5,000 (Toll Regulatory Board)\nForced exit at the nearest toll plaza; vehicle impoundment for repeat\noffenders."
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C060",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P5-5.2.8",
+      "part": 5,
+      "pdf_page": 9,
+      "printed_page": 9,
+      "item": "5.2.8",
+      "original_name": "Other minor violations (default fine)",
+      "original_description_cell": "Other minor violations (default fine)\nRunning a red light (LTO jurisdiction), excessive\nidling, loading/unloading in prohibited zones,\ndriving wearing slippers (some branches charge\nPhp 500).",
+      "listed_fines": [
+        {
+          "column": "FINES AND PENALTIES",
+          "text": "Php 1,000 (default)\nMany of these carry higher MMDA fines (Php 500 to Php 2,000) when\ncommitted in Metro Manila."
+        }
+      ],
+      "source_category": "Additional unofficial source",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C061",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-1",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "1",
+      "original_name": "Parking",
+      "original_description_cell": "Parking\n  In an intersection\n  Within 5 meters of the intersection\n  4 meters from the driveway entrance\n  Within 4 meters from a fire hydrant\n  In front of a private driveway\n  On the roadway side of any unmoving or parked MV at the curb or edge of the highway\n  At any place where signs of prohibitions have been installed",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": true,
+      "candidate_id": "C062",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-2",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "2",
+      "original_name": "Disregarding traffic signs",
+      "original_description_cell": "Disregarding traffic signs",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C063",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-3",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "3",
+      "original_name": "Allowing passengers on top or cover of a motor vehicle except a truck helper",
+      "original_description_cell": "Allowing passengers on top or cover of a motor vehicle except a truck helper",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C064",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-4",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "4",
+      "original_name": "Failure to provide canvass cover to cargoes or freight of trucks requiring the same",
+      "original_description_cell": "Failure to provide canvass cover to cargoes or freight of trucks requiring the same",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C065",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-5",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "5",
+      "original_name": "Permitting passenger to ride on running board, step board or mudguard of MV while the same in motion",
+      "original_description_cell": "Permitting passenger to ride on running board, step board or mudguard of MV while the same in motion",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C066",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-6",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "6",
+      "original_name": "Failure to dim headlights when approaching another motor vehicle",
+      "original_description_cell": "Failure to dim headlights when approaching another motor vehicle",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C067",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-7",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "7",
+      "original_name": "Driving in a place not intended for traffic or into place not allowed for parking.",
+      "original_description_cell": "Driving in a place not intended for traffic or into place not allowed for parking.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C068",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-8",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "8",
+      "original_name": "Hitching or permitting a person or a bicycle, motorcycle, tricycle or skate roller to hitch to a motor vehicle.",
+      "original_description_cell": "Hitching or permitting a person or a bicycle, motorcycle, tricycle or skate roller to hitch to a motor vehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C069",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-9",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "9",
+      "original_name": "Driving against traffic",
+      "original_description_cell": "Driving against traffic - failure to pass to the right when meeting persons or vehicles coming towards him.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C070",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-10",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "10",
+      "original_name": "Illegal turn",
+      "original_description_cell": "Illegal turn - failure to conduct the motor vehicle to the right of the intersection of the highway when turning to the left in\n going from one highway to another.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C071",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-11",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "11",
+      "original_name": "Illegal overtaking",
+      "original_description_cell": "Illegal overtaking - failure to pass to the left when overtaking person or vehicles going to the same direction except when\n there are two or more lanes for the movement of traffic in one direction.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C072",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-12",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "12",
+      "original_name": "Overtaking at unsafe distance",
+      "original_description_cell": "Overtaking at unsafe distance - failure to pass at a safe distance to the left of another motor vehicle when overtaking that\n vehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C073",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-13",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "13",
+      "original_name": "Cutting an overtaken vehicle",
+      "original_description_cell": "Cutting an overtaken vehicle - driving to the right side of the highway after overtaking before his motor vehicle is safely\n clear of such overtaken vehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C074",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-14",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "14",
+      "original_name": "Failure to give way to an overtaking vehicle",
+      "original_description_cell": "Failure to give way to an overtaking vehicle - failure to give way to another vehicle approaching from the rear that\n wishes to overtake his vehicle when the former has given suitable and audible signal.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C075",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-15",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "15",
+      "original_name": "Increasing speed when being overtaken",
+      "original_description_cell": "Increasing speed when being overtaken - increasing the speed of the motor vehicle before the overtaking vehicle has\n completely passed.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C076",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-16",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "16",
+      "original_name": "Overtaking when left side is not visible or clear of oncoming traffic",
+      "original_description_cell": "Overtaking when left side is not visible or clear of oncoming traffic - driving to the left side of the center line of a\n highway in overtaking or passing another vehicle proceeding in the same direction where the left side is not clearly visible\nand is not free of oncoming traffic for a sufficient distance to pass it safely.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C077",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-17",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "17",
+      "original_name": "Overtaking upon a crest of a grade",
+      "original_description_cell": "Overtaking upon a crest of a grade - overtaking or passing another vehicle proceeding in the same direction when\n approaching the crest of a grade.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C078",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-18",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "18",
+      "original_name": "Overtaking upon a curve",
+      "original_description_cell": "Overtaking upon a curve - overtaking or passing another vehicle proceeding in the same direction upon a curve in a\n highway where the driver's view along the highway is obstructed within a distance of 500 feet ahead.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C079",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-19",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "19",
+      "original_name": "Overtaking at any railway grade crossing",
+      "original_description_cell": "Overtaking at any railway grade crossing - overtaking or passing another vehicle proceeding in the same direction at\n any railway grade crossing.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C080",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-20",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "20",
+      "original_name": "Overtaking at an intersection",
+      "original_description_cell": "Overtaking at an intersection - overtaking or passing another vehicle in the same direction at any intersection of\n highways except on a highway having two or more lanes for movement of traffic in one direction where the driver of a\nvehicle may overtake another vehicle on the right.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C081",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-21",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "21",
+      "original_name": "Overtaking on \"men working\" or \"caution\" sign",
+      "original_description_cell": "Overtaking on \"men working\" or \"caution\" sign - overtaking or passing or attempting to overtake or pass another\n vehicle proceeding in the same direction between warning or caution signs indicating that men are working on a highway.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C082",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-22",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "22",
+      "original_name": "Overtaking at no overtaking zone",
+      "original_description_cell": "Overtaking at no overtaking zone - overtaking or passing or attempting to overtake or pass another vehicle proceeding\n in the same direction in any \"no passing or overtaking zone\".",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C083",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-23",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "23",
+      "original_name": "Failure to yield the right of way",
+      "original_description_cell": "Failure to yield the right of way - failure of a vehicle on the left to yield the right of way to the vehicle on the right when\n these vehicles approach or enter an intersection at approximately the same time.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C084",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-24",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "24",
+      "original_name": "Failure to yield the right of way",
+      "original_description_cell": "Failure to yield the right of way - failure of the vehicle approaching but not having entered an intersection to yield the\n right of way to a vehicle within such intersection or turning therein to the left across the line of travel of the first mentioned\nvehicle when such vehicle has given a plainly visible signal of intention to turn.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C085",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-25",
+      "part": 6,
+      "pdf_page": 11,
+      "printed_page": 11,
+      "item": "25",
+      "original_name": "Failure to yield the right of way",
+      "original_description_cell": "Failure to yield the right of way - failure of the driver of any vehicle upon a highway within a business or residential\n district to yield the right of way to a pedestrian crossing such highway within a crosswalk except at intersection where the\nmovement of traffic is regulated by a peace officer or by traffic signal.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C086",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-26",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "26",
+      "original_name": "Failure to stop before traversing a \"through highway\" or railroad crossing",
+      "original_description_cell": "Failure to stop before traversing a \"through highway\" or railroad crossing - failure of the driver of a vehicle upon a\n highway to bring to a full stop such vehicle before traversing any \"through highway\" or railroad crossing.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C087",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-27",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "27",
+      "original_name": "Failure to yield right of way",
+      "original_description_cell": "Failure to yield right of way - failure of a vehicle entering a highway from a private road or driver upon a highway to yield\n the right of way to all vehicles approaching on such highway.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C088",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-28",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "28",
+      "original_name": "Failure to yield right of way to ambulance, police or fire department vehicles",
+      "original_description_cell": "Failure to yield right of way to ambulance, police or fire department vehicles - failure of driver upon a highway to\n yield the right of way to police or fire department vehicles and ambulances when such vehicles are operated on official\nbusiness and the drivers thereof sound audible signal on their approach.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C089",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-29",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "29",
+      "original_name": "Failure to yield right of way at a \"through highway\" or a \"stop intersection\"",
+      "original_description_cell": "Failure to yield right of way at a \"through highway\" or a \"stop intersection\" - failure of a vehicle entering a \"through\n highway\" or a \"stop intersection\" to yield right of way to all vehicles approaching in either direction on such \"through\nhighway\".",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C090",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-30",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "30",
+      "original_name": "Failure to give proper signal",
+      "original_description_cell": "Failure to give proper signal - failure to give the appropriate signal before starting, stopping or turning from a direct line.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C091",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-31",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "31",
+      "original_name": "Illegal turn",
+      "original_description_cell": "Illegal turn - failure of the driver of a motor vehicle intending to turn to the right at an intersection to approach such\n intersection in the lane for traffic nearest to the right-hand side of the highway and, in turning, to keep as close as possible\nto the right-hand curb or edge of the highway.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C092",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-32",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "32",
+      "original_name": "Illegal turn",
+      "original_description_cell": "Illegal turn - failure of the driver of a vehicle intending to turn to the left, to approach such intersection in the lane for traffic\n to the right of and nearest to the center line of the highway, and in turning to pass to the left of the center of the intersection\nexcept upon highway lane for traffic and upon one-way highway.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C093",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-33",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "33",
+      "original_name": "Failure to stop motor and notch handbrake of motor vehicle when unattended",
+      "original_description_cell": "Failure to stop motor and notch handbrake of motor vehicle when unattended - failure to turn off the ignition switch\n and stop the motor and notch effectively the handbrake when parking a motor vehicle unattended on any highway.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C094",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-34",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "34",
+      "original_name": "Unsafe towing.",
+      "original_description_cell": "Unsafe towing.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C095",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-35",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "35",
+      "original_name": "Obstruction",
+      "original_description_cell": "Obstruction - obstructing the free passage of other vehicles on the highway while discharging or taking passengers or\n loading and unloading freight, or driving a motor vehicle in such a manner as to obstruct or impede the passage of any\nvehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C096",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-36",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "36",
+      "original_name": "MC carrying more passengers other than the back rider or cargo other than the saddle bags and luggage carriers.",
+      "original_description_cell": "MC carrying more passengers other than the back rider or cargo other than the saddle bags and luggage carriers.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C097",
+      "duplicate_of": null
+    },
+    {
+      "source_id": "SRC-P6-37",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "37",
+      "original_name": "Refusal to render service to the public or convey passenger to destination.",
+      "original_description_cell": "Refusal to render service to the public or convey passenger to destination.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C024",
+      "duplicate_of": "SRC-P4-2"
+    },
+    {
+      "source_id": "SRC-P6-38",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "38",
+      "original_name": "Overcharging or undercharging of fare.",
+      "original_description_cell": "Overcharging or undercharging of fare.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C025",
+      "duplicate_of": "SRC-P4-3"
+    },
+    {
+      "source_id": "SRC-P6-39",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "39",
+      "original_name": "No franchise / Certificate of Public Convenience or evidence of franchise presented during apprehension or carried inside the motor vehicle.",
+      "original_description_cell": "No franchise / Certificate of Public Convenience or evidence of franchise presented during apprehension or carried inside\n the motor vehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C027",
+      "duplicate_of": "SRC-P4-5"
+    },
+    {
+      "source_id": "SRC-P6-40",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "40",
+      "original_name": "Fraud and falsities such as presentation of fake and spurious CPC, OR/CR, plate, stickers and tags.",
+      "original_description_cell": "Fraud and falsities such as presentation of fake and spurious CPC, OR/CR, plate, stickers and tags.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C028",
+      "duplicate_of": "SRC-P4-6"
+    },
+    {
+      "source_id": "SRC-P6-41",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "41",
+      "original_name": "Operating the unit/s with defective parts and accessories.",
+      "original_description_cell": "Operating the unit/s with defective parts and accessories.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C031",
+      "duplicate_of": "SRC-P4-9"
+    },
+    {
+      "source_id": "SRC-P6-42",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "42",
+      "original_name": "Failure to provide fare discount to those entitled under existing laws and pertinent Memorandum Circulars of the LTFRB.",
+      "original_description_cell": "Failure to provide fare discount to those entitled under existing laws and pertinent Memorandum Circulars of the LTFRB.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C032",
+      "duplicate_of": "SRC-P4-10"
+    },
+    {
+      "source_id": "SRC-P6-43",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "43",
+      "original_name": "Fast, tampered, defective taximeter or operating without or with an old seal taximeter.",
+      "original_description_cell": "Fast, tampered, defective taximeter or operating without or with an old seal taximeter.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C035",
+      "duplicate_of": "SRC-P4-13"
+    },
+    {
+      "source_id": "SRC-P6-44",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "44",
+      "original_name": "Tampered, broken, joined, reconnected, fake or altered sealing wire.",
+      "original_description_cell": "Tampered, broken, joined, reconnected, fake or altered sealing wire.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C036",
+      "duplicate_of": "SRC-P4-14"
+    },
+    {
+      "source_id": "SRC-P6-45",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "45",
+      "original_name": "No sign board.",
+      "original_description_cell": "No sign board.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C040",
+      "duplicate_of": "SRC-P4-18"
+    },
+    {
+      "source_id": "SRC-P6-46",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "46",
+      "original_name": "Pick and drop of passengers outside the terminal.",
+      "original_description_cell": "Pick and drop of passengers outside the terminal.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C041",
+      "duplicate_of": "SRC-P4-19"
+    },
+    {
+      "source_id": "SRC-P6-47",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "47",
+      "original_name": "Carrying of illegal and/or prohibited cargoes.",
+      "original_description_cell": "Carrying of illegal and/or prohibited cargoes.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C042",
+      "duplicate_of": "SRC-P4-20"
+    },
+    {
+      "source_id": "SRC-P6-48",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "48",
+      "original_name": "Failure to provide the fire extinguisher and required \"STOP and GO\" signage for use of each vehicle.",
+      "original_description_cell": "Failure to provide the fire extinguisher and required \"STOP and GO\" signage for use of each vehicle.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C043",
+      "duplicate_of": "SRC-P4-21"
+    },
+    {
+      "source_id": "SRC-P6-49",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "49",
+      "original_name": "Trip cutting.",
+      "original_description_cell": "Trip cutting.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C044",
+      "duplicate_of": "SRC-P4-22"
+    },
+    {
+      "source_id": "SRC-P6-50",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "50",
+      "original_name": "Failure to display fare matrix.",
+      "original_description_cell": "Failure to display fare matrix.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C045",
+      "duplicate_of": "SRC-P4-23"
+    },
+    {
+      "source_id": "SRC-P6-51",
+      "part": 6,
+      "pdf_page": 12,
+      "printed_page": 12,
+      "item": "51",
+      "original_name": "Breach of franchise conditions under 2011 Revised Terms and Conditions of CPC not otherwise herein provided.",
+      "original_description_cell": "Breach of franchise conditions under 2011 Revised Terms and Conditions of CPC not otherwise herein provided.",
+      "listed_fines": [],
+      "source_category": "Itemized traffic list",
+      "extraction_artifacts_present": false,
+      "candidate_id": "C047",
+      "duplicate_of": "SRC-P4-25"
+    }
+  ],
+  "ancillary": [
+    {
+      "section": "5.3",
+      "page": 9,
+      "status": "EXCLUDED",
+      "reason": "Late-payment surcharges are outside payment-free scope."
+    },
+    {
+      "section": "5.4",
+      "pages": [
+        9,
+        10
+      ],
+      "status": "EXCLUDED",
+      "reason": "Demerit system is not an offense definition; unverified claims and outside scope."
+    }
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 1\nFines and Penalties for Violations\nCompiled reference covering driver and driving violations, motor vehicle registration/operation, dimension and\nload limits, franchise violations, additional penalties from a second source, and an itemized list of traffic\nviolations.\nPart 1\nViolations in Connection With Driving (License, Seatbelt, Helmet, and Others)\nPart 2\nViolations in Connection With Motor Vehicle Registration, Renewal or Operation\nPart 3\nViolations in Connection With Dimension, Specifications, Weight and Load Limits\nPart 4\nViolations in Connection With Franchise\nPart 5\nAdditional Violations and Penalties (from myltotracker.ph)\nPart 6\nItemized List of Traffic Violations (51 items)\nPart 1: Violations in Connection With Driving\n VIOLATIONS\nFINES AND PENALTIES\nA. Driving without a valid driver's license /\nconductor's permit\nThis includes driving with an expired, revoked,\nsuspended, inappropriate driver's license\nrestriction code, inappropriate driver's license\nclassification, fake driver's license, tourist driving a\nmotor vehicle with a valid foreign driving license\nbeyond the 90-day maximum allowable period and\na student driver driving without being accompanied\nby a duly licensed driver.\nPhp 3,000.00\nIn addition, the unlicensed or improperly licensed driver shall be\ndisqualified from being granted a driver's license and driving a motor\nvehicle for a period of one (1) year from the payment of the fine.\nB. Driving a motor vehicle used in the\ncommission of a crime upon conviction by a\nregular court of competent jurisdiction\nPhp 10,000.00\nIn addition, the driver's license shall be confiscated and upon conviction\nfor the crime, revoked and the driver shall be perpetually disqualified\nfrom being granted a driver's license and driving a motor vehicle.\nThe motor vehicle driven by the violator shall likewise be impounded\nuntil ordered to be released by a regular court of competent jurisdiction\nafter payment of appropriate fines and penalties.\nC. Commission of a crime in the course of\napprehension upon conviction by a regular\ncourt of competent jurisdiction\nPhp 10,000.00\nIn addition, the driver's license shall be confiscated, and revoked upon\nconviction for the crime. The driver shall be disqualified from being\ngranted a driver's license for a period of 5 years counted from the date\nof payment of appropriate fines and penalties.\nD. Driving a motor vehicle under the influence\nof alcohol, dangerous drugs and/or similar\nsubstance upon final conviction by a regular\ncourt of competent jurisdiction (Section 12,\nR.A. 10586)\nIn addition to the fines and penalties prescribed by law: the\nnon-professional driver's license of the person shall be confiscated and\nsuspended for a period of twelve (12) months for the first conviction and\nperpetually revoked for the second conviction.\nThe suspension above shall commence upon the payment of the\nappropriate fines and penalties.\nThe professional driver's license of the person shall also be confiscated\nand perpetually revoked for the first conviction. The perpetual\nrevocation of a driver's license shall disqualify the person from being\ngranted any kind of driver's license thereafter.\n"
+    },
+    {
+      "pdf_page": 2,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 2\nVIOLATIONS\nFINES AND PENALTIES\nE. Reckless driving\nNo person shall operate a motor vehicle on any\nhighway recklessly or without reasonable caution\nconsidering the width, traffic, grades, crossing,\ncurvatures, visibility and other condition of the\nhighway and the conditions of the atmosphere and\nweather or so to endanger the property or the\nsafety or rights or so as to cause excessive or\nunreasonable damage to the highway.\nThis includes driving with an improperly registered\nmotor vehicle or a motor vehicle with expired,\nrevoked, suspended or invalid registration,\nunregistered or fake substitute or replacement\nengine, engine block or chassis.\nFirst Offense - Php 2,000.00\nSecond Offense - Php 3,000.00\nSubsequent Offense - Php 10,000.00\nIn addition, the driver's license shall be suspended for a period of three\n(3) months for the second offense and six (6) months for the third\noffense from payment of fine and revocation of driver's license on the\nsucceeding offense.\nA revoked non-professional driver shall be disqualified from being\ngranted a driver's license for a period of two (2) years counted from date\nof revocation.\nA revoked professional driver shall be perpetually disqualified from\ngetting any driver's license.\nF. Submission of fake documents in relation to\nthe application for a driver's license\n(new/renewal)\nPhp 3,000.00\nIn addition, the driver's license shall be put on alarm, revoked and the\ndriver shall be disqualified from being granted a driver's license and\ndriving a motor vehicle for a period of one (1) year from the payment of\nthe fine without prejudice to the filing of appropriate criminal charges.\nG.1 Failure to wear the prescribed seatbelt\ndevice\nThis includes allowing a child 6 years old and\nbelow to be seated on the front passenger seat.\nFirst Offense - Php 1,000.00\nSecond Offense - Php 2,000.00\nThird Offense - Php 5,000.00\nIn addition the driver's license shall be suspended for a period of one (1)\nweek from the payment of the fine for the third and each succeeding\noffense.\nG.2 Failure to require his/her passenger/s to\nwear the prescribed seatbelt device (Section\n12, R.A. 8750)\nFor Public Utility Vehicle, failure to post appropriate\nsignage instructing front seat passengers to wear\nseatbelts when inside the vehicle.\nFor Public Utility Vehicle, both the driver and the operator are liable to\npay a fine of Php 3,000.00 for every violation.\nH. Failure to wear the standard protective\nmotorcycle helmet or failure to require the back\nrider to wear the standard protective\nmotorcycle helmet, under R.A. 10054\nWearing a helmet with a fake Philippine standard\n(PS) or import commodity clearance (ICC) sticker\nshall be tantamount to riding a moving motorcycle\nwithout wearing a helmet.\nFirst Offense - Php 1,500.00\nSecond Offense - Php 3,000.00\nThird Offense - Php 5,000.00\nFourth and Succeeding Offenses - Php 10,000.00\nI. Failure to carry driver's license, certificate of\nregistration or official receipt while driving a\nmotor vehicle\nPhp 1,000.00\nJ. All other violations of traffic rules and\nregulations*\nPhp 1,000.00\n"
+    },
+    {
+      "pdf_page": 3,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 3\nPart 2: Violations in Connection With Motor Vehicle Registration, Renewal or\nOperation\n VIOLATIONS\nFINES AND PENALTIES\nA. Driving an unregistered motor vehicle\nThis includes driving an improperly registered\nmotor vehicle or a motor vehicle with expired,\nrevoked, suspended or invalid registration,\nunregistered or fake substitute or replacement\nengine, engine block or chassis.\nPhp 10,000.00\nIn addition, in case of non-registration and the violation has exceeded\none (1) month, the motor vehicle shall be impounded and shall be\nreleased only upon its valid registration and payment of appropriate\nfines and penalties.\nIn the case of undocumented engines, the motor vehicle shall be\nimpounded and shall be barred for a period of one (1) year from\npayment of the fines.\nThe undocumented engines shall likewise be confiscated in favor of the\ngovernment.\nB. Unauthorized motor vehicle modification\nThis includes change in color and other\nunauthorized modifications of the standard\nmanufacturer's specification not covered by the\npreceding section A.\nPhp 5,000.00\nIn addition, the motor vehicle shall be released only upon inspection,\ncorrection of defect and payment of the fine.\nC. Operating a right hand drive motor vehicle\nPhp 50,000.00\nIn addition, the motor vehicle shall be impounded and subject to\ninspection, if defect was corrected and payment of the fine.\nD. Motor vehicle operating without or with\ndefective / improper / unauthorized\naccessories, devices, equipment and parts\nThis includes bells / sirens / whistles, blinkers,\nhorns, early warning device (EWD), grill/s,\njalousies, brake (foot and hand brakes), brake\nlights / headlights / interior lights / signal lights / tail\nlights, mirrors, mufflers, metallic tires / spare tire,\nspeedometer, windshield, wipers or any other\naccessory, device, equipment or part that is\nmanifestly prejudicial to road safety.\nPhp 5,000.00\nIn addition, the motor vehicle shall be impounded until the accessory,\ndevice, equipment or part is properly installed, corrected or removed, as\nthe case may be and payment of the fine.\nThe improper or unauthorized accessory, device, equipment or part\nshall likewise be confiscated in favour of the government.\nE. Failure to attach or improper attachment /\ntampering of authorized motor vehicle license\nplates and/or third plate sticker\nThis includes the attachment of any unauthorized\nplate/s or any accessory or device to and/or around\nthe authorized motor vehicle license plate, or any\nmanner of attachment that impedes in any way the\nvisibility or reflectivity of the authorized motor\nvehicle license plate and/or the third plate sticker.\nPhp 5,000.00\nIn addition, the authorized motor vehicle license plate/third plate sticker\nshall be properly attached and the unauthorized plate, accessory and/or\ndevice removed and confiscated in favor of the government.\n"
+    },
+    {
+      "pdf_page": 4,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 4\nVIOLATIONS\nFINES AND PENALTIES\nF. Smoke belching (Section 46, RA 8749)\nAny vehicle suspected of violation of emission\nstandards through visual signs, such as, but not\nlimited to, smoke belching, shall be subjected to an\nemission test.\nThe motor vehicle shall be impounded and MV licensed plate shall not\nbe released until the vehicle has passed the standard emission test and\npayment of the fine.\nIn addition, the driver and operator of the apprehended vehicle shall\nundergo a seminar on pollution control management conducted by the\nDENR and shall also suffer the following penalties:\na.) First Offense - a fine not to exceed Two Thousand Pesos (Php\n2,000.00);\nb.) Second Offense - a fine not to exceed Four Thousand Pesos (Php\n4,000.00) and\nc.) Third Offense - one (1) year suspension of the Motor Vehicle\nRegistration (MVR) and a fine not more than Six Thousand Pesos (Php\n6,000.00)\nd.) Succeeding Offense - suspension of MV Registration for one (1)\nyear.\nG. Fraud in relation to the registration of the\nmotor vehicle and/or its renewal\nPhp 3,000.00\nIn addition, the motor vehicle shall be impounded and shall be barred\nfrom registration for a period of one (1) year from the payment of the\nfine.\nH. All other violation in connection with motor\nvehicle registration renewal/operation\nPhp 2,000.00\nPart 3: Violations in Connection With Dimension, Specifications, Weight and\nLoad Limits\n VIOLATIONS\nFINES AND PENALTIES\nA. Load extending beyond projected width\nwithout permit\nPhp 1,000.00\nFine shall be imposed upon the driver of the motor vehicle for operating\na motor vehicle with any part of the load extending beyond the projected\nwidth of the vehicle without special permit.\nB. Axle overloading\nAn amount equivalent to 25% of MVUC at the time of infringement on\nowner/operator or driver of trucks and trailers for loading beyond their\nregistered gross weight, vehicle weight.\nThe penalty shall be waived for loads exceeding the registered GVW by\na tolerance of less than 5%.\nNo motor vehicle shall be allowed to proceed on the roadway if either a\ndual-wheel axle load shall exceed thirteen thousand five hundred\n(13,500.00) kilograms (kgs) or the vehicle load exceeds 150% of the\nmaximum allowable gross weight. To be computed based on formula.\nC. Operating a passenger bus/truck with cargo\nexceeding 160 kilograms\nPhp 1,000.00\nFine shall be imposed upon the driver and conductor of the motor\nvehicle.\n"
+    },
+    {
+      "pdf_page": 5,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 5\nPart 4: Violations in Connection With Franchise\nAbbreviations as used in the source: PUJ = public utility jeepney, PUB = public utility bus, UV = UV Express, TX = taxi, TTS = tourist\ntransport service, STS = school transport service. Asterisks (*) are kept as they appear in the source.\nVIOLATIONS\nFINES AND PENALTIES\n1. Colorum Violation\nA motor vehicle is considered operating as\n\"colorum\" under any of the following\ncircumstances:\na. A private motor vehicle operating as a PUV\nbut without proper authority from the LTFRB;\nb. A PUV operating outside of its approved route\nor area without a prior permit from the Board or\noutside the exceptions provided under existing\nmemorandum circulars;\nc. A PUV operating differently from its authorized\ndenominations (ex. those approved as school\nservice but operating as UV express, or those\napproved as tourist bus transport but operating\nas city or provincial bus);\nd. A PUV with suspended or cancelled CPC and\nDecision/Order of the suspension or cancellation\nis executory; and\ne. A PUV with expired CPC and without a\npending application for extension of validity\ntimely filed before the Board.\n1st Offense\n BUS - Php 1,000,000.00 and minimum impounding of unit for three (3)\nmonths\n TRUCK - Php 200,000.00 and minimum impounding of unit for three (3)\nmonths\n JEEPNEY - Php 50,000.00 and minimum impounding of unit for three (3)\nmonths\n VAN - Php 200,000.00 and minimum impounding of unit for three (3)\nmonths\n SEDAN - Php 120,000.00 and minimum impounding of unit for three (3)\nmonths\n MC - Php 6,000.00 and minimum impounding of unit for three (3) months\nStatus of CPC:\n1. Revocation of the ENTIRE Certificate of Public Convenience (\"CPC\")\nwhere the apprehended vehicle belongs (except when apprehended\nvehicle is with private/green plate);\n2. Blacklisting of the apprehended vehicle and all other authorized units\nincluded in the CPC from being used as a public utility vehicle; and\n3. Revocation of the registration of the apprehended vehicle and all other\nauthorized units included in the franchise.\n2nd Offense\n1. Revocation of ALL CPCs (entire fleet) of the operator;\n2. Disqualification of the operator, and, in case of a corporation, all its\nstockholders and directors, to operate any kind of public land\ntransportation;\n3. Blacklisting of ALL authorized units (entire fleet) of the operator from\nbeing used as public utility vehicle; and\n4. Revocation of the registration of ALL authorized units (entire fleet) of the\noperator.\nIn determining the frequency of offenses, LTFRB and its RFRBs will count\noffenses against operators and not against a particular motor vehicle or\nCPC. Hence, the second apprehension of a vehicle belonging to the same\noperator, regardless of whether the first and second vehicle apprehended\nare included in the same or different CPCs, shall be counted as (2nd)\noffense.\nIf a private motor vehicle operating as a PUV but without proper authority\nfrom the LTFRB is apprehended, the LTFRB or RFRBs shall, in addition to\nthe abovementioned fines, impounding, and penalty, disqualify the\nregistered owner, and, in case of a corporation, all its stockholders and\ndirectors, to operate any kind of public land transportation.\n2. Refusal to render service to the public or\nconvey passenger to destination*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n3. Overcharging / undercharging of fare*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n"
+    },
+    {
+      "pdf_page": 6,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 6\nVIOLATIONS\nFINES AND PENALTIES\n4. Failure to provide proper body markings\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n5. No franchise / Certificate of Convenience\nor evidence of franchise presented during\napprehension or carried inside the motor\nvehicle*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n6. Fraud and falsities such as presentation of\nfake and spurious CPC, OR/CR, plates,\nstickers and tags*\nRevocation/Cancellation of the franchise/Certificate of Public\nConvenience, after due notice of hearing pursuant to LTFRB\nMemorandum Circular No. 2013-003\n7. Employing reckless, insolent,\ndiscourteous or arrogant drivers\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n8. Allowing an unauthorized driver to drive\nPUV or allowing a driver to drive PUV without\nbringing his/her driver's license\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n9. Operating the units / with defective parts\nand accessories*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n10. Failure to provide fare discount to those\nentitled under existing laws and pertinent\nMemorandum circulars of the LTFRB*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n11. Failure to provide the Board with\ncomplete, correct, and updated operator's\ninformation (such as, but not limited to\naddress, contact numbers, list of drivers,\netc.) and other forms of misrepresentation\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n12. Failure to display \"No Smoking\" signage\nand/or allowing personnel or passenger to\nsmoke inside the vehicle\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n13. Fast, tampered, defective taximeter or\noperating without or with an old seal\ntaximeter (TX only)*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n14. Tampered, broken, joined, reconnected,\nfake or altered sealing wire (TX only)*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n15. Violation of color scheme or design /\nAdoption of new color design without\nauthority from the Board (PUB and TX only)\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n"
+    },
+    {
+      "pdf_page": 7,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 7\nVIOLATIONS\nFINES AND PENALTIES\n16. Unregistered or unauthorized\ntrade/business name (PUB and TX only)\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n17. No Panel Route (PUJ, PUB, UV)\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n18. No sign board* (PUJ, PUB, UV)\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n19. Pick and Drop of Passengers outside the\nterminal (PUJ, PUB, UV)*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n20. Carrying of illegal and/or prohibited\ncargoes*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n21. Failure to provide fire extinguisher and\nrequired \"STOP and GO\" signage for use of\neach vehicle (STS only)*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n22. Trip cutting (PUJ, PUB, UV)\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n23. Failure to display fare matrix (PUJ, PUB,\nUV)*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n24. Failure to display the International\nSymbol of Accessibility inside the units\nand/or failure to designate seats specifically\nfor the use of Persons with Disabilities or\nfailure or refusal to transport PWD's (PUJ,\nPUB, TTS, UV)\n 1st Offense - Php 50,000.00\n 2nd Offense - Php 75,000.00 and impounding of unit of forty-five (45)\ndays. An impounding fee of Php 500.00 per day shall be imposed.\n 3rd and subsequent Offenses - Php 100,000.00 and cancellation of CPC\n25. Breach of franchise conditions under\n2011 Revised Terms and Conditions of CPC\nnot otherwise herein provided.*\n 1st Offense - Php 5,000.00\n 2nd Offense - Php 10,000.00 and impounding of unit for thirty (30) days\n 3rd and subsequent Offenses - Php 15,000.00 and cancellation of CPC\nwhere the unit is authorized\n"
+    },
+    {
+      "pdf_page": 8,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 8\nPart 5: Additional Violations and Penalties\nSource: myltotracker.ph, LTO Fines and Penalties 2026 (page modified 28 Oct 2026). This part only adds items not already covered in\nParts 1 to 4. The site states it is independent and not affiliated with the LTO, so confirm figures against official LTO/LTFRB sources\nbefore relying on them.\n5.1 Penalty schedules by offense\n VIOLATION\n1ST OFFENSE\n2ND OFFENSE\n3RD AND SUCCEEDING\nDriving without a valid license\nPhp 3,000\nPhp 6,000\nPhp 10,000 + suspension\nExpired license (1-30 days)\nPhp 3,000\n-\n-\nExpired license (31+ days)\nPhp 10,000 +\nimpoundment\n-\n-\nWrong restriction code\nPhp 3,000\nPhp 6,000\nPhp 10,000 + suspension\nDistracted driving (mobile\nphone) - RA 10913\nPhp 5,000\nPhp 10,000\n3rd: Php 15,000 + 3-month\nsuspension. 4th and succeeding: Php\n20,000+ and revocation possible\nSpeeding: 1-20 kph over the limit\nPhp 1,000\nPhp 2,400\nPhp 3,600 + suspension\nSpeeding: 21-40 kph over the\nlimit\nPhp 2,000\nPhp 4,000\n-\nSpeeding: 41+ kph over the limit\nPhp 3,000 (suspension\npossible)\n-\n-\nExpired registration\nPhp 10,000 (same\nregardless of how long\nexpired)\n-\n-\nSpeed limits under RA 4136 as listed by the source: open highway 80 km/h; residential and commercial zones 60 km/h; school zones\nduring school hours 20 km/h; expressways per posted limits (100-120 km/h).\n5.2 Other violations and penalties\n VIOLATIONS\nFINES AND PENALTIES\nDriving under the influence (DUI) - RA 10586\n(fine amounts and BAC limits)\nNon-professional driver's license:\n 1st conviction - Php 20,000 + 12-month license suspension (perpetual\nrevocation under some readings)\n 2nd conviction - Php 80,000 + perpetual revocation\n 3rd and succeeding - up to Php 500,000 + permanent revocation +\ncriminal charges\nProfessional driver's license:\n 1st conviction - Php 20,000 + license confiscation and revocation\nBAC limits: private drivers - above 0.05%; professional drivers - above\n0.0% (zero tolerance). A drug-positive screening triggers DUI penalties\nplus separate RA 9165 charges.\nAdditional consequences: 12-hour mandatory community service,\nvehicle impoundment, up to 12 years imprisonment for repeat or\nfatal-accident DUI.\nCarrying children on a motorcycle - Children's\nSafety on Motorcycles Act (RA 10666)\nChildren below knee level (typically under 7) are\ngenerally prohibited on motorcycles on public\nroads. Exception: emergency travel with\nappropriate safety equipment.\nPhp 3,000 to Php 10,000, graduated by offense count.\n"
+    },
+    {
+      "pdf_page": 9,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 9\nVIOLATIONS\nFINES AND PENALTIES\nFailure to report loss of plate\nUnder Section 11 of RA 11235 (as amended by RA\n12209), motorcycle owners must report lost or\nstolen plates within 24 hours.\nPhp 20,000 to Php 50,000\nFake or tampered driver's license\nPhp 10,000+ and criminal charges. Falsification charges under the\nRevised Penal Code apply on top of the LTO penalty.\nLate registration renewal surcharges (in\naddition to the expired-registration fine)\n Within 1 month of expiry: fixed Php 200 for cars, Php 100 for\nmotorcycles\n Beyond 1 month: surcharge of 50% of the MVUC\n Long-overdue registration: vehicle impoundment risk\nExpressway RFID violations (NLEX, SLEX,\nTPLEX, Skyway, CAVITEX, CALAX, MCX, STAR,\nSCTEX)\n Using RFID lane without valid tag: Php 1,000 + manual toll payment\n Insufficient RFID balance: Php 200 + toll amount; Php 500 minimum\nreload required\n Repeated violations within 30 days: RFID account suspension\nSub-400cc motorcycle on an expressway\nPhp 3,000 (LTO) + Php 5,000 (Toll Regulatory Board)\nForced exit at the nearest toll plaza; vehicle impoundment for repeat\noffenders.\nOther minor violations (default fine)\nRunning a red light (LTO jurisdiction), excessive\nidling, loading/unloading in prohibited zones,\ndriving wearing slippers (some branches charge\nPhp 500).\nPhp 1,000 (default)\nMany of these carry higher MMDA fines (Php 500 to Php 2,000) when\ncommitted in Metro Manila.\nNotes on differences from Parts 1 to 4: (1) Part 1 item D lists no fine amount for DUI, and the 12-month suspension / perpetual\nrevocation terms there come from the LTO page; the amounts above come from myltotracker.ph, whose own text and table differ on\nthe 2nd-conviction penalty (perpetual revocation vs. 2-year suspension). (2) Part 1 items A and F list Php 3,000 for fake\nlicense/documents, while myltotracker.ph states Php 10,000+ for a fake or tampered license. (3) Part 1 item A lists a flat Php 3,000 for\ndriving without a valid license; the escalating schedule above is from myltotracker.ph.\n5.3 Late payment surcharges on LTO fines\n DAYS LATE\nCONSEQUENCE\n0-15 days\nPay base fine - no surcharge\n16-30 days\n+ Php 200 to Php 500 surcharge\n31+ days\nLicense renewal blocked until paid\n60+ days\nViolation stays unsettled on your record and continues to block renewal until paid\n180+ days\nVehicle registration renewal blocked\nRepeat offenses within a rolling 12-month period typically double or triple the base fine, per the source.\n5.4 Demerit points system\n DEMERIT POINTS (2026 ROLLOUT)\nPOINTS / CONSEQUENCE\nMinor violations\n1-3 points\nModerate violations\n4-6 points\nMajor violations (DUI, reckless driving)\n8-10 points\n12+ points (rolling 12 months)\nWarning notice\n18+ points\nLicense suspension hearing\n24+ points\nAutomatic 6-month suspension\n30+ points\nLicense revocation review\n"
+    },
+    {
+      "pdf_page": 10,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 10\nThe source describes the demerit points system as being rolled out in phases, NCR first, then nationwide.\n"
+    },
+    {
+      "pdf_page": 11,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 11\nPart 6: Itemized List of Traffic Violations\nListed as provided. The screenshots for this list did not show individual fines. For the general fine for traffic rule violations, see Part 1,\nitem J (Php 1,000.00); for franchise items 37 to 51, see the corresponding entries in Part 4.\n 1.  Parking\n  In an intersection\n  Within 5 meters of the intersection\n  4 meters from the driveway entrance\n  Within 4 meters from a fire hydrant\n  In front of a private driveway\n  On the roadway side of any unmoving or parked MV at the curb or edge of the highway\n  At any place where signs of prohibitions have been installed\n 2.  Disregarding traffic signs\n 3.  Allowing passengers on top or cover of a motor vehicle except a truck helper\n 4.  Failure to provide canvass cover to cargoes or freight of trucks requiring the same\n 5.  Permitting passenger to ride on running board, step board or mudguard of MV while the same in motion\n 6.  Failure to dim headlights when approaching another motor vehicle\n 7.  Driving in a place not intended for traffic or into place not allowed for parking.\n 8.  Hitching or permitting a person or a bicycle, motorcycle, tricycle or skate roller to hitch to a motor vehicle.\n 9.  Driving against traffic - failure to pass to the right when meeting persons or vehicles coming towards him.\n 10.  Illegal turn - failure to conduct the motor vehicle to the right of the intersection of the highway when turning to the left in\n going from one highway to another.\n11.  Illegal overtaking - failure to pass to the left when overtaking person or vehicles going to the same direction except when\n there are two or more lanes for the movement of traffic in one direction.\n12.  Overtaking at unsafe distance - failure to pass at a safe distance to the left of another motor vehicle when overtaking that\n vehicle.\n13.  Cutting an overtaken vehicle - driving to the right side of the highway after overtaking before his motor vehicle is safely\n clear of such overtaken vehicle.\n14.  Failure to give way to an overtaking vehicle - failure to give way to another vehicle approaching from the rear that\n wishes to overtake his vehicle when the former has given suitable and audible signal.\n15.  Increasing speed when being overtaken - increasing the speed of the motor vehicle before the overtaking vehicle has\n completely passed.\n16.  Overtaking when left side is not visible or clear of oncoming traffic - driving to the left side of the center line of a\n highway in overtaking or passing another vehicle proceeding in the same direction where the left side is not clearly visible\nand is not free of oncoming traffic for a sufficient distance to pass it safely.\n17.  Overtaking upon a crest of a grade - overtaking or passing another vehicle proceeding in the same direction when\n approaching the crest of a grade.\n18.  Overtaking upon a curve - overtaking or passing another vehicle proceeding in the same direction upon a curve in a\n highway where the driver's view along the highway is obstructed within a distance of 500 feet ahead.\n19.  Overtaking at any railway grade crossing - overtaking or passing another vehicle proceeding in the same direction at\n any railway grade crossing.\n20.  Overtaking at an intersection - overtaking or passing another vehicle in the same direction at any intersection of\n highways except on a highway having two or more lanes for movement of traffic in one direction where the driver of a\nvehicle may overtake another vehicle on the right.\n21.  Overtaking on \"men working\" or \"caution\" sign - overtaking or passing or attempting to overtake or pass another\n vehicle proceeding in the same direction between warning or caution signs indicating that men are working on a highway.\n22.  Overtaking at no overtaking zone - overtaking or passing or attempting to overtake or pass another vehicle proceeding\n in the same direction in any \"no passing or overtaking zone\".\n23.  Failure to yield the right of way - failure of a vehicle on the left to yield the right of way to the vehicle on the right when\n these vehicles approach or enter an intersection at approximately the same time.\n24.  Failure to yield the right of way - failure of the vehicle approaching but not having entered an intersection to yield the\n right of way to a vehicle within such intersection or turning therein to the left across the line of travel of the first mentioned\nvehicle when such vehicle has given a plainly visible signal of intention to turn.\n25.  Failure to yield the right of way - failure of the driver of any vehicle upon a highway within a business or residential\n district to yield the right of way to a pedestrian crossing such highway within a crosswalk except at intersection where the\nmovement of traffic is regulated by a peace officer or by traffic signal.\n"
+    },
+    {
+      "pdf_page": 12,
+      "raw_extracted_text": "Fines and Penalties for Traffic Violations - Compiled Reference\nPage 12\n26.  Failure to stop before traversing a \"through highway\" or railroad crossing - failure of the driver of a vehicle upon a\n highway to bring to a full stop such vehicle before traversing any \"through highway\" or railroad crossing.\n27.  Failure to yield right of way - failure of a vehicle entering a highway from a private road or driver upon a highway to yield\n the right of way to all vehicles approaching on such highway.\n28.  Failure to yield right of way to ambulance, police or fire department vehicles - failure of driver upon a highway to\n yield the right of way to police or fire department vehicles and ambulances when such vehicles are operated on official\nbusiness and the drivers thereof sound audible signal on their approach.\n29.  Failure to yield right of way at a \"through highway\" or a \"stop intersection\" - failure of a vehicle entering a \"through\n highway\" or a \"stop intersection\" to yield right of way to all vehicles approaching in either direction on such \"through\nhighway\".\n30.  Failure to give proper signal - failure to give the appropriate signal before starting, stopping or turning from a direct line.\n 31.  Illegal turn - failure of the driver of a motor vehicle intending to turn to the right at an intersection to approach such\n intersection in the lane for traffic nearest to the right-hand side of the highway and, in turning, to keep as close as possible\nto the right-hand curb or edge of the highway.\n32.  Illegal turn - failure of the driver of a vehicle intending to turn to the left, to approach such intersection in the lane for traffic\n to the right of and nearest to the center line of the highway, and in turning to pass to the left of the center of the intersection\nexcept upon highway lane for traffic and upon one-way highway.\n33.  Failure to stop motor and notch handbrake of motor vehicle when unattended - failure to turn off the ignition switch\n and stop the motor and notch effectively the handbrake when parking a motor vehicle unattended on any highway.\n34.  Unsafe towing.\n 35.  Obstruction - obstructing the free passage of other vehicles on the highway while discharging or taking passengers or\n loading and unloading freight, or driving a motor vehicle in such a manner as to obstruct or impede the passage of any\nvehicle.\n36.  MC carrying more passengers other than the back rider or cargo other than the saddle bags and luggage carriers.\n 37.  Refusal to render service to the public or convey passenger to destination.\n 38.  Overcharging or undercharging of fare.\n 39.  No franchise / Certificate of Public Convenience or evidence of franchise presented during apprehension or carried inside\n the motor vehicle.\n40.  Fraud and falsities such as presentation of fake and spurious CPC, OR/CR, plate, stickers and tags.\n 41.  Operating the unit/s with defective parts and accessories.\n 42.  Failure to provide fare discount to those entitled under existing laws and pertinent Memorandum Circulars of the LTFRB.\n 43.  Fast, tampered, defective taximeter or operating without or with an old seal taximeter.\n 44.  Tampered, broken, joined, reconnected, fake or altered sealing wire.\n 45.  No sign board.\n 46.  Pick and drop of passengers outside the terminal.\n 47.  Carrying of illegal and/or prohibited cargoes.\n 48.  Failure to provide the fire extinguisher and required \"STOP and GO\" signage for use of each vehicle.\n 49.  Trip cutting.\n 50.  Failure to display fare matrix.\n 51.  Breach of franchise conditions under 2011 Revised Terms and Conditions of CPC not otherwise herein provided.\n "
+    }
+  ]
+}

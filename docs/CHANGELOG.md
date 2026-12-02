@@ -1,5 +1,123 @@
 # Implementation changelog
 
+## 2026-12-02 - P3-D publication authorized
+
+- Owner authorized committing and pushing all pending project files, including
+  documented UI/resource/image changes, under P3-D and merging into main.
+- Fetched origin: both local branches matched their remote tips. Revalidated the
+  approved dataset, existing data evidence and all 49 preserved form/asset hashes.
+  Existing test evidence remains valid for unchanged implementation files.
+- No additional application or database changes; no P4. Publication results will
+  be recorded after actual Git execution.
+
+## 2026-12-02 - P3.5 expansion for pagination and demo retirement
+
+- Owner withheld commit/push, requested more candidate-based violations and demo
+  removal, and approved verified offense-tier variants. Reviewed 47 exact additions
+  from 39 held candidate subjects; owner approved the dataset and later separately
+  approved application execution.
+- Added 36 individually priced LETAS traffic offenses and 11 named tiers across
+  reckless driving, driver seatbelts and motorcycle helmets. Every entry retains
+  national coursework labeling, source pages and project codes. LETAS evidence is
+  indexed official text; full download remains blocked by 403. No generic-fine
+  inheritance, fictional amount, automatic tier calculation or Manila-rate claim.
+- Added guarded demo-retirement and expansion scripts. Deactivated DEMO-V01/02/03
+  instead of deleting historically referenced definitions. All charge snapshots
+  and definition fields are preserved; only demo IsActive/UpdatedAt changed.
+- Expansion inserted 47 (IDs 9-55); rerun inserted zero / matched 47. There are
+  52 active references, three inactive demos and 55 stored definitions. Existing
+  five reference definitions remain unchanged.
+- Tested real Next/Previous navigation: 50 -> 2 -> 50 rows, exact codes/fields and
+  correct button states. Added expansion smoke checks; full gate 19/19, scratch
+  expansion 15/15, deployed expansion 6/6, prior catalog 23/23 and all six earlier
+  SQL suites passed. Full rebuild: zero errors and 22 existing warnings.
+- Preserved all 49 current form/asset files; no production form or page-size edit.
+  Updated review, evidence and status. No staging, commit, push or P4 work.
+
+## 2026-12-02 - P3.5 completed: approved application import and verification
+
+- Owner separately approved ManilaTMO execution. Ran the unchanged, scratch-tested
+  import: five new rows, IDs 4-8. Matching rerun inserted zero and retained five.
+  Catalog total is eight; three fictional demos retain their original values.
+- Before/after fingerprints verified all prior application rows across ten tables;
+  only five Violations rows were added. Both historical TicketViolations records,
+  references, names and PHP 100/250 fine snapshots remain unchanged. No identity
+  reset, schema changes, definition overwrite or additional feature work.
+- Added a read-only deployed-catalog test mode. Real list/editor binding and exact
+  approved values passed 5/5; inspected the application grid screenshot. Scratch
+  catalog suite passed 23/23; all six existing rollback SQL suites passed; full
+  gate passed 18/18. Full rebuild: zero errors, 22 existing warnings.
+- Logged additional owner work since 1 December: DriverEditForm.Designer.cs,
+  MainForm.resx and assets/ManilaTMO-Main-Image-JPEG.jpg plus
+  assets/ManilaTMO-Main-Image-JPEG-with-TEXT.jpg. Existing owner UI changes remain
+  intact. All 49 form/asset files match the fresh pre-execution SHA-256 baseline;
+  Codex did not edit production forms, resources or images.
+- Updated the manifest's execution status, import instructions and phase evidence.
+  P3.5 is complete. Git reviewed; no staging, commit or push. Await publication
+  approval and do not begin P4 automatically.
+
+## 2026-12-01 - P3.5-B approved dataset, scripts and scratch verification
+
+- Owner approved the reviewed five records. Added an exact approval snapshot
+  without changing names, descriptions, categories, codes or amounts.
+- Added database/p3-5 SQLCMD import with target/execution gates, existing schema
+  verification, atomic inserts, exact conflict rejection and matching rerun skips.
+  No UPDATE/DELETE/MERGE, schema changes, reseeding or demo replacements.
+- Added catalog import smoke tests and the offline catalog check to the regression
+  runner. SQL parser variable configuration now supports the P3.5 entry point.
+- Actual SQLCMD scratch VALIDATE: five inserts, rollback. Catalog suite: 23/23;
+  full gate: 18/18; auth/personnel/drivers/vehicles/violations/enforcers rollback SQL
+  suites: 13/14/18/20/17/13 checks respectively, all passing. SQL syntax and schema
+  dictionary checks passed. Existing rows and historical charges were preserved.
+- Verified all five staged rows in the existing Violations list and their editors;
+  inspected the captured populated grid. Application import/display verification
+  remains pending. Full rebuild had 22 existing warnings and zero errors.
+- Rechecked all nine owner UI files against the pre-review hashes: unchanged.
+  Owner design changes remain separately identified in the earlier entry and
+  verification. No production form or service edits by Codex.
+- Stop for separate ManilaTMO execution approval. No durable imports, staging,
+  commit, push or P4. Scratch rollback identity allocations may advance normally.
+
+## 2026-12-01 - P3.5-A reviewed dataset and owner UI checkpoint
+
+- Continued after approval of review preparation; owner permits clearly labeled
+  national LTO coursework references. Dataset approval remains pending.
+- Added exact five-record manifest, 115-occurrence source register, 97-candidate
+  review, duplicate crosswalk, 92-entry hold/exclusion register, official evidence
+  registry and validation results. All 12 source pages retain provenance and text.
+- Compared official LTMS and legislative material; recorded conflicting,
+  conditional, missing and out-of-scope fines without inventing amounts. Five
+  proposed codes fit deployed limits and conflict with none of the three demos.
+- Recorded owner UI edits made during interruption: DriverEditForm, DriversForm,
+  LoginForm, MainForm, MyProfileForm, PersonnelDirectoryForm,
+  TrafficEnforcerEditForm and TrafficEnforcersForm Designer files, plus
+  MyProfileForm.cs using-order change. All nine files remained hash-identical to
+  the resumed-work baseline. Codex did not redesign or normalize these files.
+- Current-tree `Test-ImplementedModules.ps1 -IncludeReadOnlySql` passed 17/17
+  checks. Build: zero errors, 22 warnings, including two CS8602 Designer warnings.
+  See P3_5_VERIFICATION.md for actual commands, evidence, failures and limits.
+- Documentation/review data only. No executable import, SQL mutations, schema
+  changes, application edits by Codex, staging, commit, push or P4 work. Whole-tree
+  whitespace findings belong to preserved owner Designer changes; review
+  documentation is checked separately. Stop for approval of the exact dataset.
+
+## 2026-12-01 - P3.5-A initial reference review and extraction plan
+
+- Reviewed all 12 fines PDF pages visually and by extracted text, both case-study
+  pages, approved scope, P3 evidence and current catalog source/schema/demo scripts.
+- Added P3_5_A_PLAN.md with source inventory, duplicate/conflict findings,
+  classification and exclusion rules, manifest design and explicit approval gates.
+  The 115 source entries are not distinct offenses or approved import records.
+- Preliminary official-source research found material conflicts. Direct LTO PDF
+  requests returned 403; indexed evidence is explicitly provisional. Court IRR
+  HTML and LTMS material were accessible; no legal-currentness claim is made.
+- Read-only live catalog inspection confirmed expected field limits, three
+  fictional definitions and two historical fine snapshots. Sandbox SQL connection
+  failed; the identical SELECT-only retry with normal Windows access passed.
+- Documentation only. No application/schema/SQL-script edits, imports, executable
+  migrations, build/test runs, commit/push or P4. Stop for immediate-plan approval;
+  the later dataset and application-database execution approvals remain separate.
+
 ## 2026-11-13 - Phase P0
 
 - Read both pages of the authoritative professor PDF and the complete approved plan

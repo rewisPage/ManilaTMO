@@ -1,8 +1,73 @@
 # Manila-TMO project status
 
-Last updated: **1 December 2026 (Asia/Manila)**.
+Last updated: **2 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **2 December: owner authorized Git publication.** Commit all edited/added
+  project files, including owner UI/resources/assets, to checkpoint P3-D, push it,
+  then merge and push main. Earlier withheld-publication statements are historical.
+  P3.5 scope remains complete; this authorization does not start P4.
+
+- **2 December: P3.5 expansion complete; 52 active references and working pagination.**
+  Owner requested more candidate data and removal of demos, approved explicit
+  offense-tier variants, then separately approved the exact 47 additions and their
+  application execution. Import added 47 (IDs 9-55); matching rerun added zero.
+  The active list now has 52 records: Next shows 2 on page 2; Previous restores
+  50 on page 1. Three demos are inactive, not physically deleted, preserving two
+  historical charges. Total stored definitions: 55. All other values are preserved.
+  Expanded scratch checks 15/15, deployed checks 6/6, full gate 19/19; original
+  catalog and all six earlier SQL suites passed. Build: zero errors, 22 existing
+  warnings. All 49 current form/asset files preserved. No page-size or form edit.
+  See [expansion review](P3_5_EXPANSION_REVIEW.md) and
+  [verification](P3_5_VERIFICATION.md). Commit/push remains withheld per owner;
+  no P4. The earlier five-record completion below is historical.
+
+- **2 December: P3.5 complete; application import separately approved and verified.**
+  ManilaTMO now has eight definitions: three unchanged fictional demonstrations
+  plus five approved national coursework references (IDs 4-8). First execution
+  inserted five; matching rerun inserted zero and matched five. Existing values
+  across all ten tables and both historical ticket snapshots were preserved.
+  Deployed catalog/UI checks passed 5/5; full gate passed 18/18; catalog scratch
+  checks passed 23/23; all six earlier SQL regression suites passed. Full build:
+  zero errors, 22 existing warnings. See [P3_5_VERIFICATION.md](P3_5_VERIFICATION.md).
+  Preserved all 49 current form/asset files, including additional owner DriverEdit
+  changes, MainForm resources and two new JPEG assets. Owner changes are logged.
+  No production UI edits by Codex. Git changes reviewed; commit/push approval is
+  still pending. **Stop at P3.5; P4 is not authorized.**
+
+- **1 December: five-record dataset approved; P3.5-B scratch verification passed.**
+  [Import script/instructions](../database/p3-5/README.md) are ready for review.
+  The actual SQLCMD entry point validated five scratch inserts then rolled back.
+  The catalog suite passed 23/23, including exact payload, matching/partial reruns,
+  conflicts, boundaries, historical preservation and populated list/editor checks.
+  Expanded full regression passed 18/18; all six rollback SQL suites passed.
+  Full rebuild: 22 existing warnings, zero errors. All nine owner UI files remain
+  hash-preserved. See [P3_5_VERIFICATION.md](P3_5_VERIFICATION.md) for evidence.
+  **Separate approval to execute against ManilaTMO is now required.** No durable
+  catalog import occurred in either database. Post-application import verification,
+  final P3.5 completion and commit/push remain pending; P4 is not authorized.
+
+- **1 December: P3.5-A detailed review complete; five-record dataset awaits approval.**
+  The owner approved preparation and allows national LTO references with clear
+  labels. [Review findings](P3_5_DATA_REVIEW.md) and the
+  [exact manifest](P3_5_REVIEW_MANIFEST.md) reconcile 115 source occurrences,
+  18 repeats, 97 candidates, five proposed records, 58 held and 34 excluded.
+  Offline schema/code/amount checks pass against read-only deployed inspection.
+  Nine owner-edited UI source files found after interruption were preserved and
+  logged in [verification](P3_5_VERIFICATION.md). The current-tree regression gate
+  with read-only SQL passed 17/17 checks; build had 22 warnings and zero errors.
+  No import, application changes by Codex, SQL migration or commit/push occurred.
+  P3.5-B waits for dataset approval; application DB execution needs separate
+  approval. P3.5 as a whole is not complete. P4 remains unauthorized.
+
+- **1 December: P3.5-A initial PDF review and extraction plan prepared.**
+  See [P3_5_A_PLAN.md](P3_5_A_PLAN.md) and [P3_5_VERIFICATION.md](P3_5_VERIFICATION.md).
+  All 12 compiled-reference pages reviewed; 115 source entries are not a unique
+  import count. Live read-only catalog/schema inspection confirms three fictional
+  definitions and two historical charges. Dataset preparation awaits approval of
+  the immediate plan; no dataset is finalized or approved. P3.5-B, application
+  database execution, commit/push and P4 remain separately gated. No code/SQL edits.
 
 - **1 December: owner authorized merging published P3-D into main.**
   Conflict-free merge of checkpoint 5740727; implementation files match the tested
