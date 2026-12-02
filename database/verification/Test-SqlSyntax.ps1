@@ -128,7 +128,7 @@ if ($inputs.Count -eq 0) { throw 'No SQL files were found to check.' }
 $literalCount = 0
 $uniqueLiterals = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($inputPath in $inputs) {
-    $variables = @{ DatabaseName = 'ManilaTMO_P1A_Verification'; AllowDatabaseChanges = 'ALLOW'; SchemaStage = 'COMPLETE' }
+    $variables = @{ DatabaseName = 'ManilaTMO_P1A_Verification'; AllowDatabaseChanges = 'ALLOW'; SchemaStage = 'COMPLETE'; ImportMode = 'VALIDATE'; ExecutionApproval = 'SCRATCH_APPROVED' }
     $source = Read-SqlSource -Path $inputPath -Variables $variables
     $fragment = Read-SqlFragment -Sql $source -Label $inputPath
     foreach ($literal in @(Get-SqlLiteralValues -Fragment $fragment)) {

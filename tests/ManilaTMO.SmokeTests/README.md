@@ -274,3 +274,27 @@ Do not begin P3-D or import the compiled reference PDF without separate approval
 Run all implemented modules after form/module changes: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql`. The SQL option checks driver/vehicle displayed values without mutation suites. Logs/results are saved under ignored tmp/regression-* directories.
 
 P3-D: use --enforcers, --enforcers-ui, or --enforcers-sql --allow-scratch-writes with the existing dotnet run command. SQL uses new rollback-only scratch fixtures and fingerprints existing rows. The full gate now includes enforcer service/UI checks. See docs/P3_D_VERIFICATION.md.
+
+## P3.5 catalog verification addition
+
+`--catalog` checks the approved five-record snapshot against the reviewed manifest
+and existing service validation. It is included in the full regression runner.
+`--catalog-sql --allow-scratch-writes` validates the import against
+ManilaTMO_P1A_Verification using rollback-only transactions; it checks exact SQL
+payload values, duplicates/conflicts, partial and matching reruns, boundaries,
+all-ten-table preservation and real list/editor bindings. It requires no existing
+MTMO-REF- records in scratch and never removes them to satisfy that precondition.
+See [P3.5 import instructions](../../database/p3-5/README.md).
+
+After the separately approved application import, `--catalog-deployed-sql` checks
+all exact active references in both approved datasets, real list/editor bindings, SQL constraints and
+all-ten-table preservation without writing application data. It requires the
+imported references to exist; no SQL mutation permission flag is needed.
+
+The expanded catalog adds `--catalog-expansion` to the offline full gate.
+`--catalog-expansion-sql --allow-scratch-writes` runs rollback-only scratch checks
+for 47 additions, matching/partial/conflicting imports, exact data and Next/Previous
+navigation across 50 + 2 rows. `--catalog-expansion-deployed-sql` verifies all 52
+active application references, the three inactive demos and their historical links,
+actual list/editor bindings and data preservation. Neither deployed mode saves or
+deactivates records. Screenshots of both pages are saved in each test evidence folder.

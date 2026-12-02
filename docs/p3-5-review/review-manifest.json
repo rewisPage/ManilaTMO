@@ -1,0 +1,3391 @@
+{
+  "metadata": {
+    "review_version": "P3.5-A-v1",
+    "review_date": "2026-12-01",
+    "timezone": "Asia/Manila",
+    "source_pdf": "Fines_and_Penalties_for_Violations_List.pdf",
+    "source_sha256": "B59D70724446F3C248D7C34227070FDC1B62F797B0A0897355BDA8A049ADA339",
+    "scope": "Reviewed five-record dataset approved, scratch-verified, separately approved for application execution and imported; no other candidates imported",
+    "source_occurrences": 115,
+    "duplicate_occurrences": 18,
+    "canonical_candidates": 97,
+    "proposed_import_records": 5
+  },
+  "candidates": [
+    {
+      "candidate_id": "C001",
+      "canonical_source_id": "SRC-P1-A",
+      "candidate_name": "Driving without a valid driver's license / conductor's permit",
+      "source_ids": [
+        "SRC-P1-A",
+        "SRC-P5-5.1.1"
+      ],
+      "source_pages": [
+        1,
+        8
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "PROPOSED",
+      "reason_code": "P",
+      "review_reason": "Official LTMS fixed amount selected; reject unofficial escalation. Driver context only.",
+      "proposed_record": {
+        "ViolationCode": "MTMO-REF-0001",
+        "ViolationName": "LTO reference - Driving without a valid license",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driving without a valid or appropriate license, including expired, revoked, suspended or fake credentials, wrong restriction/class, tourist foreign-license use beyond 90 days, or an unaccompanied student driver. Driver amount only. LTO also lists one-year disqualification; the app does not administer it. Source: compiled PDF Part 1 A, p1; official LTMS driving A.",
+        "Category": "Licensing and Permits",
+        "FineAmount": "3000.00"
+      },
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "A",
+          "verification": "Official published reference amount and driver context corroborated; not certified current law"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "APPROVED 2026-12-01",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {
+        "ViolationCode": 13,
+        "ViolationName": 47,
+        "ViolationDescription": 433,
+        "Category": 21
+      },
+      "existing_code_conflict": "None against all 3 deployed definitions in read-only inspection on 2026-12-01",
+      "unresolved_for_import": false,
+      "conflict_resolution": "Use directly retrieved official LTMS A fixed rate; reject unofficial P5 escalation. Other licensing subcases are held separately.",
+      "application_execution": "Separately approved and imported 2026-12-02"
+    },
+    {
+      "candidate_id": "C002",
+      "canonical_source_id": "SRC-P1-B",
+      "candidate_name": "Driving a motor vehicle used in the commission of a crime upon conviction by a regular court of competent jurisdiction",
+      "source_ids": [
+        "SRC-P1-B"
+      ],
+      "source_pages": [
+        1
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-COURT",
+      "review_reason": "Requires court conviction and ancillary criminal consequences.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "B",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C003",
+      "canonical_source_id": "SRC-P1-C",
+      "candidate_name": "Commission of a crime in the course of apprehension upon conviction by a regular court of competent jurisdiction",
+      "source_ids": [
+        "SRC-P1-C"
+      ],
+      "source_pages": [
+        1
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-COURT",
+      "review_reason": "Requires court conviction; not ordinary catalog charging.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "C",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C004",
+      "canonical_source_id": "SRC-P1-D",
+      "candidate_name": "Driving a motor vehicle under the influence of alcohol, dangerous drugs and/or similar substance upon final conviction by a regular court of competent jurisdiction (Section 12, R.A. 10586)",
+      "source_ids": [
+        "SRC-P1-D",
+        "SRC-P5-5.2.1"
+      ],
+      "source_pages": [
+        1,
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing",
+        "range/cap",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-AMOUNT",
+      "review_reason": "DUI IRR uses outcome-dependent ranges; no single fixed fine. Reject Part 5 conviction-count simplification.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "D",
+          "verification": "Compared published reference text; no import amount approved"
+        },
+        {
+          "source_id": "RA10586-IRR",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C005",
+      "canonical_source_id": "SRC-P1-E",
+      "candidate_name": "Reckless driving",
+      "source_ids": [
+        "SRC-P1-E"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "Requires offense tier; registration wording needs legal-context review.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "E",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C006",
+      "canonical_source_id": "SRC-P1-F",
+      "candidate_name": "Submission of fake documents in relation to the application for a driver's license (new/renewal)",
+      "source_ids": [
+        "SRC-P1-F"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "RA 10930 section 4 specifies PHP 20,000 for application falsification; PDF/older LTMS PHP 3,000 cannot be imported as current.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "F",
+          "verification": "Compared published reference text; no import amount approved"
+        },
+        {
+          "source_id": "RA10930",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C007",
+      "canonical_source_id": "SRC-P1-G.1",
+      "candidate_name": "Failure to wear the prescribed seatbelt device",
+      "source_ids": [
+        "SRC-P1-G.1"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "Do not choose first offense; seatbelt/child-restraint context also needs review.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "G.1",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C008",
+      "canonical_source_id": "SRC-P1-G.2",
+      "candidate_name": "Failure to require his/her passenger/s to wear the prescribed seatbelt device (Section 12, R.A. 8750)",
+      "source_ids": [
+        "SRC-P1-G.2"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "PROPOSED",
+      "reason_code": "P",
+      "review_reason": "PUV driver portion only; separate operator liability is not added.",
+      "proposed_record": {
+        "ViolationCode": "MTMO-REF-0002",
+        "ViolationName": "LTO reference - PUV passenger seatbelt/signage duty (driver)",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. PUV driver failure to require passenger seatbelt use or provide the specified front-seat seatbelt signage. PHP 3,000 is the driver portion only; the source separately makes the operator liable. Do not combine both liabilities in this driver charge. Source: compiled PDF Part 1 G.2, p2; official LTMS driving G.2.",
+        "Category": "Driving Behavior",
+        "FineAmount": "3000.00"
+      },
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "G.2",
+          "verification": "Official published reference amount and driver context corroborated; not certified current law"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "APPROVED 2026-12-01",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {
+        "ViolationCode": 13,
+        "ViolationName": 60,
+        "ViolationDescription": 380,
+        "Category": 16
+      },
+      "existing_code_conflict": "None against all 3 deployed definitions in read-only inspection on 2026-12-01",
+      "unresolved_for_import": false,
+      "conflict_resolution": null,
+      "application_execution": "Separately approved and imported 2026-12-02"
+    },
+    {
+      "candidate_id": "C009",
+      "canonical_source_id": "SRC-P1-H",
+      "candidate_name": "Failure to wear the standard protective motorcycle helmet or failure to require the back rider to wear the standard protective motorcycle helmet, under R.A. 10054",
+      "source_ids": [
+        "SRC-P1-H"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "Helmet offenses have tiers; no default or first-offense selection.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "H",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C010",
+      "canonical_source_id": "SRC-P1-I",
+      "candidate_name": "Failure to carry driver's license, certificate of registration or official receipt while driving a motor vehicle",
+      "source_ids": [
+        "SRC-P1-I"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "PROPOSED",
+      "reason_code": "P",
+      "review_reason": "Official fixed document-carrying reference; accepted electronic credentials remain valid where recognized.",
+      "proposed_record": {
+        "ViolationCode": "MTMO-REF-0003",
+        "ViolationName": "LTO reference - Failure to carry license or registration documents",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to carry the required driver license, certificate of registration or official receipt while driving. Do not treat a recognized electronic credential as missing solely because no physical card is shown. One reference definition; no automatic charge per missing document. Source: compiled PDF Part 1 I, p2; official LTMS driving I.",
+        "Category": "Licensing and Permits",
+        "FineAmount": "1000.00"
+      },
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "I",
+          "verification": "Official published reference amount and driver context corroborated; not certified current law"
+        },
+        {
+          "source_id": "LTO-EDL",
+          "clause": "Sections 5, 9-10",
+          "verification": "Indexed official guidance; electronic credential caveat only, not the basis of the amount"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "APPROVED 2026-12-01",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {
+        "ViolationCode": 13,
+        "ViolationName": 66,
+        "ViolationDescription": 405,
+        "Category": 21
+      },
+      "existing_code_conflict": "None against all 3 deployed definitions in read-only inspection on 2026-12-01",
+      "unresolved_for_import": false,
+      "conflict_resolution": null,
+      "application_execution": "Separately approved and imported 2026-12-02"
+    },
+    {
+      "candidate_id": "C011",
+      "canonical_source_id": "SRC-P1-J",
+      "candidate_name": "All other violations of traffic rules and regulations*",
+      "source_ids": [
+        "SRC-P1-J"
+      ],
+      "source_pages": [
+        2
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-GENERIC",
+      "review_reason": "Generic catch-all; never use it to fill missing itemized fines.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "J",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C012",
+      "canonical_source_id": "SRC-P2-A",
+      "candidate_name": "Driving an unregistered motor vehicle",
+      "source_ids": [
+        "SRC-P2-A",
+        "SRC-P5-5.1.9"
+      ],
+      "source_pages": [
+        3,
+        8
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-LIABILITY",
+      "review_reason": "Official MC AVT-2015-1930 separates owner PHP 10,000 from driver PHP 1,000 in its four-wheel context; cannot attach owner liability to a driver silently.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "A",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        },
+        {
+          "source_id": "LTO-1930",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C013",
+      "canonical_source_id": "SRC-P2-B",
+      "candidate_name": "Unauthorized motor vehicle modification",
+      "source_ids": [
+        "SRC-P2-B"
+      ],
+      "source_pages": [
+        3
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-LIABILITY",
+      "review_reason": "Amount corroborated by LTMS; driver versus owner liability and applicable modification context unresolved.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "B",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C014",
+      "canonical_source_id": "SRC-P2-C",
+      "candidate_name": "Operating a right hand drive motor vehicle",
+      "source_ids": [
+        "SRC-P2-C"
+      ],
+      "source_pages": [
+        3
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-LIABILITY",
+      "review_reason": "Amount corroborated; statutory exemptions and responsible party not resolved for this initial subset.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "C",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C015",
+      "canonical_source_id": "SRC-P2-D",
+      "candidate_name": "Motor vehicle operating without or with defective / improper / unauthorized accessories, devices, equipment and parts",
+      "source_ids": [
+        "SRC-P2-D"
+      ],
+      "source_pages": [
+        3
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-LIABILITY",
+      "review_reason": "Broad equipment group; driver/owner liability and specific equipment rules unresolved.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "D",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C016",
+      "canonical_source_id": "SRC-P2-E",
+      "candidate_name": "Failure to attach or improper attachment / tampering of authorized motor vehicle license plates and/or third plate sticker",
+      "source_ids": [
+        "SRC-P2-E"
+      ],
+      "source_pages": [
+        3
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-LIABILITY",
+      "review_reason": "Owner liability appears in official four-wheel circular; amended motorcycle plate rules require separate treatment.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "E",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        },
+        {
+          "source_id": "RA12209",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C017",
+      "canonical_source_id": "SRC-P2-F",
+      "candidate_name": "Smoke belching (Section 46, RA 8749)",
+      "source_ids": [
+        "SRC-P2-F"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent",
+        "range/cap"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "Not-to-exceed amounts are ceilings, not fixed fines.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "F",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C018",
+      "canonical_source_id": "SRC-P2-G",
+      "candidate_name": "Fraud in relation to the registration of the motor vehicle and/or its renewal",
+      "source_ids": [
+        "SRC-P2-G"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-ADMIN",
+      "review_reason": "Registration fraud is an administrative matter with impoundment/registration consequences; outside initial driver subset.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "G",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C019",
+      "canonical_source_id": "SRC-P2-H",
+      "candidate_name": "All other violation in connection with motor vehicle registration renewal/operation",
+      "source_ids": [
+        "SRC-P2-H"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-GENERIC",
+      "review_reason": "Generic registration catch-all; no specific conduct selected.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-REGISTRATION",
+          "clause": "H",
+          "verification": "Amount/text compared; liability or scope unresolved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C020",
+      "canonical_source_id": "SRC-P3-A",
+      "candidate_name": "Load extending beyond projected width without permit",
+      "source_ids": [
+        "SRC-P3-A"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "PROPOSED",
+      "reason_code": "P",
+      "review_reason": "Official LTMS explicitly identifies driver liability and PHP 1,000.",
+      "proposed_record": {
+        "ViolationCode": "MTMO-REF-0004",
+        "ViolationName": "LTO reference - Load extending beyond vehicle width without permit",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver operates a motor vehicle with any part of its load extending beyond its projected width without a special permit. Fixed driver reference fine; no automatic dimension or permit determination. Source: compiled PDF Part 3 A, p4; official LTMS dimension/load A.",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "evidence": [
+        {
+          "source_id": "LTO-LOAD",
+          "clause": "A",
+          "verification": "Official published reference amount and driver context corroborated; not certified current law"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "APPROVED 2026-12-01",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {
+        "ViolationCode": 13,
+        "ViolationName": 66,
+        "ViolationDescription": 332,
+        "Category": 20
+      },
+      "existing_code_conflict": "None against all 3 deployed definitions in read-only inspection on 2026-12-01",
+      "unresolved_for_import": false,
+      "conflict_resolution": null,
+      "application_execution": "Separately approved and imported 2026-12-02"
+    },
+    {
+      "candidate_id": "C021",
+      "canonical_source_id": "SRC-P3-B",
+      "candidate_name": "Axle overloading",
+      "source_ids": [
+        "SRC-P3-B"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "calculated"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-AMOUNT",
+      "review_reason": "25% MVUC depends on vehicle and weight/tolerance inputs; no fixed amount.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-LOAD",
+          "clause": "B",
+          "verification": "Formula confirmed; no single amount"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C022",
+      "canonical_source_id": "SRC-P3-C",
+      "candidate_name": "Operating a passenger bus/truck with cargo exceeding 160 kilograms",
+      "source_ids": [
+        "SRC-P3-C"
+      ],
+      "source_pages": [
+        4
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "fixed"
+      ],
+      "review_status": "PROPOSED",
+      "reason_code": "P",
+      "review_reason": "Driver portion only; no conductor amount added and no automatic cargo assessment.",
+      "proposed_record": {
+        "ViolationCode": "MTMO-REF-0005",
+        "ViolationName": "LTO reference - Passenger bus/truck cargo above 160 kg (driver)",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Operating a passenger bus/truck with cargo exceeding 160 kilograms as described in the source. PHP 1,000 is represented for the driver only; no additional conductor amount is added. Do not reinterpret this as 160 kg above registered payload. Source: compiled PDF Part 3 C, p4; official LTMS dimension/load C.",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "evidence": [
+        {
+          "source_id": "LTO-LOAD",
+          "clause": "C",
+          "verification": "Official published reference amount and driver context corroborated; not certified current law"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "APPROVED 2026-12-01",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {
+        "ViolationCode": 13,
+        "ViolationName": 63,
+        "ViolationDescription": 376,
+        "Category": 20
+      },
+      "existing_code_conflict": "None against all 3 deployed definitions in read-only inspection on 2026-12-01",
+      "unresolved_for_import": false,
+      "conflict_resolution": null,
+      "application_execution": "Separately approved and imported 2026-12-02"
+    },
+    {
+      "candidate_id": "C023",
+      "canonical_source_id": "SRC-P4-1",
+      "candidate_name": "Colorum Violation",
+      "source_ids": [
+        "SRC-P4-1"
+      ],
+      "source_pages": [
+        5
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "offense-dependent",
+        "vehicle-dependent",
+        "missing"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "1",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C024",
+      "canonical_source_id": "SRC-P4-2",
+      "candidate_name": "Refusal to render service to the public or convey passenger to destination*",
+      "source_ids": [
+        "SRC-P4-2",
+        "SRC-P6-37"
+      ],
+      "source_pages": [
+        5,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "2",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C025",
+      "canonical_source_id": "SRC-P4-3",
+      "candidate_name": "Overcharging / undercharging of fare*",
+      "source_ids": [
+        "SRC-P4-3",
+        "SRC-P6-38"
+      ],
+      "source_pages": [
+        5,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "3",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C026",
+      "canonical_source_id": "SRC-P4-4",
+      "candidate_name": "Failure to provide proper body markings",
+      "source_ids": [
+        "SRC-P4-4"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "4",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C027",
+      "canonical_source_id": "SRC-P4-5",
+      "candidate_name": "No franchise / Certificate of Convenience or evidence of franchise presented during apprehension or carried inside the motor vehicle*",
+      "source_ids": [
+        "SRC-P4-5",
+        "SRC-P6-39"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "5",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C028",
+      "canonical_source_id": "SRC-P4-6",
+      "candidate_name": "Fraud and falsities such as presentation of fake and spurious CPC, OR/CR, plates, stickers and tags*",
+      "source_ids": [
+        "SRC-P4-6",
+        "SRC-P6-40"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "6",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C029",
+      "canonical_source_id": "SRC-P4-7",
+      "candidate_name": "Employing reckless, insolent, discourteous or arrogant drivers",
+      "source_ids": [
+        "SRC-P4-7"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "7",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C030",
+      "canonical_source_id": "SRC-P4-8",
+      "candidate_name": "Allowing an unauthorized driver to drive PUV or allowing a driver to drive PUV without bringing his/her driver's license",
+      "source_ids": [
+        "SRC-P4-8"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "8",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C031",
+      "canonical_source_id": "SRC-P4-9",
+      "candidate_name": "Operating the units / with defective parts and accessories*",
+      "source_ids": [
+        "SRC-P4-9",
+        "SRC-P6-41"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "9",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C032",
+      "canonical_source_id": "SRC-P4-10",
+      "candidate_name": "Failure to provide fare discount to those entitled under existing laws and pertinent Memorandum circulars of the LTFRB*",
+      "source_ids": [
+        "SRC-P4-10",
+        "SRC-P6-42"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "10",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C033",
+      "canonical_source_id": "SRC-P4-11",
+      "candidate_name": "Failure to provide the Board with complete, correct, and updated operator's information (such as, but not limited to address, contact numbers, list of drivers, etc.) and other forms of misrepresentation",
+      "source_ids": [
+        "SRC-P4-11"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "11",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C034",
+      "canonical_source_id": "SRC-P4-12",
+      "candidate_name": "Failure to display \"No Smoking\" signage and/or allowing personnel or passenger to smoke inside the vehicle",
+      "source_ids": [
+        "SRC-P4-12"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "12",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C035",
+      "canonical_source_id": "SRC-P4-13",
+      "candidate_name": "Fast, tampered, defective taximeter or operating without or with an old seal taximeter (TX only)*",
+      "source_ids": [
+        "SRC-P4-13",
+        "SRC-P6-43"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "13",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C036",
+      "canonical_source_id": "SRC-P4-14",
+      "candidate_name": "Tampered, broken, joined, reconnected, fake or altered sealing wire (TX only)*",
+      "source_ids": [
+        "SRC-P4-14",
+        "SRC-P6-44"
+      ],
+      "source_pages": [
+        6,
+        12
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "14",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C037",
+      "canonical_source_id": "SRC-P4-15",
+      "candidate_name": "Violation of color scheme or design / Adoption of new color design without authority from the Board (PUB and TX only)",
+      "source_ids": [
+        "SRC-P4-15"
+      ],
+      "source_pages": [
+        6
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "15",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C038",
+      "canonical_source_id": "SRC-P4-16",
+      "candidate_name": "Unregistered or unauthorized trade/business name (PUB and TX only)",
+      "source_ids": [
+        "SRC-P4-16"
+      ],
+      "source_pages": [
+        7
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "16",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C039",
+      "canonical_source_id": "SRC-P4-17",
+      "candidate_name": "No Panel Route (PUJ, PUB, UV)",
+      "source_ids": [
+        "SRC-P4-17"
+      ],
+      "source_pages": [
+        7
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "17",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C040",
+      "canonical_source_id": "SRC-P4-18",
+      "candidate_name": "No sign board* (PUJ, PUB, UV)",
+      "source_ids": [
+        "SRC-P4-18",
+        "SRC-P6-45"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "18",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C041",
+      "canonical_source_id": "SRC-P4-19",
+      "candidate_name": "Pick and Drop of Passengers outside the terminal (PUJ, PUB, UV)*",
+      "source_ids": [
+        "SRC-P4-19",
+        "SRC-P6-46"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "19",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C042",
+      "canonical_source_id": "SRC-P4-20",
+      "candidate_name": "Carrying of illegal and/or prohibited cargoes*",
+      "source_ids": [
+        "SRC-P4-20",
+        "SRC-P6-47"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "20",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C043",
+      "canonical_source_id": "SRC-P4-21",
+      "candidate_name": "Failure to provide fire extinguisher and required \"STOP and GO\" signage for use of each vehicle (STS only)*",
+      "source_ids": [
+        "SRC-P4-21",
+        "SRC-P6-48"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": "Vehicle Condition",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "21",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C044",
+      "canonical_source_id": "SRC-P4-22",
+      "candidate_name": "Trip cutting (PUJ, PUB, UV)",
+      "source_ids": [
+        "SRC-P4-22",
+        "SRC-P6-49"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "22",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C045",
+      "canonical_source_id": "SRC-P4-23",
+      "candidate_name": "Failure to display fare matrix (PUJ, PUB, UV)*",
+      "source_ids": [
+        "SRC-P4-23",
+        "SRC-P6-50"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "23",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C046",
+      "canonical_source_id": "SRC-P4-24",
+      "candidate_name": "Failure to display the International Symbol of Accessibility inside the units and/or failure to designate seats specifically for the use of Persons with Disabilities or failure or refusal to transport PWD's (PUJ, PUB, TTS, UV)",
+      "source_ids": [
+        "SRC-P4-24"
+      ],
+      "source_pages": [
+        7
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent",
+        "calculated"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "24",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C047",
+      "canonical_source_id": "SRC-P4-25",
+      "candidate_name": "Breach of franchise conditions under 2011 Revised Terms and Conditions of CPC not otherwise herein provided.*",
+      "source_ids": [
+        "SRC-P4-25",
+        "SRC-P6-51"
+      ],
+      "source_pages": [
+        7,
+        12
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-FRANCHISE",
+      "review_reason": "LTFRB operator/franchise matter outside initial driver catalog; no suitable project category for some entries. Preserve tiers and nonmonetary consequences in source register.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-FRANCHISE",
+          "clause": "25",
+          "verification": "Operator schedule comparison; not admitted to driver catalog"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C048",
+      "canonical_source_id": "SRC-P5-5.1.2",
+      "candidate_name": "Expired license (1-30 days)",
+      "source_ids": [
+        "SRC-P5-5.1.2"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "Unsupported duration split; broad invalid-license candidate already covers expired licensing.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C049",
+      "canonical_source_id": "SRC-P5-5.1.3",
+      "candidate_name": "Expired license (31+ days)",
+      "source_ids": [
+        "SRC-P5-5.1.3"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "Unsupported 31-day threshold/PHP 10,000; preserve as conflicting evidence only.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C050",
+      "canonical_source_id": "SRC-P5-5.1.4",
+      "candidate_name": "Wrong restriction code",
+      "source_ids": [
+        "SRC-P5-5.1.4"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "offense-dependent",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "Unsupported escalation and subset of invalid-license conduct.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C051",
+      "canonical_source_id": "SRC-P5-5.1.5",
+      "candidate_name": "Distracted driving (mobile phone) - RA 10913",
+      "source_ids": [
+        "SRC-P5-5.1.5"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "RA 10913 has tiers, special PHP 30,000 contexts and exceptions omitted by the summary; no default selected.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "RA10913",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C052",
+      "canonical_source_id": "SRC-P5-5.1.6",
+      "candidate_name": "Speeding: 1-20 kph over the limit",
+      "source_ids": [
+        "SRC-P5-5.1.6"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-UNVERIFIED",
+      "review_reason": "Unofficial speed-band amounts not corroborated by reviewed official material.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C053",
+      "canonical_source_id": "SRC-P5-5.1.7",
+      "candidate_name": "Speeding: 21-40 kph over the limit",
+      "source_ids": [
+        "SRC-P5-5.1.7"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent",
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-UNVERIFIED",
+      "review_reason": "Unofficial speed-band amounts and absent later tiers.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C054",
+      "canonical_source_id": "SRC-P5-5.1.8",
+      "candidate_name": "Speeding: 41+ kph over the limit",
+      "source_ids": [
+        "SRC-P5-5.1.8"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "fixed",
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-UNVERIFIED",
+      "review_reason": "Unofficial speed-band amount; suspension/context not established.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C055",
+      "canonical_source_id": "SRC-P5-5.2.2",
+      "candidate_name": "Carrying children on a motorcycle - Children's Safety on Motorcycles Act (RA 10666)",
+      "source_ids": [
+        "SRC-P5-5.2.2"
+      ],
+      "source_pages": [
+        8
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "offense-dependent",
+        "range/cap"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-SCHEDULE",
+      "review_reason": "RA 10666 specifies tiers and conditions; vague age/knee-level summary is not the legal test.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "RA10666",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C056",
+      "canonical_source_id": "SRC-P5-5.2.3",
+      "candidate_name": "Failure to report loss of plate",
+      "source_ids": [
+        "SRC-P5-5.2.3"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "range/cap",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "RA 12209 changes reporting to 72 hours and caps base fine at PHP 5,000; source 24 hours/PHP 20,000-50,000 is inconsistent.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "RA12209",
+          "clause": "See evidence register",
+          "verification": "Conflict/context check"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C057",
+      "canonical_source_id": "SRC-P5-5.2.4",
+      "candidate_name": "Fake or tampered driver's license",
+      "source_ids": [
+        "SRC-P5-5.2.4"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "range/cap",
+        "conflicting-source"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-CONFLICT",
+      "review_reason": "PHP 10,000+ unsupported; distinguish use, possession, and application falsification.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C058",
+      "canonical_source_id": "SRC-P5-5.2.5",
+      "candidate_name": "Late registration renewal surcharges (in addition to the expired-registration fine)",
+      "source_ids": [
+        "SRC-P5-5.2.5"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": "Licensing and Permits",
+      "fine_types": [
+        "vehicle-dependent",
+        "calculated"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-ADMIN",
+      "review_reason": "Registration renewal surcharges, not a driver traffic offense; unsupported fixed figures not adopted.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C059",
+      "canonical_source_id": "SRC-P5-5.2.6",
+      "candidate_name": "Expressway RFID violations (NLEX, SLEX, TPLEX, Skyway, CAVITEX, CALAX, MCX, STAR, SCTEX)",
+      "source_ids": [
+        "SRC-P5-5.2.6"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "calculated",
+        "vehicle-dependent"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-TOLL",
+      "review_reason": "Toll/RFID account/payment rules outside approved system scope.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C060",
+      "canonical_source_id": "SRC-P5-5.2.7",
+      "candidate_name": "Sub-400cc motorcycle on an expressway",
+      "source_ids": [
+        "SRC-P5-5.2.7"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-TOLL",
+      "review_reason": "Expressway access and combined agency penalties; no Manila applicability or additive authority established.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C061",
+      "canonical_source_id": "SRC-P5-5.2.8",
+      "candidate_name": "Other minor violations (default fine)",
+      "source_ids": [
+        "SRC-P5-5.2.8"
+      ],
+      "source_pages": [
+        9
+      ],
+      "proposed_category": null,
+      "fine_types": [
+        "fixed",
+        "conflicting-source"
+      ],
+      "review_status": "EXCLUDED",
+      "reason_code": "X-GENERIC",
+      "review_reason": "Unverified mixed-jurisdiction default group; no generic fine inheritance.",
+      "proposed_record": null,
+      "evidence": [],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C062",
+      "canonical_source_id": "SRC-P6-1",
+      "candidate_name": "Parking (source item 1)",
+      "source_ids": [
+        "SRC-P6-1"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "1",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C063",
+      "canonical_source_id": "SRC-P6-2",
+      "candidate_name": "Disregarding traffic signs",
+      "source_ids": [
+        "SRC-P6-2"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "2",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C064",
+      "canonical_source_id": "SRC-P6-3",
+      "candidate_name": "Allowing passengers on top or cover of a motor vehicle except a truck helper",
+      "source_ids": [
+        "SRC-P6-3"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "3",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C065",
+      "canonical_source_id": "SRC-P6-4",
+      "candidate_name": "Failure to provide canvass cover to cargoes or freight of trucks requiring the same",
+      "source_ids": [
+        "SRC-P6-4"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "4",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C066",
+      "canonical_source_id": "SRC-P6-5",
+      "candidate_name": "Permitting passenger to ride on running board, step board or mudguard of MV while the same in motion",
+      "source_ids": [
+        "SRC-P6-5"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "5",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C067",
+      "canonical_source_id": "SRC-P6-6",
+      "candidate_name": "Failure to dim headlights when approaching another motor vehicle",
+      "source_ids": [
+        "SRC-P6-6"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "6",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C068",
+      "canonical_source_id": "SRC-P6-7",
+      "candidate_name": "Driving in a place not intended for traffic or into place not allowed for parking.",
+      "source_ids": [
+        "SRC-P6-7"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "7",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C069",
+      "canonical_source_id": "SRC-P6-8",
+      "candidate_name": "Hitching or permitting a person or a bicycle, motorcycle, tricycle or skate roller to hitch to a motor vehicle.",
+      "source_ids": [
+        "SRC-P6-8"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "8",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C070",
+      "canonical_source_id": "SRC-P6-9",
+      "candidate_name": "Driving against traffic",
+      "source_ids": [
+        "SRC-P6-9"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "9",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C071",
+      "canonical_source_id": "SRC-P6-10",
+      "candidate_name": "Illegal turn (source item 10)",
+      "source_ids": [
+        "SRC-P6-10"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "10",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C072",
+      "canonical_source_id": "SRC-P6-11",
+      "candidate_name": "Illegal overtaking",
+      "source_ids": [
+        "SRC-P6-11"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "11",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C073",
+      "canonical_source_id": "SRC-P6-12",
+      "candidate_name": "Overtaking at unsafe distance",
+      "source_ids": [
+        "SRC-P6-12"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "12",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C074",
+      "canonical_source_id": "SRC-P6-13",
+      "candidate_name": "Cutting an overtaken vehicle",
+      "source_ids": [
+        "SRC-P6-13"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "13",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C075",
+      "canonical_source_id": "SRC-P6-14",
+      "candidate_name": "Failure to give way to an overtaking vehicle",
+      "source_ids": [
+        "SRC-P6-14"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "14",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C076",
+      "canonical_source_id": "SRC-P6-15",
+      "candidate_name": "Increasing speed when being overtaken",
+      "source_ids": [
+        "SRC-P6-15"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "15",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C077",
+      "canonical_source_id": "SRC-P6-16",
+      "candidate_name": "Overtaking when left side is not visible or clear of oncoming traffic",
+      "source_ids": [
+        "SRC-P6-16"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "16",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C078",
+      "canonical_source_id": "SRC-P6-17",
+      "candidate_name": "Overtaking upon a crest of a grade",
+      "source_ids": [
+        "SRC-P6-17"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "17",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C079",
+      "canonical_source_id": "SRC-P6-18",
+      "candidate_name": "Overtaking upon a curve",
+      "source_ids": [
+        "SRC-P6-18"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "18",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C080",
+      "canonical_source_id": "SRC-P6-19",
+      "candidate_name": "Overtaking at any railway grade crossing",
+      "source_ids": [
+        "SRC-P6-19"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "19",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C081",
+      "canonical_source_id": "SRC-P6-20",
+      "candidate_name": "Overtaking at an intersection",
+      "source_ids": [
+        "SRC-P6-20"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "20",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C082",
+      "canonical_source_id": "SRC-P6-21",
+      "candidate_name": "Overtaking on \"men working\" or \"caution\" sign",
+      "source_ids": [
+        "SRC-P6-21"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "21",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C083",
+      "canonical_source_id": "SRC-P6-22",
+      "candidate_name": "Overtaking at no overtaking zone",
+      "source_ids": [
+        "SRC-P6-22"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "22",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C084",
+      "canonical_source_id": "SRC-P6-23",
+      "candidate_name": "Failure to yield the right of way (source item 23)",
+      "source_ids": [
+        "SRC-P6-23"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "23",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C085",
+      "canonical_source_id": "SRC-P6-24",
+      "candidate_name": "Failure to yield the right of way (source item 24)",
+      "source_ids": [
+        "SRC-P6-24"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "24",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C086",
+      "canonical_source_id": "SRC-P6-25",
+      "candidate_name": "Failure to yield the right of way (source item 25)",
+      "source_ids": [
+        "SRC-P6-25"
+      ],
+      "source_pages": [
+        11
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "25",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C087",
+      "canonical_source_id": "SRC-P6-26",
+      "candidate_name": "Failure to stop before traversing a \"through highway\" or railroad crossing",
+      "source_ids": [
+        "SRC-P6-26"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "26",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C088",
+      "canonical_source_id": "SRC-P6-27",
+      "candidate_name": "Failure to yield right of way (source item 27)",
+      "source_ids": [
+        "SRC-P6-27"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "27",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C089",
+      "canonical_source_id": "SRC-P6-28",
+      "candidate_name": "Failure to yield right of way to ambulance, police or fire department vehicles (source item 28)",
+      "source_ids": [
+        "SRC-P6-28"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "28",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C090",
+      "canonical_source_id": "SRC-P6-29",
+      "candidate_name": "Failure to yield right of way at a \"through highway\" or a \"stop intersection\" (source item 29)",
+      "source_ids": [
+        "SRC-P6-29"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "29",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C091",
+      "canonical_source_id": "SRC-P6-30",
+      "candidate_name": "Failure to give proper signal",
+      "source_ids": [
+        "SRC-P6-30"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Traffic Signs and Signals",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "30",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C092",
+      "canonical_source_id": "SRC-P6-31",
+      "candidate_name": "Illegal turn (source item 31)",
+      "source_ids": [
+        "SRC-P6-31"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "31",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C093",
+      "canonical_source_id": "SRC-P6-32",
+      "candidate_name": "Illegal turn (source item 32)",
+      "source_ids": [
+        "SRC-P6-32"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Driving Behavior",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "32",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C094",
+      "canonical_source_id": "SRC-P6-33",
+      "candidate_name": "Failure to stop motor and notch handbrake of motor vehicle when unattended",
+      "source_ids": [
+        "SRC-P6-33"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "33",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C095",
+      "canonical_source_id": "SRC-P6-34",
+      "candidate_name": "Unsafe towing.",
+      "source_ids": [
+        "SRC-P6-34"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "34",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C096",
+      "canonical_source_id": "SRC-P6-35",
+      "candidate_name": "Obstruction",
+      "source_ids": [
+        "SRC-P6-35"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "35",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    },
+    {
+      "candidate_id": "C097",
+      "canonical_source_id": "SRC-P6-36",
+      "candidate_name": "MC carrying more passengers other than the back rider or cargo other than the saddle bags and luggage carriers.",
+      "source_ids": [
+        "SRC-P6-36"
+      ],
+      "source_pages": [
+        12
+      ],
+      "proposed_category": "Parking and Road Use",
+      "fine_types": [
+        "missing"
+      ],
+      "review_status": "HOLD",
+      "reason_code": "H-MISSING",
+      "review_reason": "No individual amount in supplied PDF. Official LTMS lists the conduct under a generic catch-all; no automatic PHP 1,000 inheritance. Needs an item-specific reviewed schedule.",
+      "proposed_record": null,
+      "evidence": [
+        {
+          "source_id": "LTO-DRIVING",
+          "clause": "36",
+          "verification": "Compared published reference text; no import amount approved"
+        }
+      ],
+      "applicability": "National LTO coursework reference permitted by owner; no Manila enforcement-rate certification",
+      "currency": "PHP",
+      "owner_dataset_approval": "PENDING",
+      "legal_currency": "Not certified as legally current; references reviewed 2026-12-01",
+      "proposed_field_lengths": {},
+      "existing_code_conflict": "Not applicable - no import code assigned",
+      "unresolved_for_import": true,
+      "conflict_resolution": null
+    }
+  ]
+}

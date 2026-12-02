@@ -1,0 +1,535 @@
+{
+  "date": "2026-12-02",
+  "phase": "P3.5 expansion complete",
+  "dataset_sha256": "6F6A3BA76173665788571C7ADC8E7EBA1E918C680468448AA7BAB7E4A81020B9",
+  "new_records": 47,
+  "imported_ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+  ],
+  "rerun_inserted": 0,
+  "rerun_matching": 47,
+  "active_references": 52,
+  "inactive_demos": 3,
+  "total_definitions": 55,
+  "pagination": {
+    "page_size": 50,
+    "page_counts": [
+      50,
+      2
+    ],
+    "next_verified": true,
+    "previous_verified": true,
+    "screenshots_visually_inspected": true
+  },
+  "demo_retirement": {
+    "changed_rows": 3,
+    "allowed_changed_columns": [
+      "IsActive",
+      "UpdatedAt"
+    ],
+    "all_definition_values_preserved": true
+  },
+  "historical_snapshots_preserved": true,
+  "historical_fines": [
+    100,
+    250
+  ],
+  "table_fingerprints": [
+    {
+      "table": "Drivers",
+      "count": 2,
+      "maxKey": 2,
+      "sha256": "C896D9699ED48EA875298306AD5610202B46B3AD5A1ADC733DAC162650C92227",
+      "baselinePreserved": true
+    },
+    {
+      "table": "Vehicles",
+      "count": 2,
+      "maxKey": 2,
+      "sha256": "DFBB3600D552F174E8BA1701DC1D952E1A8EDF9B658927869C7589DA189E5779",
+      "baselinePreserved": true
+    },
+    {
+      "table": "Tickets",
+      "count": 1,
+      "maxKey": 1,
+      "sha256": "951C45BB130513D45D23FCF1C9458718BA609A253E377DA48971E936B37FDF80",
+      "baselinePreserved": true
+    },
+    {
+      "table": "TicketViolations",
+      "count": 2,
+      "maxKey": 2,
+      "sha256": "4566C7FE1A53DEC9536603FB9208242C6DB6ED517FDD93A6CCDF553C925C06FD",
+      "baselinePreserved": true
+    },
+    {
+      "table": "LicenseTypes",
+      "count": 4,
+      "maxKey": 4,
+      "sha256": "96D86E5B0734BE3AFB90BF75733C9F61992F5723CD6DFE22DCDA4CF76C56FDC2",
+      "baselinePreserved": true
+    },
+    {
+      "table": "GeographicLocations",
+      "count": 42010,
+      "maxKey": 42010,
+      "sha256": "AFD0A6090A9BC2D4EA3A8E942543A8F50CECE2F25ABBBB0744F12C54FE76DB9A",
+      "baselinePreserved": true
+    },
+    {
+      "table": "AgencyPersonnel",
+      "count": 2,
+      "maxKey": 2,
+      "sha256": "5251882C233330B3421EB62B2C1AE3C13ED2C80BE3EFBA7447A07F0C31E84613",
+      "baselinePreserved": true
+    },
+    {
+      "table": "UserAccounts",
+      "count": 2,
+      "maxKey": 2,
+      "sha256": "81799E3564CE41A3B92D006D1FA061F99DE65B13B1E6B37D81608541964D7214",
+      "baselinePreserved": true
+    },
+    {
+      "table": "Violations",
+      "count": 55,
+      "maxKey": 55,
+      "sha256": "325344CF68358BA41DCF514B4E7560BA635356A2DADF643AFA8D794CE819C0B3",
+      "baselinePreserved": true
+    },
+    {
+      "table": "TrafficEnforcers",
+      "count": 3,
+      "maxKey": 3,
+      "sha256": "E283EFC94FBD2EBC2A61971A2AB7A04D5F0B30E33FFB80E4F0BFB1BE025F2BF3",
+      "baselinePreserved": true
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ConnectionCheckForm.cs",
+      "sha256": "5EC6C4F46808A7BDDF3F7E1BD09CB1E1AD85302A88B3DD24521C0C7AF3701CC6"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ConnectionCheckForm.Designer.cs",
+      "sha256": "D9D01638ABE889B4CDCAC2A7B50820D5AA98CF54C307967325D4FBFA7262FE33"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ConnectionCheckForm.resx",
+      "sha256": "6C424A83EF84F6843BA72D91A8C128CCCA6728D0AE0CDF6B6C01762BAF2AF65E"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriverEditForm.cs",
+      "sha256": "C9507D6BB40A403E798D668481B32B52D96290DFAD002B2BB36841E58D926643"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriverEditForm.Designer.cs",
+      "sha256": "C501F13D0F52C97609A7BAEFEF9CE7164F2025EB515DECCADDCE46AEB70E31C3"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriverEditForm.resx",
+      "sha256": "C47A242DDF3C92AB6692945E54CD2A08B51490D65ED482C5B2416D2F2DC444B6"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriversForm.cs",
+      "sha256": "3EBF2EC739783AD9184D27104C2A39C44361611CEB94655FC902923CB44D26A2"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriversForm.Designer.cs",
+      "sha256": "586805B3D82EF2E465B511D4E53A18DE02BC252E4993E8337D3490EADDE1B581"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/DriversForm.resx",
+      "sha256": "EAFD6A7526F2AC3C224AE0614BB6097C26C0DA12B9B6AE9A3CD73A34FB269FC8"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/LoginForm.cs",
+      "sha256": "3997FB9F9D89374AA0DD98F9FC401CE51AE634285496EFDBCDA7821910C855E9"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/LoginForm.Designer.cs",
+      "sha256": "EFFABF779EAEB5D96C087DCB8B06E04B0939D3049C0BDD4A8877B175ED8569EE"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/LoginForm.resx",
+      "sha256": "EA3C326167702F8A72C2F7817D6033261AAEBB17D9040D571A9A8E8CF15E7B8D"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MainForm.cs",
+      "sha256": "70F2622D5B781D126D58747E262699303F1F3974E29280209265EEA3EB2981FC"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MainForm.Designer.cs",
+      "sha256": "FFC8D3E3A8F092F7161DF6AACE72E05491F227CB72C7160AC7CCADDF5A98237B"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MainForm.resx",
+      "sha256": "7FA318FF8EA5EA8330DDAF9E86B45687CFC33249CBFA54BBBADC236C6EE733DE"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ManilaApplicationContext.cs",
+      "sha256": "E6CA2CFFDF01EA21F891CFA973EBF122297FFE0FEC1C7844EA15635CDFDCE8B8"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MyProfileForm.cs",
+      "sha256": "E3EDE9F4D9FB96432A87D8142689D4C7C77B728CE9BBBA06D08A148F77B9DAC8"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MyProfileForm.Designer.cs",
+      "sha256": "FEE6181262D53FF1708D2D163E69169397BA46D9A97696BF6A06EECEA549B8BF"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/MyProfileForm.resx",
+      "sha256": "AD197010B4AEC54E7DA62CBFD3938B8F26485E949E9938D266FD4B4F281F0B39"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/PersonnelDirectoryForm.cs",
+      "sha256": "76E3BA49F57142BF51BEB4A6A709EB9EF5575D1D966474AE3D60B66ECB14C598"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/PersonnelDirectoryForm.Designer.cs",
+      "sha256": "4A46A12351C1FD10BC991DDE3B2DC3ADD9BA6577A5979852393BB3CA11E88AE1"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/PersonnelDirectoryForm.resx",
+      "sha256": "AD197010B4AEC54E7DA62CBFD3938B8F26485E949E9938D266FD4B4F281F0B39"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcerEditForm.cs",
+      "sha256": "957616D52BAC7BCA6F404B2BB0208634146AFEBD61441922A683CBE20F680118"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcerEditForm.Designer.cs",
+      "sha256": "4CB0E4CDCD27360313AEB1DAB5D4FA6E9283314B3C7E41E7179A57B638ACD5AE"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcerEditForm.resx",
+      "sha256": "C47A242DDF3C92AB6692945E54CD2A08B51490D65ED482C5B2416D2F2DC444B6"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcersForm.cs",
+      "sha256": "204BA765ACEF989CA9AB2A955531646EF708019474E7CECB77CCF81397F3626D"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcersForm.Designer.cs",
+      "sha256": "FBA9E92D8271AB8C31250D66F48456BBE7BA2556A56EE03D267996A63B87F171"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/TrafficEnforcersForm.resx",
+      "sha256": "68C86D832A24E110CFE5AE20B5EC76ED7C09F4E622DB4BDFFA653D9429514973"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehicleEditForm.cs",
+      "sha256": "BB2A492B1F7BA6C4B60122CC2D2005CF7313644E33E8ED54D6FE0F6473035ABC"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehicleEditForm.Designer.cs",
+      "sha256": "56B7A8D1A9E6C4A1701B06F373830A49DFA35E3860FAF3AF161DBEF9DCA6948D"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehicleEditForm.resx",
+      "sha256": "B96E988EBCF14F62545A683B0A3FEDF3AF58D36D2B94AAFED4C9EB61DBD58A46"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehiclesForm.cs",
+      "sha256": "04B82CF253235A5F09AEF048B07EF11C099EA1B52936ACAE63AAA7D2B7395E67"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehiclesForm.Designer.cs",
+      "sha256": "31AB53DF6A8A3BD4018F801C32074DF77FBDBF6316641A06B5A7555895CFC7CA"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/VehiclesForm.resx",
+      "sha256": "07B564C700EEE29BA456508797DE5DB85BC426C89FCEF6CCD0812FE3077AB0CA"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationEditForm.cs",
+      "sha256": "E02FDC1EA208CDA2BABA9DC7C6534B6AE9688B96798872EE568EE1B491F17850"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationEditForm.Designer.cs",
+      "sha256": "836069B9673D68F3C1A5BE5B4D14556E099C39762706A95C7347DC67321E43DB"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationEditForm.resx",
+      "sha256": "B96E988EBCF14F62545A683B0A3FEDF3AF58D36D2B94AAFED4C9EB61DBD58A46"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationsForm.cs",
+      "sha256": "AFBF96D54C4D0E5E90CEE0C117363E97D8699E4EAA36E070B3FCDB700013D2E6"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationsForm.Designer.cs",
+      "sha256": "0A8E0A9969F40994CE34F696F6E0BA32472F7B6575F07A9D577D08BDB7CA1BB0"
+    },
+    {
+      "path": "src/ManilaTMO.WinForms/Forms/ViolationsForm.resx",
+      "sha256": "8DE09BEAA6C093C2B46FDDDA0CF7F80F8A723AC82F20D54817B329A2E576737D"
+    },
+    {
+      "path": "assets/ManilaTMO-App-Icon.ico",
+      "sha256": "C52F6D2B35C33DEDEA146798BDE01AAD6A2EEBA9FB7852929A7C1E2FBFF5018F"
+    },
+    {
+      "path": "assets/ManilaTMO-Login-Image.jfif",
+      "sha256": "E0932FAF9BA78FACF26DF17B704DA67C8F2A596E18BA8E4ED4DAC79B04960626"
+    },
+    {
+      "path": "assets/ManilaTMO-Logo.png",
+      "sha256": "8853D8087E6B55F32CADD9B3B0849E9BD067FAC562C4E52BA7EB9B7BF8CF9DC3"
+    },
+    {
+      "path": "assets/ManilaTMO-Main-Image-JPEG-with-TEXT.jpg",
+      "sha256": "D7AD94F0F7F2CF8257ECC493300AEAC3EB38B5706B2759A4714CFBA1B194C0EA"
+    },
+    {
+      "path": "assets/ManilaTMO-Main-Image-JPEG.jpg",
+      "sha256": "1F7F841AEA2AD95FF723433EF3195A117D6EC43DAD91B93984586AA2F5C178D5"
+    },
+    {
+      "path": "assets/ManilaTMO-Main-Image-Portrait.jfif",
+      "sha256": "10AE8B3B9FED1F6850855DA6E6776F1C55D4F3A5BC3F75CA8A54439944E2BBE3"
+    },
+    {
+      "path": "assets/ManilaTMO-Main-Image.png",
+      "sha256": "069AF02AD2E555968C5472CFB921E8ABB1282C44B2C907A9AF999C86B88F1B42"
+    },
+    {
+      "path": "assets/Traffic-Image-Logo-Wide.jpg",
+      "sha256": "A94103A58C1D1DB34049631265E854DE09077ED4DF0FB0DEEABFCB493EAC0FD2"
+    },
+    {
+      "path": "assets/Traffic-Image-Logo.jpg",
+      "sha256": "C7D2BF5E658184309832232DDC435272C91B67FD536419FD9B7D2E8D876EDB41"
+    }
+  ],
+  "full_gate": [
+    {
+      "Check": "build",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "auth",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "personnel",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "personnel-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "violations",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "violations-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "enforcers",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "enforcers-ui",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "catalog",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "catalog-expansion",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "startup-offline",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "drivers-ui-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "vehicles-ui-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    },
+    {
+      "Check": "connection-sql",
+      "ExitCode": "0",
+      "TimedOut": "False"
+    }
+  ],
+  "gate_evidence": "tmp/regression-20261202-125102-73470d31/results.csv",
+  "scratch_checks": 15,
+  "scratch_evidence": "tmp/p3-5-expansion/7e2d0def47c0494aaa5a99360a0a9f0d/results.txt",
+  "deployed_checks": 6,
+  "deployed_evidence": "tmp/p3-5-expansion/7297417222044092985e512498beb71a/results.txt",
+  "sql_regressions": [
+    {
+      "mode": "catalog-sql",
+      "passed": 23,
+      "total": 23,
+      "log": "tmp/p3-5-expansion/catalog-sql.log"
+    },
+    {
+      "mode": "auth-sql",
+      "passed": 13,
+      "total": 13,
+      "log": "tmp/p3-5-expansion/auth-sql.log"
+    },
+    {
+      "mode": "personnel-sql",
+      "passed": 14,
+      "total": 14,
+      "log": "tmp/p3-5-expansion/personnel-sql.log"
+    },
+    {
+      "mode": "drivers-sql",
+      "passed": 18,
+      "total": 18,
+      "log": "tmp/p3-5-expansion/drivers-sql.log"
+    },
+    {
+      "mode": "vehicles-sql",
+      "passed": 20,
+      "total": 20,
+      "log": "tmp/p3-5-expansion/vehicles-sql.log"
+    },
+    {
+      "mode": "violations-sql",
+      "passed": 17,
+      "total": 17,
+      "log": "tmp/p3-5-expansion/violations-sql.log"
+    },
+    {
+      "mode": "enforcers-sql",
+      "passed": 13,
+      "total": 13,
+      "log": "tmp/p3-5-expansion/enforcers-sql.log"
+    }
+  ],
+  "build": {
+    "errors": 0,
+    "warnings": 22
+  },
+  "artifacts": [
+    {
+      "path": "database/p3-5/010_import.sql",
+      "sha256": "B276C104803917E5925AC6EB0F8E59C10623D6A044930D422A64A851FF879938"
+    },
+    {
+      "path": "database/p3-5/020_retire_demonstrations.sql",
+      "sha256": "487FB283F7387264F729FDBA35347045D5B5C2D4A9B537C43DE3AB54E5A75486"
+    },
+    {
+      "path": "database/p3-5/030_expand_catalog.sql",
+      "sha256": "12ED6CCD73A497123FB66AECAA3DA787A035320B17839AE8C842E0453F21E5D4"
+    },
+    {
+      "path": "database/p3-5/apply_catalog.sql",
+      "sha256": "52DA54EAEC7EC354F08B036DA98BB1A822863EB5B9C9BC8E163829A66619034C"
+    },
+    {
+      "path": "database/p3-5/apply_expansion.sql",
+      "sha256": "FC9E7549F4A2D52198E0152D9F8256D8ACF01A0AE7E8A72188B9B7082FB5F286"
+    },
+    {
+      "path": "database/p3-5/catalog.sql",
+      "sha256": "4DC5F150F1A0350950CB2B05BF2EA11AA15C34A1B85F20BB20948AFD1D70B04D"
+    },
+    {
+      "path": "database/p3-5/expansion_catalog.sql",
+      "sha256": "1FCDDBFA123CD57F037C583C9FD5A5D4C5065FF525F4C7B9FD78DC12D8CB5F69"
+    }
+  ],
+  "commit_push": "WITHHELD",
+  "p4_started": false
+}

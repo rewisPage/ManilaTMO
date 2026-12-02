@@ -50,9 +50,9 @@ partial class MainForm
         ((System.ComponentModel.ISupportInitialize)mainBannerPictureBox).BeginInit();
         ((System.ComponentModel.ISupportInitialize)mainPosterPictureBox).BeginInit();
         SuspendLayout();
-        //
+        // 
         // rootLayout
-        //
+        // 
         rootLayout.ColumnCount = 1;
         rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         rootLayout.Controls.Add(headerLayout, 0, 0);
@@ -64,11 +64,11 @@ partial class MainForm
         rootLayout.RowCount = 2;
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rootLayout.Size = new Size(1160, 760);
+        rootLayout.Size = new Size(1584, 861);
         rootLayout.TabIndex = 0;
-        //
+        // 
         // headerLayout
-        //
+        // 
         headerLayout.ColumnCount = 3;
         headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 86F));
         headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -83,11 +83,11 @@ partial class MainForm
         headerLayout.RowCount = 2;
         headerLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
         headerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        headerLayout.Size = new Size(1106, 90);
+        headerLayout.Size = new Size(1530, 90);
         headerLayout.TabIndex = 0;
-        //
+        // 
         // logoPictureBox
-        //
+        // 
         logoPictureBox.Image = (Image)resources.GetObject("logoPictureBox.Image");
         logoPictureBox.Location = new Point(3, 3);
         logoPictureBox.Name = "logoPictureBox";
@@ -96,41 +96,41 @@ partial class MainForm
         logoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
         logoPictureBox.TabIndex = 0;
         logoPictureBox.TabStop = false;
-        //
+        // 
         // brandLabel
-        //
+        // 
         brandLabel.Dock = DockStyle.Fill;
         brandLabel.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
         brandLabel.Location = new Point(89, 0);
         brandLabel.Name = "brandLabel";
-        brandLabel.Size = new Size(892, 42);
+        brandLabel.Size = new Size(1316, 42);
         brandLabel.TabIndex = 1;
         brandLabel.Text = "MANILA-TMO";
-        //
+        // 
         // identityLabel
-        //
+        // 
         identityLabel.AccessibleName = "Signed-in personnel";
         identityLabel.AutoEllipsis = true;
         identityLabel.Dock = DockStyle.Fill;
         identityLabel.ForeColor = Color.FromArgb(84, 100, 117);
         identityLabel.Location = new Point(89, 42);
         identityLabel.Name = "identityLabel";
-        identityLabel.Size = new Size(892, 48);
+        identityLabel.Size = new Size(1316, 48);
         identityLabel.TabIndex = 2;
-        //
+        // 
         // logoutButton
-        //
+        // 
         logoutButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        logoutButton.Location = new Point(987, 3);
+        logoutButton.Location = new Point(1411, 3);
         logoutButton.Name = "logoutButton";
         headerLayout.SetRowSpan(logoutButton, 2);
         logoutButton.Size = new Size(116, 44);
         logoutButton.TabIndex = 0;
         logoutButton.Text = "&Logout";
         logoutButton.Click += logoutButton_Click;
-        //
+        // 
         // bodyLayout
-        //
+        // 
         bodyLayout.ColumnCount = 2;
         bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 216F));
         bodyLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -141,11 +141,11 @@ partial class MainForm
         bodyLayout.Name = "bodyLayout";
         bodyLayout.RowCount = 1;
         bodyLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        bodyLayout.Size = new Size(1106, 610);
+        bodyLayout.Size = new Size(1530, 711);
         bodyLayout.TabIndex = 1;
-        //
+        // 
         // navigationLayout
-        //
+        // 
         navigationLayout.BackColor = Color.FromArgb(20, 42, 67);
         navigationLayout.ColumnCount = 1;
         navigationLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -172,11 +172,11 @@ partial class MainForm
         navigationLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
         navigationLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
         navigationLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        navigationLayout.Size = new Size(196, 610);
+        navigationLayout.Size = new Size(196, 711);
         navigationLayout.TabIndex = 0;
-        //
+        // 
         // driversButton
-        //
+        // 
         driversButton.BackColor = Color.FromArgb(235, 240, 245);
         driversButton.Dock = DockStyle.Fill;
         driversButton.Enabled = false;
@@ -187,9 +187,9 @@ partial class MainForm
         driversButton.Text = "Drivers";
         driversButton.UseVisualStyleBackColor = false;
         driversButton.Click += driversButton_Click;
-        //
+        // 
         // vehiclesButton
-        //
+        // 
         vehiclesButton.BackColor = Color.FromArgb(235, 240, 245);
         vehiclesButton.Dock = DockStyle.Fill;
         vehiclesButton.Enabled = false;
@@ -200,9 +200,9 @@ partial class MainForm
         vehiclesButton.Text = "Vehicles";
         vehiclesButton.UseVisualStyleBackColor = false;
         vehiclesButton.Click += vehiclesButton_Click;
-        //
+        // 
         // violationsButton
-        //
+        // 
         violationsButton.BackColor = Color.FromArgb(235, 240, 245);
         violationsButton.Dock = DockStyle.Fill;
         violationsButton.Enabled = false;
@@ -213,9 +213,9 @@ partial class MainForm
         violationsButton.Text = "Violations";
         violationsButton.UseVisualStyleBackColor = false;
         violationsButton.Click += violationsButton_Click;
-        //
+        // 
         // enforcersButton
-        //
+        // 
         enforcersButton.BackColor = Color.FromArgb(235, 240, 245);
         enforcersButton.Dock = DockStyle.Fill;
         enforcersButton.Enabled = false;
@@ -226,9 +226,9 @@ partial class MainForm
         enforcersButton.Text = "Traffic Enforcers";
         enforcersButton.UseVisualStyleBackColor = false;
         enforcersButton.Click += enforcersButton_Click;
-        //
+        // 
         // personnelButton
-        //
+        // 
         personnelButton.BackColor = Color.FromArgb(235, 240, 245);
         personnelButton.Dock = DockStyle.Fill;
         personnelButton.Enabled = false;
@@ -239,9 +239,9 @@ partial class MainForm
         personnelButton.Text = "Agency Personnel";
         personnelButton.UseVisualStyleBackColor = false;
         personnelButton.Click += personnelButton_Click;
-        //
+        // 
         // profileButton
-        //
+        // 
         profileButton.BackColor = Color.FromArgb(235, 240, 245);
         profileButton.Dock = DockStyle.Fill;
         profileButton.Enabled = false;
@@ -252,9 +252,9 @@ partial class MainForm
         profileButton.Text = "My Profile";
         profileButton.UseVisualStyleBackColor = false;
         profileButton.Click += profileButton_Click;
-        //
+        // 
         // ticketsButton
-        //
+        // 
         ticketsButton.BackColor = Color.FromArgb(235, 240, 245);
         ticketsButton.Dock = DockStyle.Fill;
         ticketsButton.Enabled = false;
@@ -264,9 +264,9 @@ partial class MainForm
         ticketsButton.TabIndex = 6;
         ticketsButton.Text = "Driver Violations";
         ticketsButton.UseVisualStyleBackColor = false;
-        //
+        // 
         // reportsButton
-        //
+        // 
         reportsButton.BackColor = Color.FromArgb(235, 240, 245);
         reportsButton.Dock = DockStyle.Fill;
         reportsButton.Enabled = false;
@@ -276,9 +276,9 @@ partial class MainForm
         reportsButton.TabIndex = 7;
         reportsButton.Text = "Reports";
         reportsButton.UseVisualStyleBackColor = false;
-        //
+        // 
         // contentLayout
-        //
+        // 
         contentLayout.ColumnCount = 2;
         contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
         contentLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
@@ -295,11 +295,11 @@ partial class MainForm
         contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
         contentLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         contentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
-        contentLayout.Size = new Size(884, 604);
+        contentLayout.Size = new Size(1308, 705);
         contentLayout.TabIndex = 1;
-        //
+        // 
         // mainBannerPictureBox
-        //
+        // 
         mainBannerPictureBox.AccessibleName = "Main banner";
         mainBannerPictureBox.BackColor = Color.FromArgb(230, 237, 243);
         mainBannerPictureBox.BorderStyle = BorderStyle.FixedSingle;
@@ -309,67 +309,68 @@ partial class MainForm
         mainBannerPictureBox.Location = new Point(0, 0);
         mainBannerPictureBox.Margin = new Padding(0, 0, 0, 16);
         mainBannerPictureBox.Name = "mainBannerPictureBox";
-        mainBannerPictureBox.Size = new Size(884, 148);
+        mainBannerPictureBox.Size = new Size(1308, 148);
         mainBannerPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
         mainBannerPictureBox.TabIndex = 0;
         mainBannerPictureBox.TabStop = false;
-        //
+        // 
         // titleLabel
-        //
+        // 
         titleLabel.Dock = DockStyle.Fill;
         titleLabel.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
         titleLabel.Location = new Point(3, 164);
         titleLabel.Name = "titleLabel";
-        titleLabel.Size = new Size(542, 64);
+        titleLabel.Size = new Size(804, 64);
         titleLabel.TabIndex = 1;
         titleLabel.Text = "Your workspace";
-        //
+        // 
         // descriptionLabel
-        //
+        // 
         descriptionLabel.Dock = DockStyle.Fill;
         descriptionLabel.ForeColor = Color.FromArgb(84, 100, 117);
         descriptionLabel.Location = new Point(3, 228);
         descriptionLabel.Name = "descriptionLabel";
-        descriptionLabel.Size = new Size(542, 344);
+        descriptionLabel.Size = new Size(804, 445);
         descriptionLabel.TabIndex = 2;
         descriptionLabel.Text = "Driver Violations Management System\r\n\r\nManila Traffic Management Office";
-        //
+        // 
         // mainPosterPictureBox
-        //
+        // 
         mainPosterPictureBox.AccessibleName = "Main poster";
         mainPosterPictureBox.BackColor = Color.FromArgb(230, 237, 243);
         mainPosterPictureBox.BorderStyle = BorderStyle.FixedSingle;
         mainPosterPictureBox.Dock = DockStyle.Fill;
         mainPosterPictureBox.Image = (Image)resources.GetObject("mainPosterPictureBox.Image");
-        mainPosterPictureBox.Location = new Point(568, 164);
+        mainPosterPictureBox.Location = new Point(830, 164);
         mainPosterPictureBox.Margin = new Padding(20, 0, 0, 0);
         mainPosterPictureBox.Name = "mainPosterPictureBox";
         contentLayout.SetRowSpan(mainPosterPictureBox, 2);
-        mainPosterPictureBox.Size = new Size(316, 408);
+        mainPosterPictureBox.Size = new Size(478, 509);
         mainPosterPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
         mainPosterPictureBox.TabIndex = 3;
         mainPosterPictureBox.TabStop = false;
-        //
+        // 
         // posterLabel
-        //
+        // 
         posterLabel.Dock = DockStyle.Fill;
         posterLabel.ForeColor = Color.FromArgb(84, 100, 117);
-        posterLabel.Location = new Point(551, 572);
+        posterLabel.Location = new Point(813, 673);
         posterLabel.Name = "posterLabel";
-        posterLabel.Size = new Size(330, 32);
+        posterLabel.Size = new Size(492, 32);
         posterLabel.TabIndex = 4;
         posterLabel.Text = "Road safety information";
         posterLabel.TextAlign = ContentAlignment.MiddleRight;
-        //
+        // 
         // MainForm
-        //
+        // 
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = Color.White;
-        ClientSize = new Size(1160, 760);
+        ClientSize = new Size(1584, 861);
         Controls.Add(rootLayout);
         Font = new Font("Segoe UI", 11F);
         ForeColor = Color.FromArgb(20, 42, 67);
+        FormBorderStyle = FormBorderStyle.None;
         Icon = (Icon)resources.GetObject("$this.Icon");
         MinimumSize = new Size(980, 660);
         Name = "MainForm";

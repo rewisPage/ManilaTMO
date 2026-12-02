@@ -1,0 +1,345 @@
+{
+  "version": "P3.5-expansion-v1",
+  "date": "2026-12-02",
+  "owner_statement": "Approve the 47-record dataset",
+  "scope": "Exact dataset approved for script preparation and scratch testing; separate application execution approval pending",
+  "dataset_sha256": "6F6A3BA76173665788571C7ADC8E7EBA1E918C680468448AA7BAB7E4A81020B9",
+  "records": [
+    {
+      "ViolationCode": "MTMO-REF-0006",
+      "ViolationName": "LTO reference - Illegal parking in specified prohibited locations",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Parking in a prohibited location listed by LETAS item 1j1, including intersections, driveways, hydrants, double parking or posted prohibitions. Driver fine only. Source: supplied PDF Part 6 item 1, p11; LTO LETAS 1j1, PDF p3 (printed 208).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0007",
+      "ViolationName": "LTO reference - Disregarding traffic signs",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Disregarding an applicable traffic sign. Driver fine only. Source: supplied PDF Part 6 item 2, p11; LTO LETAS 1j2, PDF p3 (printed 208).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0008",
+      "ViolationName": "LTO reference - Passengers on vehicle top or cover",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Allowing passengers on the top or cover of a vehicle, subject to the source exception for a truck helper. Driver fine only. Source: supplied PDF Part 6 item 3, p11; LTO LETAS 1j3, PDF p3 (printed 208).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0009",
+      "ViolationName": "LTO reference - Failure to cover truck cargo",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to provide the required canvas cover for truck cargo or freight requiring such a cover. Driver fine only. Source: supplied PDF Part 6 item 4, p11; LTO LETAS 1j4, PDF p3 (printed 208).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0010",
+      "ViolationName": "LTO reference - Passengers on running board, step-board or mudguard",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Permitting a passenger to ride on a running board, step-board or mudguard while the vehicle is moving. Driver fine only. Source: supplied PDF Part 6 item 5, p11; LTO LETAS 1j5, PDF p3 (printed 208).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0011",
+      "ViolationName": "LTO reference - Failure to dim headlights for an approaching vehicle",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to dim headlights when approaching another vehicle. Driver fine only. Source: supplied PDF Part 6 item 6, p11; LTO LETAS 1j6, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0012",
+      "ViolationName": "LTO reference - Driving in a prohibited area",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driving in a place not intended for traffic or into a place where parking is prohibited. Driver fine only. Source: supplied PDF Part 6 item 7, p11; LTO LETAS 1j7, PDF p4 (printed 209).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0013",
+      "ViolationName": "LTO reference - Hitching to a motor vehicle",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Hitching, or permitting a person, bicycle, motorcycle, tricycle or roller skater to hitch to a motor vehicle. Driver fine only. Source: supplied PDF Part 6 item 8, p11; LTO LETAS 1j8, PDF p4 (printed 209).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0014",
+      "ViolationName": "LTO reference - Driving against traffic",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass to the right when meeting persons or vehicles approaching from the opposite direction. Driver fine only. Source: supplied PDF Part 6 item 9, p11; LTO LETAS 1j9, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0015",
+      "ViolationName": "LTO reference - Improper left turn between highways",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to follow the prescribed intersection path when turning left from one highway into another, as described in LETAS item 1j10. Driver fine only. Source: supplied PDF Part 6 item 10, p11; LTO LETAS 1j10, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0016",
+      "ViolationName": "LTO reference - Illegal overtaking on the wrong side",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass to the left when overtaking traffic travelling in the same direction, subject to the stated multi-lane exception. Driver fine only. Source: supplied PDF Part 6 item 11, p11; LTO LETAS 1j11, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0017",
+      "ViolationName": "LTO reference - Overtaking at an unsafe distance",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass at a safe distance to the left when overtaking another motor vehicle. Driver fine only. Source: supplied PDF Part 6 item 12, p11; LTO LETAS 1j12, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0018",
+      "ViolationName": "LTO reference - Cutting in before clearing an overtaken vehicle",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Returning to the right side after overtaking before safely clearing the overtaken vehicle. Driver fine only. Source: supplied PDF Part 6 item 13, p11; LTO LETAS 1j13, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0019",
+      "ViolationName": "LTO reference - Failure to give way to an overtaking vehicle",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to give way to a vehicle approaching from behind to overtake after a suitable audible signal. Driver fine only. Source: supplied PDF Part 6 item 14, p11; LTO LETAS 1j14, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0020",
+      "ViolationName": "LTO reference - Increasing speed while being overtaken",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Increasing speed before an overtaking vehicle has completely passed. Driver fine only. Source: supplied PDF Part 6 item 15, p11; LTO LETAS 1j15, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0021",
+      "ViolationName": "LTO reference - Overtaking without a clear view of oncoming traffic",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Crossing left of the highway center line to overtake without a clear view and sufficient distance free of oncoming traffic. Driver fine only. Source: supplied PDF Part 6 item 16, p11; LTO LETAS 1j16, PDF p4 (printed 209).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0022",
+      "ViolationName": "LTO reference - Overtaking at the crest of a grade",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking another vehicle while approaching the crest of a grade. Driver fine only. Source: supplied PDF Part 6 item 17, p11; LTO LETAS 1j17, PDF p5 (printed 210).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0023",
+      "ViolationName": "LTO reference - Overtaking on a curve with an obstructed view",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking on a highway curve where the view ahead is obstructed within the distance specified in LETAS item 1j18. Driver fine only. Source: supplied PDF Part 6 item 18, p11; LTO LETAS 1j18, PDF p5 (printed 210).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0024",
+      "ViolationName": "LTO reference - Overtaking at a railway grade crossing",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking another vehicle at a railway grade crossing. Driver fine only. Source: supplied PDF Part 6 item 19, p11; LTO LETAS 1j19, PDF p5 (printed 210).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0025",
+      "ViolationName": "LTO reference - Overtaking at a highway intersection",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking at a highway intersection, subject to the stated multi-lane exception. Driver fine only. Source: supplied PDF Part 6 item 20, p11; LTO LETAS 1j20, PDF p5 (printed 210).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0026",
+      "ViolationName": "LTO reference - Overtaking between road-work warning signs",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking or attempting to overtake between warning or caution signs indicating road workers. Driver fine only. Source: supplied PDF Part 6 item 21, p11; LTO LETAS 1j21, PDF p5 (printed 210).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0027",
+      "ViolationName": "LTO reference - Overtaking in a no-passing zone",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking or attempting to overtake in a designated no-passing or no-overtaking zone. Driver fine only. Source: supplied PDF Part 6 item 22, p11; LTO LETAS 1j22, PDF p5 (printed 210).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0028",
+      "ViolationName": "LTO reference - Failure to yield to a vehicle on the right",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure of the vehicle on the left to yield to the vehicle on the right when entering an intersection at approximately the same time. Driver fine only. Source: supplied PDF Part 6 item 23, p11; LTO LETAS 1j23, PDF p5 (printed 210).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0029",
+      "ViolationName": "LTO reference - Failure to yield to a vehicle already in an intersection",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a vehicle already in an intersection or properly signaling a left turn across the approaching vehicle path. Driver fine only. Source: supplied PDF Part 6 item 24, p11; LTO LETAS 1j24, PDF p6 (printed 211).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0030",
+      "ViolationName": "LTO reference - Failure to yield to a pedestrian in a crosswalk",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a pedestrian in a crosswalk in a business or residential district, subject to the stated officer/signal-controlled intersection exception. Driver fine only. Source: supplied PDF Part 6 item 25, p11; LTO LETAS 1j25, PDF p6 (printed 211).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0031",
+      "ViolationName": "LTO reference - Failure to stop before a through highway or railway crossing",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to stop fully before traversing a through highway or railroad crossing as specified in LETAS item 1j26. Driver fine only. Source: supplied PDF Part 6 item 26, p12; LTO LETAS 1j26, PDF p6 (printed 211).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0032",
+      "ViolationName": "LTO reference - Failure to yield when entering from a private road",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to approaching highway traffic when entering from a private road or drive. Driver fine only. Source: supplied PDF Part 6 item 27, p12; LTO LETAS 1j27, PDF p6 (printed 211).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0033",
+      "ViolationName": "LTO reference - Failure to yield to an emergency vehicle",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a police, fire or ambulance vehicle on official business sounding an audible approach signal. Driver fine only. Source: supplied PDF Part 6 item 28, p12; LTO LETAS 1j28, PDF p6 (printed 211).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0034",
+      "ViolationName": "LTO reference - Failure to yield at a through highway or stop intersection",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to traffic approaching from either direction when entering a through highway or stop intersection. Driver fine only. Source: supplied PDF Part 6 item 29, p12; LTO LETAS 1j29, PDF p6 (printed 211).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0035",
+      "ViolationName": "LTO reference - Failure to give a proper signal",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to give the appropriate signal before starting, stopping or turning from a direct line. Driver fine only. Source: supplied PDF Part 6 item 30, p12; LTO LETAS 1j30, PDF p6 (printed 211).",
+      "Category": "Traffic Signs and Signals",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0036",
+      "ViolationName": "LTO reference - Improper right-turn approach or path",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to approach a right turn in the rightmost traffic lane or keep close to the right curb or road edge during the turn. Driver fine only. Source: supplied PDF Part 6 item 31, p12; LTO LETAS 1j31, PDF p7 (printed 212).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0037",
+      "ViolationName": "LTO reference - Improper left-turn approach or path",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to use the prescribed approach lane and intersection path for a left turn, subject to the source exceptions for laned or one-way highways. Driver fine only. Source: supplied PDF Part 6 item 32, p12; LTO LETAS 1j32, PDF p7 (printed 212).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0038",
+      "ViolationName": "LTO reference - Unattended vehicle with running engine or unsecured handbrake",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Leaving a vehicle unattended on a highway without stopping its motor and effectively setting its handbrake. Driver fine only. Source: supplied PDF Part 6 item 33, p12; LTO LETAS 1j33, PDF p7 (printed 212).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0039",
+      "ViolationName": "LTO reference - Unsafe towing",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Unsafe towing of a vehicle. Driver fine only. Source: supplied PDF Part 6 item 34, p12; LTO LETAS 1j34, PDF p7 (printed 212).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0040",
+      "ViolationName": "LTO reference - Obstruction of traffic while loading, unloading or driving",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Obstructing free passage while boarding/alighting passengers, loading/unloading freight or otherwise driving so as to impede another vehicle. Driver fine only. Source: supplied PDF Part 6 item 35, p12; LTO LETAS 1j35, PDF p7 (printed 212).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0041",
+      "ViolationName": "LTO reference - Motorcycle carrying excess passengers or improper cargo",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Private motorcycle carrying passengers beyond the back rider, or cargo outside saddle bags and luggage carriers. The reviewed row lists the private-driver amount only. Driver fine only. Source: supplied PDF Part 6 item 36, p12; LTO LETAS 1j36, PDF p7 (printed 212).",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0042",
+      "ViolationName": "LTO reference - Reckless driving - first offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The application does not adjudicate ancillary penalties. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "2000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0043",
+      "ViolationName": "LTO reference - Reckless driving - second offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists a three-month license suspension. The application does not adjudicate ancillary penalties. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "3000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0044",
+      "ViolationName": "LTO reference - Reckless driving - third offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists a six-month license suspension. The application does not adjudicate ancillary penalties. Third offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "10000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0045",
+      "ViolationName": "LTO reference - Reckless driving - fourth/subsequent offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists revocation. The application does not adjudicate ancillary penalties. Fourth/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "10000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0046",
+      "ViolationName": "LTO reference - Driver not wearing a seatbelt - first offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0047",
+      "ViolationName": "LTO reference - Driver not wearing a seatbelt - second offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "2000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0048",
+      "ViolationName": "LTO reference - Driver not wearing a seatbelt - third/subsequent offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. Third/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+      "Category": "Driving Behavior",
+      "FineAmount": "5000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0049",
+      "ViolationName": "LTO reference - Motorcycle helmet duty - first offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+      "Category": "Driving Behavior",
+      "FineAmount": "1500.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0050",
+      "ViolationName": "LTO reference - Motorcycle helmet duty - second offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+      "Category": "Driving Behavior",
+      "FineAmount": "3000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0051",
+      "ViolationName": "LTO reference - Motorcycle helmet duty - third offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Third offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+      "Category": "Driving Behavior",
+      "FineAmount": "5000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0052",
+      "ViolationName": "LTO reference - Motorcycle helmet duty - fourth/subsequent offense",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Fourth/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+      "Category": "Driving Behavior",
+      "FineAmount": "10000.00"
+    }
+  ],
+  "application_execution": {
+    "approved_date": "2026-12-02",
+    "owner_statement": "Approve application expansion import",
+    "executed": true,
+    "inserted": 47,
+    "rerun_inserted": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "review_version": "P3.5-A-v1",
+  "approved_date": "2026-12-01",
+  "owner_statement": "I reviewed the records and I approve.",
+  "scope": "Five exact records approved for P3.5-B script preparation and scratch verification. Application database execution requires separate approval.",
+  "dataset_sha256": "B6C933AA3EF9728036AEB7194152812E6A16A233CF397B6361A2EA99ED555BED",
+  "records": [
+    {
+      "ViolationCode": "MTMO-REF-0001",
+      "ViolationName": "LTO reference - Driving without a valid license",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driving without a valid or appropriate license, including expired, revoked, suspended or fake credentials, wrong restriction/class, tourist foreign-license use beyond 90 days, or an unaccompanied student driver. Driver amount only. LTO also lists one-year disqualification; the app does not administer it. Source: compiled PDF Part 1 A, p1; official LTMS driving A.",
+      "Category": "Licensing and Permits",
+      "FineAmount": "3000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0002",
+      "ViolationName": "LTO reference - PUV passenger seatbelt/signage duty (driver)",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. PUV driver failure to require passenger seatbelt use or provide the specified front-seat seatbelt signage. PHP 3,000 is the driver portion only; the source separately makes the operator liable. Do not combine both liabilities in this driver charge. Source: compiled PDF Part 1 G.2, p2; official LTMS driving G.2.",
+      "Category": "Driving Behavior",
+      "FineAmount": "3000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0003",
+      "ViolationName": "LTO reference - Failure to carry license or registration documents",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to carry the required driver license, certificate of registration or official receipt while driving. Do not treat a recognized electronic credential as missing solely because no physical card is shown. One reference definition; no automatic charge per missing document. Source: compiled PDF Part 1 I, p2; official LTMS driving I.",
+      "Category": "Licensing and Permits",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0004",
+      "ViolationName": "LTO reference - Load extending beyond vehicle width without permit",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver operates a motor vehicle with any part of its load extending beyond its projected width without a special permit. Fixed driver reference fine; no automatic dimension or permit determination. Source: compiled PDF Part 3 A, p4; official LTMS dimension/load A.",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    },
+    {
+      "ViolationCode": "MTMO-REF-0005",
+      "ViolationName": "LTO reference - Passenger bus/truck cargo above 160 kg (driver)",
+      "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Operating a passenger bus/truck with cargo exceeding 160 kilograms as described in the source. PHP 1,000 is represented for the driver only; no additional conductor amount is added. Do not reinterpret this as 160 kg above registered payload. Source: compiled PDF Part 3 C, p4; official LTMS dimension/load C.",
+      "Category": "Parking and Road Use",
+      "FineAmount": "1000.00"
+    }
+  ],
+  "application_execution": {
+    "approved_date": "2026-12-02",
+    "owner_statement": "I approve",
+    "approval_context": "Separate request to execute the five-record import against ManilaTMO",
+    "executed": true,
+    "verification": "deployment-verification.json"
+  }
+}

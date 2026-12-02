@@ -1,0 +1,1434 @@
+{
+  "metadata": {
+    "version": "P3.5-expansion-v1",
+    "date": "2026-12-02",
+    "status": "IMPORTED_AND_VERIFIED",
+    "new_records": 47,
+    "existing_reference_records": 5,
+    "expected_active_references": 52,
+    "page_size": 50,
+    "expected_page_counts": [
+      50,
+      2
+    ],
+    "candidate_subjects_resolved": 39,
+    "remaining_held_candidates": 19,
+    "remaining_excluded_candidates": 34,
+    "owner_tier_choice": "Allow verified offense-tier variants (recommended)",
+    "dataset_sha256": "6F6A3BA76173665788571C7ADC8E7EBA1E918C680468448AA7BAB7E4A81020B9",
+    "full_pdf_retrieved": false,
+    "original_source_pdf_sha256": "B59D70724446F3C248D7C34227070FDC1B62F797B0A0897355BDA8A049ADA339"
+  },
+  "proposals": [
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0006",
+        "ViolationName": "LTO reference - Illegal parking in specified prohibited locations",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Parking in a prohibited location listed by LETAS item 1j1, including intersections, driveways, hydrants, double parking or posted prohibitions. Driver fine only. Source: supplied PDF Part 6 item 1, p11; LTO LETAS 1j1, PDF p3 (printed 208).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C062",
+      "source_id": "SRC-P6-1",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "1",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j1",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 9
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0007",
+        "ViolationName": "LTO reference - Disregarding traffic signs",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Disregarding an applicable traffic sign. Driver fine only. Source: supplied PDF Part 6 item 2, p11; LTO LETAS 1j2, PDF p3 (printed 208).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C063",
+      "source_id": "SRC-P6-2",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "2",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j2",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 10
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0008",
+        "ViolationName": "LTO reference - Passengers on vehicle top or cover",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Allowing passengers on the top or cover of a vehicle, subject to the source exception for a truck helper. Driver fine only. Source: supplied PDF Part 6 item 3, p11; LTO LETAS 1j3, PDF p3 (printed 208).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C064",
+      "source_id": "SRC-P6-3",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "3",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j3",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 11
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0009",
+        "ViolationName": "LTO reference - Failure to cover truck cargo",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to provide the required canvas cover for truck cargo or freight requiring such a cover. Driver fine only. Source: supplied PDF Part 6 item 4, p11; LTO LETAS 1j4, PDF p3 (printed 208).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C065",
+      "source_id": "SRC-P6-4",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "4",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j4",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 12
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0010",
+        "ViolationName": "LTO reference - Passengers on running board, step-board or mudguard",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Permitting a passenger to ride on a running board, step-board or mudguard while the vehicle is moving. Driver fine only. Source: supplied PDF Part 6 item 5, p11; LTO LETAS 1j5, PDF p3 (printed 208).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C066",
+      "source_id": "SRC-P6-5",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "5",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j5",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 13
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0011",
+        "ViolationName": "LTO reference - Failure to dim headlights for an approaching vehicle",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to dim headlights when approaching another vehicle. Driver fine only. Source: supplied PDF Part 6 item 6, p11; LTO LETAS 1j6, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C067",
+      "source_id": "SRC-P6-6",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "6",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j6",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 14
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0012",
+        "ViolationName": "LTO reference - Driving in a prohibited area",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driving in a place not intended for traffic or into a place where parking is prohibited. Driver fine only. Source: supplied PDF Part 6 item 7, p11; LTO LETAS 1j7, PDF p4 (printed 209).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C068",
+      "source_id": "SRC-P6-7",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "7",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j7",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 15
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0013",
+        "ViolationName": "LTO reference - Hitching to a motor vehicle",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Hitching, or permitting a person, bicycle, motorcycle, tricycle or roller skater to hitch to a motor vehicle. Driver fine only. Source: supplied PDF Part 6 item 8, p11; LTO LETAS 1j8, PDF p4 (printed 209).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C069",
+      "source_id": "SRC-P6-8",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "8",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j8",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 16
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0014",
+        "ViolationName": "LTO reference - Driving against traffic",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass to the right when meeting persons or vehicles approaching from the opposite direction. Driver fine only. Source: supplied PDF Part 6 item 9, p11; LTO LETAS 1j9, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C070",
+      "source_id": "SRC-P6-9",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "9",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j9",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 17
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0015",
+        "ViolationName": "LTO reference - Improper left turn between highways",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to follow the prescribed intersection path when turning left from one highway into another, as described in LETAS item 1j10. Driver fine only. Source: supplied PDF Part 6 item 10, p11; LTO LETAS 1j10, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C071",
+      "source_id": "SRC-P6-10",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "10",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j10",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 18
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0016",
+        "ViolationName": "LTO reference - Illegal overtaking on the wrong side",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass to the left when overtaking traffic travelling in the same direction, subject to the stated multi-lane exception. Driver fine only. Source: supplied PDF Part 6 item 11, p11; LTO LETAS 1j11, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C072",
+      "source_id": "SRC-P6-11",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "11",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j11",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 19
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0017",
+        "ViolationName": "LTO reference - Overtaking at an unsafe distance",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to pass at a safe distance to the left when overtaking another motor vehicle. Driver fine only. Source: supplied PDF Part 6 item 12, p11; LTO LETAS 1j12, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C073",
+      "source_id": "SRC-P6-12",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "12",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j12",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 20
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0018",
+        "ViolationName": "LTO reference - Cutting in before clearing an overtaken vehicle",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Returning to the right side after overtaking before safely clearing the overtaken vehicle. Driver fine only. Source: supplied PDF Part 6 item 13, p11; LTO LETAS 1j13, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C074",
+      "source_id": "SRC-P6-13",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "13",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j13",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 21
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0019",
+        "ViolationName": "LTO reference - Failure to give way to an overtaking vehicle",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to give way to a vehicle approaching from behind to overtake after a suitable audible signal. Driver fine only. Source: supplied PDF Part 6 item 14, p11; LTO LETAS 1j14, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C075",
+      "source_id": "SRC-P6-14",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "14",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j14",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 22
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0020",
+        "ViolationName": "LTO reference - Increasing speed while being overtaken",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Increasing speed before an overtaking vehicle has completely passed. Driver fine only. Source: supplied PDF Part 6 item 15, p11; LTO LETAS 1j15, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C076",
+      "source_id": "SRC-P6-15",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "15",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j15",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 23
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0021",
+        "ViolationName": "LTO reference - Overtaking without a clear view of oncoming traffic",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Crossing left of the highway center line to overtake without a clear view and sufficient distance free of oncoming traffic. Driver fine only. Source: supplied PDF Part 6 item 16, p11; LTO LETAS 1j16, PDF p4 (printed 209).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C077",
+      "source_id": "SRC-P6-16",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "16",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j16",
+        "pdf_page": 4,
+        "printed_page": 209,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=4",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 24
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0022",
+        "ViolationName": "LTO reference - Overtaking at the crest of a grade",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking another vehicle while approaching the crest of a grade. Driver fine only. Source: supplied PDF Part 6 item 17, p11; LTO LETAS 1j17, PDF p5 (printed 210).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C078",
+      "source_id": "SRC-P6-17",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "17",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j17",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 25
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0023",
+        "ViolationName": "LTO reference - Overtaking on a curve with an obstructed view",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking on a highway curve where the view ahead is obstructed within the distance specified in LETAS item 1j18. Driver fine only. Source: supplied PDF Part 6 item 18, p11; LTO LETAS 1j18, PDF p5 (printed 210).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C079",
+      "source_id": "SRC-P6-18",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "18",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j18",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 26
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0024",
+        "ViolationName": "LTO reference - Overtaking at a railway grade crossing",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking another vehicle at a railway grade crossing. Driver fine only. Source: supplied PDF Part 6 item 19, p11; LTO LETAS 1j19, PDF p5 (printed 210).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C080",
+      "source_id": "SRC-P6-19",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "19",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j19",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 27
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0025",
+        "ViolationName": "LTO reference - Overtaking at a highway intersection",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking at a highway intersection, subject to the stated multi-lane exception. Driver fine only. Source: supplied PDF Part 6 item 20, p11; LTO LETAS 1j20, PDF p5 (printed 210).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C081",
+      "source_id": "SRC-P6-20",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "20",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j20",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 28
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0026",
+        "ViolationName": "LTO reference - Overtaking between road-work warning signs",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking or attempting to overtake between warning or caution signs indicating road workers. Driver fine only. Source: supplied PDF Part 6 item 21, p11; LTO LETAS 1j21, PDF p5 (printed 210).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C082",
+      "source_id": "SRC-P6-21",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "21",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j21",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 29
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0027",
+        "ViolationName": "LTO reference - Overtaking in a no-passing zone",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Overtaking or attempting to overtake in a designated no-passing or no-overtaking zone. Driver fine only. Source: supplied PDF Part 6 item 22, p11; LTO LETAS 1j22, PDF p5 (printed 210).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C083",
+      "source_id": "SRC-P6-22",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "22",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j22",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 30
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0028",
+        "ViolationName": "LTO reference - Failure to yield to a vehicle on the right",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure of the vehicle on the left to yield to the vehicle on the right when entering an intersection at approximately the same time. Driver fine only. Source: supplied PDF Part 6 item 23, p11; LTO LETAS 1j23, PDF p5 (printed 210).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C084",
+      "source_id": "SRC-P6-23",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "23",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j23",
+        "pdf_page": 5,
+        "printed_page": 210,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=5",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 31
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0029",
+        "ViolationName": "LTO reference - Failure to yield to a vehicle already in an intersection",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a vehicle already in an intersection or properly signaling a left turn across the approaching vehicle path. Driver fine only. Source: supplied PDF Part 6 item 24, p11; LTO LETAS 1j24, PDF p6 (printed 211).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C085",
+      "source_id": "SRC-P6-24",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "24",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j24",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 32
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0030",
+        "ViolationName": "LTO reference - Failure to yield to a pedestrian in a crosswalk",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a pedestrian in a crosswalk in a business or residential district, subject to the stated officer/signal-controlled intersection exception. Driver fine only. Source: supplied PDF Part 6 item 25, p11; LTO LETAS 1j25, PDF p6 (printed 211).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C086",
+      "source_id": "SRC-P6-25",
+      "source_pdf_page": 11,
+      "source_part": 6,
+      "source_item": "25",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j25",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 33
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0031",
+        "ViolationName": "LTO reference - Failure to stop before a through highway or railway crossing",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to stop fully before traversing a through highway or railroad crossing as specified in LETAS item 1j26. Driver fine only. Source: supplied PDF Part 6 item 26, p12; LTO LETAS 1j26, PDF p6 (printed 211).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C087",
+      "source_id": "SRC-P6-26",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "26",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j26",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 34
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0032",
+        "ViolationName": "LTO reference - Failure to yield when entering from a private road",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to approaching highway traffic when entering from a private road or drive. Driver fine only. Source: supplied PDF Part 6 item 27, p12; LTO LETAS 1j27, PDF p6 (printed 211).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C088",
+      "source_id": "SRC-P6-27",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "27",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j27",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 35
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0033",
+        "ViolationName": "LTO reference - Failure to yield to an emergency vehicle",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to a police, fire or ambulance vehicle on official business sounding an audible approach signal. Driver fine only. Source: supplied PDF Part 6 item 28, p12; LTO LETAS 1j28, PDF p6 (printed 211).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C089",
+      "source_id": "SRC-P6-28",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "28",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j28",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 36
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0034",
+        "ViolationName": "LTO reference - Failure to yield at a through highway or stop intersection",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to yield to traffic approaching from either direction when entering a through highway or stop intersection. Driver fine only. Source: supplied PDF Part 6 item 29, p12; LTO LETAS 1j29, PDF p6 (printed 211).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C090",
+      "source_id": "SRC-P6-29",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "29",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j29",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 37
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0035",
+        "ViolationName": "LTO reference - Failure to give a proper signal",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to give the appropriate signal before starting, stopping or turning from a direct line. Driver fine only. Source: supplied PDF Part 6 item 30, p12; LTO LETAS 1j30, PDF p6 (printed 211).",
+        "Category": "Traffic Signs and Signals",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C091",
+      "source_id": "SRC-P6-30",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "30",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j30",
+        "pdf_page": 6,
+        "printed_page": 211,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=6",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 38
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0036",
+        "ViolationName": "LTO reference - Improper right-turn approach or path",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to approach a right turn in the rightmost traffic lane or keep close to the right curb or road edge during the turn. Driver fine only. Source: supplied PDF Part 6 item 31, p12; LTO LETAS 1j31, PDF p7 (printed 212).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C092",
+      "source_id": "SRC-P6-31",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "31",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j31",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 39
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0037",
+        "ViolationName": "LTO reference - Improper left-turn approach or path",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Failure to use the prescribed approach lane and intersection path for a left turn, subject to the source exceptions for laned or one-way highways. Driver fine only. Source: supplied PDF Part 6 item 32, p12; LTO LETAS 1j32, PDF p7 (printed 212).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C093",
+      "source_id": "SRC-P6-32",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "32",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j32",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 40
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0038",
+        "ViolationName": "LTO reference - Unattended vehicle with running engine or unsecured handbrake",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Leaving a vehicle unattended on a highway without stopping its motor and effectively setting its handbrake. Driver fine only. Source: supplied PDF Part 6 item 33, p12; LTO LETAS 1j33, PDF p7 (printed 212).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C094",
+      "source_id": "SRC-P6-33",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "33",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j33",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 41
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0039",
+        "ViolationName": "LTO reference - Unsafe towing",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Unsafe towing of a vehicle. Driver fine only. Source: supplied PDF Part 6 item 34, p12; LTO LETAS 1j34, PDF p7 (printed 212).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C095",
+      "source_id": "SRC-P6-34",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "34",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j34",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 42
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0040",
+        "ViolationName": "LTO reference - Obstruction of traffic while loading, unloading or driving",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Obstructing free passage while boarding/alighting passengers, loading/unloading freight or otherwise driving so as to impede another vehicle. Driver fine only. Source: supplied PDF Part 6 item 35, p12; LTO LETAS 1j35, PDF p7 (printed 212).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C096",
+      "source_id": "SRC-P6-35",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "35",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j35",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 43
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0041",
+        "ViolationName": "LTO reference - Motorcycle carrying excess passengers or improper cargo",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Private motorcycle carrying passengers beyond the back rider, or cargo outside saddle bags and luggage carriers. The reviewed row lists the private-driver amount only. Driver fine only. Source: supplied PDF Part 6 item 36, p12; LTO LETAS 1j36, PDF p7 (printed 212).",
+        "Category": "Parking and Road Use",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C097",
+      "source_id": "SRC-P6-36",
+      "source_pdf_page": 12,
+      "source_part": 6,
+      "source_item": "36",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-MISSING",
+      "review_status": "IMPORTED",
+      "offense_tier": null,
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1j36",
+        "pdf_page": 7,
+        "printed_page": 212,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=7",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Source row now supplies an individual amount and liable-party column.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 44
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0042",
+        "ViolationName": "LTO reference - Reckless driving - first offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The application does not adjudicate ancillary penalties. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "2000.00"
+      },
+      "candidate_id": "C005",
+      "source_id": "SRC-P1-E",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "E",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "First offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1e",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 45
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0043",
+        "ViolationName": "LTO reference - Reckless driving - second offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists a three-month license suspension. The application does not adjudicate ancillary penalties. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "3000.00"
+      },
+      "candidate_id": "C005",
+      "source_id": "SRC-P1-E",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "E",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Second offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1e",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 46
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0044",
+        "ViolationName": "LTO reference - Reckless driving - third offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists a six-month license suspension. The application does not adjudicate ancillary penalties. Third offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "10000.00"
+      },
+      "candidate_id": "C005",
+      "source_id": "SRC-P1-E",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "E",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Third offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1e",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 47
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0045",
+        "ViolationName": "LTO reference - Reckless driving - fourth/subsequent offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Reckless driving conduct under the national reference schedule. The source also lists revocation. The application does not adjudicate ancillary penalties. Fourth/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item E, p2; LTO LETAS 1e, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "10000.00"
+      },
+      "candidate_id": "C005",
+      "source_id": "SRC-P1-E",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "E",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Fourth/subsequent offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1e",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 48
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0046",
+        "ViolationName": "LTO reference - Driver not wearing a seatbelt - first offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1000.00"
+      },
+      "candidate_id": "C007",
+      "source_id": "SRC-P1-G.1",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "G.1",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "First offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1g1",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 49
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0047",
+        "ViolationName": "LTO reference - Driver not wearing a seatbelt - second offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "2000.00"
+      },
+      "candidate_id": "C007",
+      "source_id": "SRC-P1-G.1",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "G.1",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Second offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1g1",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 50
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0048",
+        "ViolationName": "LTO reference - Driver not wearing a seatbelt - third/subsequent offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Driver fails to wear a required seatbelt in a covered vehicle. Motorcycles, tricycles and child-restraint offenses are outside this definition. Ancillary suspension is not administered here. Third/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item G.1, p2; LTO LETAS 1g1, PDF p2 (printed 207).",
+        "Category": "Driving Behavior",
+        "FineAmount": "5000.00"
+      },
+      "candidate_id": "C007",
+      "source_id": "SRC-P1-G.1",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "G.1",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Third/subsequent offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1g1",
+        "pdf_page": 2,
+        "printed_page": 207,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=2",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 51
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0049",
+        "ViolationName": "LTO reference - Motorcycle helmet duty - first offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. First offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+        "Category": "Driving Behavior",
+        "FineAmount": "1500.00"
+      },
+      "candidate_id": "C009",
+      "source_id": "SRC-P1-H",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "H",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "First offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1h",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 52
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0050",
+        "ViolationName": "LTO reference - Motorcycle helmet duty - second offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Second offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+        "Category": "Driving Behavior",
+        "FineAmount": "3000.00"
+      },
+      "candidate_id": "C009",
+      "source_id": "SRC-P1-H",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "H",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Second offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1h",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 53
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0051",
+        "ViolationName": "LTO reference - Motorcycle helmet duty - third offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Third offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+        "Category": "Driving Behavior",
+        "FineAmount": "5000.00"
+      },
+      "candidate_id": "C009",
+      "source_id": "SRC-P1-H",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "H",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Third offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1h",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 54
+    },
+    {
+      "record": {
+        "ViolationCode": "MTMO-REF-0052",
+        "ViolationName": "LTO reference - Motorcycle helmet duty - fourth/subsequent offense",
+        "ViolationDescription": "National LTO reference for coursework; not a Manila ordinance rate. Motorcycle rider or back rider fails to wear a standard protective helmet. Tricycle drivers are exempt. Seller and sticker-only offenses are outside this definition. Ancillary penalties are not administered here. Fourth/subsequent offense only; select the established offense tier manually. Source: supplied PDF Part 1 item H, p2; LTO LETAS 1h, PDF p3 (printed 208).",
+        "Category": "Driving Behavior",
+        "FineAmount": "10000.00"
+      },
+      "candidate_id": "C009",
+      "source_id": "SRC-P1-H",
+      "source_pdf_page": 2,
+      "source_part": 1,
+      "source_item": "H",
+      "prior_review_status": "HOLD",
+      "prior_hold_reason": "H-SCHEDULE",
+      "review_status": "IMPORTED",
+      "offense_tier": "Fourth/subsequent offense",
+      "official_evidence": {
+        "source_id": "LTO-LETAS-2024-INDEXED",
+        "item": "1h",
+        "pdf_page": 3,
+        "printed_page": 208,
+        "url": "https://lto.gov.ph/wp-content/uploads/2023/09/2-CC2024-FINES.pdf#page=3",
+        "amount_basis": "Individually listed driver fine in official indexed row; not inherited from catch-all",
+        "retrieval_limit": "Full PDF retrieval remains HTTP 403; indexed official page text reviewed"
+      },
+      "resolution": "Owner permits explicit offense-tier variants; fixed administrative schedule amount corroborated against LTMS.",
+      "regulatory_currentness": "Published national coursework reference; not certified current law or Manila rate",
+      "deployed_violation_id": 55
+    }
+  ]
+}
