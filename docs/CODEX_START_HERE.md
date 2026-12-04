@@ -1,5 +1,33 @@
 # Codex handoff — Manila-TMO Driver Violations Management System
 
+## Current handoff — 4 December 2026
+
+Read PROJECT_STATUS and P4_A/P4_B/P4_C_VERIFICATION before acting. P4-C implementation
+is implemented and owner-reviewed. The owner confirmed photo attachment, and a
+fresh read-only check verified saved ticket VIOLATION-0022 with two charges totaling
+PHP 3,500.00 and its readable finalized JPEG. Latest owner TicketEditForm
+Designer/resource changes are preserved. Actual IDE close/reopen actions were not
+independently observed; after any future Designer save, rerun
+Test-ImplementedModules.ps1 -IncludeReadOnlySql.
+
+Post-owner-review full rebuilding gate passed **25/25**, no timeouts, **24 existing
+warnings/zero errors** at `tmp/regression-20261204-140447-6b208b40/`. No code fixes
+were required; all current owner Designer/resource edits are preserved.
+
+The owner separately approved P4_C_COMMIT_TEST_PLAN; it ran once with **7/7 passes**.
+Exact 23 new isolated rows and four photos are retained; original database rows are
+preserved. This execution approval and previous A/B approvals are consumed. Do not
+repeat fixture-producing execution without a new instruction. No unrelated
+SQL mutation, old-data cleanup or schema changes are authorized. See P4_VERIFICATION
+for remaining acceptance and P4_COMBINED_REVIEW for the combined change summary.
+
+The owner now authorized one combined commit/push of all P4 subphases and owner
+form/resource edits on the new checkpoint branch **P4**. That instruction supersedes
+the earlier deferred-commit and same-branch restrictions. Keep SQL data, photos,
+credentials and ignored test evidence out of Git. Stop at P4; P5 is not authorized.
+No merge to main is requested. Historical workflow advice below does not override
+this current scope.
+
 ## Files to provide Codex
 
 1. `docs/System_Planning_Analysis.md` — implementation contract (approved design; see [CS]/[AG]/[DES]/[DEF] tags).

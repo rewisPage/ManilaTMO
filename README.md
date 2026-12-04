@@ -1,9 +1,19 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **Phase P2 and P3-A Driver Management complete:
-automated verification passed and owner form review was confirmed on 24 November.
-P3-B Vehicle Registration is published. P3-C Violations Catalog is implemented;
-owner Designer/runtime review is pending.**
+Event-Driven Programming coursework. **P0-P3.5 are implemented and published.
+P4-A ticket-recording backend is implemented and verified, including separately
+approved isolated commit/concurrency tests. The P4-B Ticket Entry interface is
+implemented and owner-reviewed; its separately approved durable UI save tests
+passed 6/6. [Verification](docs/P4_B_VERIFICATION.md) records results and limits.
+P4-C optional photograph support is implemented: [verification](docs/P4_C_VERIFICATION.md)
+records the regression gate and authorized rollback tests. The owner reviewed the
+updated Ticket Edit Form and confirmed photo attachment; read-only verification
+confirmed the resulting ticket, two saved charges and its finalized JPEG. The separately approved
+[durable photo test package](docs/P4_C_COMMIT_TEST_PLAN.md) ran once: **7/7 passed**.
+[Combined P4 acceptance](docs/P4_VERIFICATION.md) is complete for the owner-authorized
+checkpoint **P4**, containing all three subphases and preserved owner form edits.**
+See [current status](docs/PROJECT_STATUS.md), [P4-A verification](docs/P4_A_VERIFICATION.md)
+and [the isolated test execution record](docs/P4_A_COMMIT_TEST_PLAN.md).
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -11,6 +21,24 @@ The professor's [case study](docs/Case_Study_7.pdf) defines the course requireme
 [requirements traceability](docs/P0_REQUIREMENTS.md) and [actual verification results](docs/P0_VERIFICATION.md).
 
 ## What runs now
+
+Ticket Entry has five tabs: Ticket & persons, Place & time, Charges, Photo (optional),
+and Review & Save. Choose one JPEG/PNG up to **5 MiB (5,242,880 bytes)**, 25 million
+pixels and 10,000 pixels per dimension. Choose/Replace and Remove affect the unsaved
+draft; Cancel or an invalid replacement retains the previous selection. Saving
+without a photo remains supported. Validated bytes are captured immediately, so
+moving the original later does not change the reviewed image.
+
+The managed photo root is `%LOCALAPPDATA%\ManilaTMO\TicketPhotos`; SQL stores only a
+generated relative filename. A ticket can be successfully saved while its photo
+finalization is pending: use **Check photo** on the Photo tab, not another Save.
+After restart, reconstruct the original ticket details and use **Check saved ticket**
+to reconcile it. Missing/corrupt media does not invalidate the stored ticket.
+Uncertain files are retained for recovery; there is no automatic orphan purge.
+
+Photos are local to the Windows profile. SQL backup does not include them: back up
+the photo folder separately (including `.staging`/`.pending` if present). There is
+no automatic synchronization, backup, photo history or saved-ticket photo editing.
 
 A C# .NET 8 Windows Forms window checks the local SQL Server connection at startup.
 Success opens the personnel Login form; failure offers **Retry** and **Exit**. Retry reloads the
@@ -20,7 +48,8 @@ clicks are disabled, and closing cancels an active check.
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
 Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
-Agency Personnel, My Profile, Drivers, Vehicles and Violations are available from Main. Other module
+Agency Personnel, My Profile, Drivers, Vehicles, Violations, Traffic Enforcers and
+Driver Violations (new ticket entry) are available from Main. Other module
 navigation is disabled until its phase is approved.
 
 The read-only directory searches actual personnel by exact Personnel ID Number or
@@ -34,7 +63,7 @@ both windows. Failed or interrupted saves require reloading to check stored valu
 The application uses the local SQL Server **ManilaTMO** database. Profile saves
 update allowed fields and UpdatedAt; account identity/passwords and other personnel
 cannot be edited. There is no staff registration or account administration.
-Enforcer CRUD, ticket entry, reports, dashboard and Activity Log are not implemented. See
+Reports, dashboard and Activity Log are not implemented. See
 [P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
 
 Drivers supports registration, view/edit and confirmed deactivation. Search by

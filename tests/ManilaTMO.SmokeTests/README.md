@@ -1,5 +1,84 @@
 # P0 smoke checks
 
+## Current P4-C photo checks
+
+The rebuilding regression gate now has **25 entries** with read-only SQL enabled,
+including all previous module checks and `--photos` / `--photos-ui`. It never runs
+SQL mutation suites. The owner has authorized the combined P4 checkpoint commit/push.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --photos
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --photos-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --photos-sql --allow-scratch-writes
+```
+
+The last command requires the approved P4-C rollback fixture contract. It changes
+only new fictional rows in ManilaTMO_P1A_Verification, always rolls back and checks
+full application/scratch fingerprints. File/UI modes generate isolated files only
+under unique `tmp/p4-c/<run-id>` directories. Fault fixtures are retained, including
+uncertain staging files and a test junction; do not recursively clean test roots.
+New-process photo loading is read-only. The owner reviewed the updated form and
+successfully attached a photo; its stored ticket/media were verified read-only.
+Actual Visual Studio close/reopen actions were not independently observed. Rerun
+the full gate after any future Designer save.
+
+Current results: 15/15 file/service, 3/3 UI, 6/6 rollback SQL, full gate 25/25,
+24 existing warnings/zero errors. See [P4-C evidence](../../docs/P4_C_VERIFICATION.md).
+Prior ticket suites remain 33/33 rollback backend and 6/6 rollback UI on this tree.
+
+`tools/Test-TicketPhotoCommit.ps1` without switches only describes the prepared
+package. Its `-ExecuteApproved` switch requires **separate approval** of
+[P4_C_COMMIT_TEST_PLAN](../../docs/P4_C_COMMIT_TEST_PLAN.md): five durable cases in
+the retained isolated database, 23 new rows, four stored photographs and two source
+images, all retained. The owner approved one execution on 4 December 2026:
+**7/7 passed**, with all original rows preserved and no pending/staging files.
+This approval is consumed; do not automatically repeat the durable suite.
+
+## P4-A ticket backend checks
+
+After building, run from the repository root:
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets-readonly-sql
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets-sql --allow-scratch-writes
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql
+```
+
+The current suites have 16 offline groups, six read-only application groups and
+33 rollback-only scratch groups. The last requires approval of the documented
+scratch contract; it verifies DB_NAME, changes only newly inserted fictional
+fixtures in ManilaTMO_P1A_Verification and always rolls back. Existing application
+data remains read-only, with all-ten-table fingerprints before/after. Scratch
+identity allocations may advance; nothing is reseeded. The internal repository
+reports StagedForVerification rather than falsely reporting a committed save.
+
+The P4-A checkpoint's 21-entry runner included ticket offline/read-only checks but never
+mutation suites. Exact evidence and limitations: [P4-A verification](../../docs/P4_A_VERIFICATION.md).
+No ticket UI or actual Visual Studio check is part of P4-A.
+
+Production commit/concurrency tests require **separate approval** of
+[the isolated execution plan](../../docs/P4_A_COMMIT_TEST_PLAN.md). Preparation only:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-TicketCommit.ps1
+```
+
+Default preparation does not connect to SQL. The ExecuteApproved switch creates
+the fixed, previously absent ManilaTMO_P4A_CommitVerification database and runs
+the separately gated isolated suite. It retains that database and test fixtures;
+no deletion/reset is performed. Do not run the execution switch without approval.
+
+The owner approved this execution on 3 December: all **11/11 isolated checks passed**.
+Initial setup failed on the shared verifier's target allowlist; the isolated-only
+adapter was corrected and setup resumed after verifying zero user objects. The
+ResumeEmptyApproved recovery switch refuses any populated/partially installed
+target. The now-populated test database is retained; do not rerun setup or delete
+its fixtures. See the verification record before any further isolated execution.
+
+## Original P0 runner
+
 This small console executable verifies P0 behavior without a separate test-framework package. It is **not** a `dotnet test` project. From the repository root:
 
 ```powershell
@@ -29,7 +108,7 @@ dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --auth
 dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --auth-sql --allow-scratch-writes
 ```
 
-`--auth` runs 24 offline groups: actual P1-B provisioning hash compatibility,
+`--auth` runs 25 offline groups: actual P1-B provisioning hash compatibility,
 malformed hashes, input limits, eligibility, session/logout/relogin, overlapping
 attempts, cancellation, operational failures, and credential privacy. The P1-B
 hasher is source-linked into this test assembly only; provisioning code is unchanged.
@@ -298,3 +377,34 @@ navigation across 50 + 2 rows. `--catalog-expansion-deployed-sql` verifies all 5
 active application references, the three inactive demos and their historical links,
 actual list/editor bindings and data preservation. Neither deployed mode saves or
 deactivates records. Screenshots of both pages are saved in each test evidence folder.
+## P4-B Ticket Entry checks
+
+The regression runner includes `--tickets-ui` and, with `-IncludeReadOnlySql`,
+`--tickets-ui-readonly-sql`. UI checks run in an STA message loop and exercise
+actual controls, explicit grid cell bindings, paging, review, save guards,
+reconciliation, stale async results, owned-window reuse and logout. Screenshots
+at normal/minimum sizes are saved under `tmp/p4-b/<run-id>/`; they do not prove
+a successful Visual Studio Designer save/reopen.
+
+```powershell
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets-ui
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets-ui-readonly-sql
+dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --tickets-ui-sql --allow-scratch-writes
+```
+
+The last command is the approved P4-B rollback-only contract: unique fictional
+fixtures inside an outer transaction in `ManilaTMO_P1A_Verification`, no durable
+ticket, original row fingerprints checked, unconditional rollback. It checks
+changed catalog fines, a two-charge UI submission and duplicate-number handling.
+StagedForVerification must never be displayed as a confirmed saved ticket.
+
+The separate `--tickets-ui-commit-sql --allow-isolated-writes` package was approved
+and executed once: **6/6 passed**. See
+[the bounded contract and results](../../docs/P4_B_COMMIT_TEST_PLAN.md). Its guarded wrapper is
+`tools/Test-TicketUiCommit.ps1 -ExecuteApproved`; neither durable nor rollback
+mutation modes run inside the general regression gate. Retain existing isolated
+fixtures; never rerun database creation/reset or delete them as cleanup. Do not
+automatically repeat this fixture-creating package under the consumed approval.
+
+See [P4-B verification](../../docs/P4_B_VERIFICATION.md) for actual commands,
+results, corrected failures and the owner's reported successful form review.

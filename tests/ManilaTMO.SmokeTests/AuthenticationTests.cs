@@ -39,6 +39,16 @@ internal static class AuthenticationTests
 
     private static async Task OfflineAsync(Suite suite)
     {
+        await suite.Check("Ticket commit admission respects cancellation, logout and same-account relogin", () =>
+        {
+            var session = PersonnelTests.Session(); var identity = session.Current!;
+            Require(session.TryAuthorizeTicketCommit(identity, default));
+            using var cancel = new CancellationTokenSource(); cancel.Cancel();
+            Require(!session.TryAuthorizeTicketCommit(identity, cancel.Token));
+            session.Clear(); Require(!session.TryAuthorizeTicketCommit(identity, default));
+            PersonnelTests.Establish(session, identity.PersonnelID, identity.UserAccountID);
+            Require(!session.TryAuthorizeTicketCommit(identity, default) && session.TryAuthorizeTicketCommit(session.Current!, default));
+        });
         char[] secret = NewSecret();
         char[] wrong = NewSecret();
         var verifier = new Pbkdf2PasswordVerifier();

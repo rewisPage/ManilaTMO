@@ -1,8 +1,143 @@
 # Manila-TMO project status
 
-Last updated: **2 December 2026 (Asia/Manila)**.
+Last updated: **4 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **4 December: owner P4 review accepted; checkpoint branch `P4` authorized.**
+  Owner reviewed the updated Ticket Edit Form and successfully attached a photo.
+  A fresh read-only application connection confirmed ticket **VIOLATION-0022**
+  (ID 3), saved at **2026-12-04 14:00:46**, with two charges totaling **PHP 3,500.00**.
+  Its generated JPEG exists, decodes fully (1200 x 675, 53,637 bytes), and has no
+  pending marker. Application now contains three tickets/six charges/one photo
+  reference. This is the owner's save, not a test mutation.
+  Owner explicitly authorized updating documentation, committing all P4 work and
+  pushing a new checkpoint named **P4**. This supersedes the historical no-commit/
+  no-new-branch restrictions below. P4-A/B/C and owner form/resource changes are
+  included together. P5 and a main-branch merge are not part of this checkpoint.
+  Post-owner-review rebuilding gate **25/25**, **24 existing warnings/zero errors**,
+  no timeouts; current Ticket UI 12/12 and Photo UI 3/3. No code fixes needed.
+  Evidence: `tmp/regression-20261204-140447-6b208b40/`. Original planning documents
+  and previous evidence remain historical; current authorization takes precedence.
+  See [combined acceptance](P4_VERIFICATION.md) and [checkpoint review](P4_COMBINED_REVIEW.md).
+
+- **4 December: owner-approved P4-C durable package executed once, 7/7 passed.**
+  Real no-photo/JPEG/PNG commits, promotion-failure recovery and lost-acknowledgement
+  recovery passed, including fresh-process photo loading. Exact 23 new isolated rows,
+  four stored photos and two source images retained; zero pending/staging files.
+  Original rows across all three databases preserved. Isolated totals now 13 tickets,
+  26 charges, 13 accounts, four photo references and zero incomplete tickets;
+  application remains two tickets/four charges, zero photo references. No production
+  images. See [execution record](P4_C_VERIFICATION.md). Actual owner P4-C
+  Photo/Designer review remains pending; execution approval does not imply it.
+  Post-execution full gate **25/25**, full rebuild **24 existing warnings/zero
+  errors**, no timeouts or code fixes. Final protected file hashes match; only
+  documentation changed during execution/handoff.
+  No commit/branch change/P5. The durable execution approval is consumed.
+
+- **4 December: approved P4-C implementation and authorized checks complete.**
+  Optional fifth Photo tab, JPEG/PNG validation (5 MiB), immutable capture,
+  staged local storage, existing nullable SQL path and separate finalization/
+  recovery status are implemented. Preserved P4-A/B and owner Designer/resource
+  edits; no schema change. Full gate **25/25**, rebuild **24 existing warnings,
+  zero errors**; photo file/service **15/15**, UI **3/3**, rollback SQL **6/6**;
+  prior ticket rollback suites **33/33** backend and **6/6** UI. Application and
+  scratch original-row fingerprints match; application remains two tickets/four
+  charges and retained isolated database eight/sixteen. No production images.
+  [P4_C_VERIFICATION.md](P4_C_VERIFICATION.md) records commands and limitations.
+  Actual owner Photo/Designer review and [the separate durable photo execution
+  package](P4_C_COMMIT_TEST_PLAN.md) remain pending; no durable P4-C test has run.
+  [Combined acceptance](P4_VERIFICATION.md) is therefore not yet complete.
+  Keep every subphase and owner edit uncommitted on `codex/p4-a-ticket-recording`;
+  no stage/commit/push/merge, branch change or P5. Earlier entries below are
+  historical and their P4-C authorization statements are superseded here.
+
+- **3 December: P4-C plan prepared; implementation awaits approval.**
+  Owner requested rereading the complete original phase brief and preparing
+  [P4_C_PLAN.md](P4_C_PLAN.md). Proposed optional JPEG/PNG photo tab, 5 MiB limit,
+  actual-content validation, restricted local storage, temporary-copy/SQL-commit/
+  finalization lifecycle and conservative uncertain-outcome recovery. No schema
+  change. Final P4 acceptance, regression and separately approved durable testing
+  are included. Planning/documentation only; no code, test or database execution.
+  Preserve every P4 subphase and owner edit on `codex/p4-a-ticket-recording` for
+  the owner's later single combined commit. No staging/commit/push/merge, new
+  branch or P5 work. P4-C coding remains gated on approval of this plan.
+
+- **3 December: P4-B owner-reviewed and execution verified.**
+  Owner reported the forms working well and approved the prepared isolated UI
+  package. Executed once: **6/6 passed**, real UI commit/repeated-click/duplicate/
+  fresh-connection checks, all pre-existing database rows preserved. Retained
+  isolated database: **8 tickets, 16 charges, 12 fictional accounts, zero incomplete
+  tickets**. Post-review full gate **23/23**, build **24 warnings/zero errors**.
+  First gate caught an outdated vehicle GroupBox assertion after owner's panel
+  redesign; updated only the structural test to verify actual panels and required
+  fields. All grid/behavior assertions remain intact; owner forms/resources and
+  source untouched. Existing Designer whitespace findings and two additional
+  nullable warnings are documented in [P4_B_VERIFICATION.md](P4_B_VERIFICATION.md).
+  P4-B work is complete; no staging/commit/push/merge. P4-C remains unauthorized.
+
+- **3 December: approved P4-B interface implemented; owner verification pending.**
+  Four-tab Ticket Entry opens from existing Driver Violations navigation and uses
+  the verified P4-A service. Preserved prior layouts/assets/database scripts and
+  pending work. Final full gate **23/23**, rebuild **22 existing warnings/zero
+  errors**; UI **12/12**, read-only UI SQL **5/5**, rollback UI SQL **6/6**, existing
+  ticket SQL **33/33**. Original application/scratch all-table fingerprints match.
+  [P4_B_VERIFICATION.md](P4_B_VERIFICATION.md) records actual commands, corrected
+  development failures and limits. [Durable UI test package](P4_B_COMMIT_TEST_PLAN.md)
+  is prepared but unexecuted pending separate approval. Owner Visual Studio
+  layout/save/reopen review and its subsequent gate remain pending. No staging,
+  commit/push/merge; combined commit remains deferred. P4-C has not begun.
+
+- **3 December: P4-B plan prepared; implementation awaits approval.**
+  Owner requested the next interface plan and deferred committing until all P4
+  subphases are finished. Keep the existing branch and pending changes; no staging,
+  commit/push/merge. [P4_B_PLAN.md](P4_B_PLAN.md) proposes four Designer-owned tabs,
+  authenticated navigation, complete catalog paging, reviewed charges and safe
+  save recovery, with regression/SQL/manual Designer verification. This step is
+  documentation only; no source changes, test execution or database writes.
+  P4-A remains implemented and verified. P4-B implementation and all P4-C work
+  remain separately gated. Earlier checkpoint-commit requests below are historical
+  and superseded by the owner's combined-commit preference.
+
+- **3 December: P4-A implementation and verification complete; checkpoint review pending.**
+  Owner separately approved the isolated test package. Initial schema setup failed
+  closed with SQL 51011; confirmed zero user objects, corrected only the isolated
+  verifier target adapter, and resumed without deleting/resetting anything.
+  Isolated commit/concurrency suite passed **11/11**, including real commits,
+  duplicate races, held locks, blocked reconciliation, real SQL 1205 deadlock
+  rollback and simulated lost acknowledgement after an actual commit.
+  Both original databases' all-table fingerprints and 84 protected file hashes
+  match. Dedicated test DB is retained with seven tickets/fourteen charges and
+  zero incomplete tickets. Final current-tree gate **21/21**, full build **22 existing
+  warnings/zero errors**. [P4_A_VERIFICATION.md](P4_A_VERIFICATION.md) records commands,
+  the corrected setup failure, evidence and limits. No staging/commit/push/merge;
+  request checkpoint/commit approval. P4-B/P4-C remain unauthorized.
+
+- **3 December: P4-A backend implemented; final isolated verification awaits approval.**
+  Owner approved [P4_A_PLAN.md](P4_A_PLAN.md), including its rollback-only contract.
+  On `codex/p4-a-ticket-recording` from de5066b: ticket models/service/repository,
+  session commit admission, active paged lookups, transactional snapshots and safe
+  save reconciliation are implemented. No ticket UI or photo support yet.
+  Full build: 22 existing warnings/zero errors; final gate 21/21; ticket service
+  16/16, read-only SQL 6/6, rollback SQL 33/33; all six earlier SQL suites passed.
+  Existing table values, complete schemas and 84 form/asset/database files preserved.
+  [P4_A_VERIFICATION.md](P4_A_VERIFICATION.md) records actual commands and limitations.
+  [Isolated commit test package](P4_A_COMMIT_TEST_PLAN.md) is compiled/prepared but
+  unexecuted. Separate approval is required to create its dedicated database and
+  run real commit/concurrency checks. P4-A is not yet finally accepted. No staging,
+  commit/push/merge; P4-B/P4-C remain separately gated.
+
+- **3 December: P4-A planning prepared; implementation awaits approval.**
+  Reviewed the owner's three-sub-phase P4 brief and current repository/schema.
+  [P4_A_PLAN.md](P4_A_PLAN.md) proposes transactional ticket services, session-bound
+  attribution, full catalog paging, fine snapshots and safe save reconciliation.
+  Clean main matched live origin at de5066b; the P3.5 checkpoint is included.
+  Read-only live checks confirmed the complete ten-table schema, 55 definitions
+  (52 active/3 inactive demos), 897 Manila barangays and one ticket/two snapshots.
+  Fresh full build passed with 22 existing warnings and zero errors. No regression
+  suites or database mutation tests ran. Only planning/handoff documents changed;
+  no source/SQL/assets, branch creation or publication. P4-B/P4-C remain separately
+  gated. Review the plan and its scratch-test contract before authorizing P4-A.
 
 - **2 December: P3-D checkpoint and main merge published.** All 45 edited/added
   project files, including owner UI/resources/assets, were committed as eccd75d

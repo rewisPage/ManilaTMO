@@ -47,7 +47,8 @@ internal static class Program
                 () => new DriverService(drivers, personnel, session, logger),
                 () => new VehicleService(vehicles, session, logger),
                 () => new ViolationService(violations, session, logger),
-                () => new TrafficEnforcerService(enforcers, session, logger));
+                () => new TrafficEnforcerService(enforcers, session, logger),
+                () => new TicketService(new Configuration.ConnectionSettingsProvider(), session, logger));
             Application.Run(context);
         }
         catch (Exception exception)

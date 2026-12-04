@@ -19,6 +19,8 @@ public partial class MainForm : Form
     private TrafficEnforcersForm? _enforcers;
     private PersonnelDirectoryForm? _directory;
     private MyProfileForm? _profile;
+    private readonly Func<ITicketEntryService>? _ticketFactory;
+    private TicketEditForm? _ticket;
     private bool _invalidated, _cleaned;
     public event EventHandler? LogoutRequested;
     public event EventHandler? SessionInvalidated;
@@ -26,7 +28,8 @@ public partial class MainForm : Form
     public MainForm() => InitializeComponent();
 
     public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null,
-        Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null)
+        Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null,
+        Func<ITicketEntryService>? ticketFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
@@ -35,12 +38,14 @@ public partial class MainForm : Form
         _vehicleFactory = vehicleFactory;
         _violationFactory = violationFactory;
         _enforcerFactory = enforcerFactory;
+        _ticketFactory = ticketFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
         driversButton.Enabled = driverFactory is not null;
         vehiclesButton.Enabled = vehicleFactory is not null && driverFactory is not null;
         violationsButton.Enabled = violationFactory is not null;
         enforcersButton.Enabled = enforcerFactory is not null;
+        ticketsButton.Enabled = ticketFactory is not null;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -59,6 +64,19 @@ public partial class MainForm : Form
     }
 
     private void logoutButton_Click(object? sender, EventArgs e) => LogoutRequested?.Invoke(this, EventArgs.Empty);
+
+    private void ticketsButton_Click(object? sender, EventArgs e)
+    {
+        if (_ticketFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_ticket is { IsDisposed: false })
+        {
+            if (!_ticket.Visible) _ticket.Show(this);
+            _ticket.Activate();
+            return;
+        }
+        _ticket = new TicketEditForm(_ticketFactory());
+        _ticket.Show(this);
+    }
 
     private void driversButton_Click(object? sender, EventArgs e)
     {
@@ -145,6 +163,7 @@ public partial class MainForm : Form
         _vehicles?.Dispose();
         _violations?.Dispose();
         _enforcers?.Dispose();
+        _ticket?.Dispose();
         if (_session is not null) _session.SessionEnded -= SessionEnded;
         _identity = null;
         identityLabel.Text = "";
