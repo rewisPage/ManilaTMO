@@ -33,8 +33,17 @@ public sealed class SqlAuthenticationRepository : IAuthenticationRepository
         return await ReadAsync(connection, null, username, cancellationToken).ConfigureAwait(false);
     }
 
+    public async Task<AuthenticationAccount?> FindBySessionAsync(Models.AuthenticatedSession actor, CancellationToken token)
+    {
+        if (_testConnection is not null) return await ReadAsync(_testConnection, _testTransaction, actor.Username, token, actor).ConfigureAwait(false);
+        var settings = new SqlConnectionStringBuilder(_settings!.ReadConnectionString()) { Pooling = false };
+        await using var connection = new SqlConnection(settings.ConnectionString);
+        await connection.OpenAsync(token).ConfigureAwait(false);
+        return await ReadAsync(connection, null, actor.Username, token, actor).ConfigureAwait(false);
+    }
+
     private static async Task<AuthenticationAccount?> ReadAsync(SqlConnection connection,
-        SqlTransaction? transaction, string username, CancellationToken cancellationToken)
+        SqlTransaction? transaction, string username, CancellationToken cancellationToken, Models.AuthenticatedSession? actor = null)
     {
         await using var command = connection.CreateCommand();
         command.Transaction = transaction;
@@ -46,9 +55,12 @@ public sealed class SqlAuthenticationRepository : IAuthenticationRepository
                    p.IsActive AS PersonnelIsActive
             FROM dbo.UserAccounts AS u
             INNER JOIN dbo.AgencyPersonnel AS p ON p.PersonnelID = u.PersonnelID
-            WHERE u.Username = @username;
+            WHERE (@account IS NULL AND u.Username = @username)
+               OR (u.UserAccountID=@account AND u.PersonnelID=@person);
             """;
         command.Parameters.Add("@username", SqlDbType.NVarChar, 50).Value = username;
+        command.Parameters.Add("@account", SqlDbType.Int).Value = (object?)actor?.UserAccountID ?? DBNull.Value;
+        command.Parameters.Add("@person", SqlDbType.Int).Value = (object?)actor?.PersonnelID ?? DBNull.Value;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) return null;
         return new AuthenticationAccount

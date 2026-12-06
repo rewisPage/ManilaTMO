@@ -229,10 +229,14 @@ internal static class TicketUiTests
         await suite.Check("Main opens one owned draft, reopens hidden unresolved state and logout disposes it", async () =>
         {
             var session = PersonnelTests.Session(); FakeService? service = null; int factories = 0;
-            using var main = new MainForm(session, ticketFactory: () => { factories++; return service = new FakeService(session); }); main.Show();
-            Click(main, "ticketsButton"); var f = main.OwnedForms.OfType<TicketEditForm>().Single(); await Fill(f); AddRow(f, 0); Tab(f, 4);
+            using var main = new MainForm(session, ticketFactory: () => { factories++; return service = new FakeService(session); },
+                ticketReadFactory: () => TicketReadTests.Service(new(), session)); main.Show();
+            Click(main, "ticketsButton"); var list = main.OwnedForms.OfType<TicketsForm>().Single();
+            await TicketReadUiTests.Loaded(list); Click(list, "newButton");
+            var f = main.OwnedForms.OfType<TicketEditForm>().Single(); await Fill(f); AddRow(f, 0); Tab(f, 4);
             service!.Save = _ => Task.FromResult(new TicketSaveResult(TicketSaveStatus.Uncertain, "Unknown")); Click(f, "saveButton");
-            f.Hide(); Click(main, "ticketsButton");
+            f.Hide(); list.Close(); Click(main, "ticketsButton");
+            list = main.OwnedForms.OfType<TicketsForm>().Single(); await TicketReadUiTests.Loaded(list); Click(list, "newButton");
             Require(f.Visible && factories == 1 && main.OwnedForms.OfType<TicketEditForm>().Single() == f && !C<Button>(f, "saveButton").Enabled);
             session.Clear(); await Until(() => main.IsDisposed && f.IsDisposed); Require(service.Disposed);
         });

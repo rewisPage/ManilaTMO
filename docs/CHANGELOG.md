@@ -1,5 +1,232 @@
 # Implementation changelog
 
+## 2026-12-06 - Authorized combined P5 checkpoint publication
+
+- Owner requested committing and pushing all P5 files to a new branch named
+  `P5`. This explicitly supersedes previous uncommitted/unpushed instructions.
+- Checkpoint includes P5-A/B/C/D implementation, forms/resources, tests/tools
+  and handoff/verification documentation. Existing 219-file source manifest
+  matches; final gate remains 34/34, 24 existing warnings/zero errors.
+- Publication changes documentation only. Local ignored SQL/media/test evidence
+  remains retained; no durable reruns, main merge or P6. Final manual review is
+  still unreported and is not inferred from permission to publish.
+
+## 2026-12-06 - P5-D automated integration verification complete
+
+- Added integrated list refresh and repository create/read/edit/password-confirm/
+  delete scenarios within existing suites, plus a guarded rollback wrapper with
+  three-database/image preservation evidence. No production/Designer/schema edits.
+- Corrected an obsolete two-driver seed assertion after actual failure: compare
+  current SQL IDs with repository results; preserve field/search assertions.
+- Final full gate 34/34, 24 existing warnings/zero errors, no timeouts. All 14
+  rollback suites passed across initial execution and focused correction; P1
+  rollback 4/4. P1 dictionary/parser/self-tests and schema/constraint checks passed.
+- Retained failed sandbox SQL runs and initial driver 17/18; corrected driver
+  18/18. All three databases and 1,901 then 2,003 existing images preserved across
+  the respective rollback runs. No durable suite repeated or fixture removed.
+- Added P5-D/consolidated verification. Final owner integration/Designer review
+  remains pending. All P5 files remain uncommitted/unpushed; no P6.
+
+## 2026-12-06 - P5-D implementation plan prepared; execution pending
+
+- Added [P5_D_PLAN.md](P5_D_PLAN.md) after the owner's planning request.
+  Defined navigation/refresh/session integration, historic fines/photo protection,
+  complete regression coverage, read-only preservation checks, final manual
+  review and consolidated P5 handoff requirements.
+- Specified approval scope for new-fixture rollback-only SQL checks. The original
+  empty-database P1 constraint script is inapplicable to the populated scratch
+  target; use compatible checks and report gaps without clearing existing data.
+- Preserved completed durability evidence and consumed execution guards.
+  No code, Designer, schema or asset edits; no build/test/SQL execution, staging,
+  branch change, commit, push or P6. Implementation awaits plan approval.
+- Planning validation: Git whitespace check passed with existing LF/CRLF
+  normalization warnings; 218/218 source-manifest hashes unchanged, 87/87 local
+  links resolved and no new-plan trailing whitespace.
+
+## 2026-12-06 - P5-C finalized after owner review and durable verification
+
+- Recorded owner-reported form/delete review and explicit durable/finalization
+  approval. All 216 handoff source files matched at entry.
+- Added a guarded once-only isolated test package/wrapper and read-only receipt
+  child probe. Executed once: **8/8 passed**. Observed actual SQL lock waits in
+  both edit/delete race orders; verified rollback, lost COMMIT acknowledgement,
+  blocked repeat, fresh read and separate-process confirmation.
+- Exactly 19 new isolated fixture rows retained: tickets 19–21, six unchanged
+  charges and ten dependencies. Encoder 16/deleting person 17; each ticket
+  PHP 69.12. Two final photographs/two source images retained. All original
+  isolated/application/scratch table values and 847 prior media entries preserved.
+- Fresh all-module gate **34/34**, no timeouts, **24 existing warnings/zero errors**.
+  P5-C service 19/19, UI 9/9, read-only SQL 4/4. No build/test failures or package
+  continuation needed. No production source, Designer, schema or asset change.
+- Updated phase/package/status/handoff/test documentation. Approval consumed;
+  preserve repeat guard/evidence and do not rerun. No commit/push/merge/staging/
+  branch change or P5-D/P6 progression. Owner review is not independent IDE proof.
+
+## 2026-12-05 - Approved P5-C password-confirmed soft deletion implemented
+
+- Added Designer PasswordConfirmDialog and Delete Selected navigation with
+  current-account verification, exact session/ticket/snapshot binding, single-use
+  60-second evidence, shared retry cooldown and cleared password buffers.
+  Reused existing PBKDF2 and credential infrastructure without replacing login.
+- Added locked three-column soft deletion, credential rotation/active-state
+  checks, full-state stale protection, commit admission and uncertain-result
+  reconciliation. Preserved UpdatedAt, encoder/time, charges/fines, photo path
+  and bytes. No hard deletion, restoration, schema change or new privilege role.
+- Extracted the existing P5-B snapshot reader without changing its mappings/locks;
+  preserved P5-A typed columns, P4 entry/draft and owner Designers/resources/assets.
+  Added new service/UI/read-only/rollback tests and extended the all-module gate.
+- Final full gate 34/34; 24 existing warnings, zero errors, no timeouts. P5-C
+  service 19/19, UI 9/9, read-only SQL 4/4 and rollback SQL 27/27. P2 auth 13/13,
+  P4 backend/UI/photo 33/33, 6/6, 6/6, P5-A 11/11 and P5-B 25/25 rollback
+  regressions passed. All original table values and application media preserved.
+- Fixed a test-only nonexistent enum value after an initial failed compile;
+  no test suite failed. Final password-buffer improvement received another full
+  gate and P5-C SQL rerun. No warnings were suppressed.
+- Added P5_C_VERIFICATION and a separate unexecuted durable test proposal; updated
+  approved-plan/status/handoff/test instructions. Owner UI/Designer review and
+  real committed/race checks remain outstanding. No durable execution, Git
+  staging/commit/push/merge/branch change or P5-D/P6 progression.
+
+## 2026-12-05 - P5-C implementation plan prepared; publication deferred
+
+- Owner authorized P5-C planning after accepting P5-B verification, preserving
+  pending P5-B files and prohibiting commit/push. Added P5_C_PLAN.md; implementation
+  awaits design approval required by the uploaded brief.
+- Proposed existing PBKDF2 re-verification, exact session/ticket/snapshot binding,
+  60-second single-use confirmation, shared retry cooldown, locked three-column
+  soft deletion, retained history/photos and safe uncertain-result handling.
+  Included Designer/navigation changes, acceptance cases, bounded rollback-only
+  fixtures and a separate approval boundary for durable tests.
+- Inspected source/contracts and Git; all 203 post-P5-B source/database/test/tool
+  hashes matched. Corrected a nonexistent schema-index filename search; used the
+  available local course-PDF text extract. No implementation, SQL/media mutation,
+  fresh build/tests or independent IDE exercise. Prior test results are historical.
+- Updated status/handoff. No staging, commit, push, merge, reset or branch switch;
+  no P5-D/P6 work or repeat of a consumed durable fixture package.
+
+## 2026-12-05 - Owner review and approved P5-B durable test execution
+
+- Recorded owner-reported form review and explicit test-package approval; no
+  independent IDE save/close/reopen claim. Initial package ran once and stopped
+  at a test-helper path guard: 5/7. Real race/rollback and JPEG recovery had
+  succeeded; the extra P4-only image probe rejected P5-B's root.
+- Added a guarded P5-B read-only child probe and regression without changing P4's
+  guard or production code. Retained JPEG/PNG probes passed. Full gate 31/31,
+  no timeouts, 24 existing warnings/zero errors; P5-B 22/22 service/photo,
+  12/12 UI and 5/5 read-only SQL.
+- Bounded continuation on the exact retained ticket passed 4/4, covering remaining
+  lost-acknowledgement recovery and association removal. No additional SQL rows
+  or second fixture set; one remaining approved PNG. Final read-only enumeration
+  confirms 13 retained fixture rows; all three final photos/two source images stay.
+  Ticket 18 has two charges/PHP 69.12, original encoder/time and NULL photo path.
+- Original isolated/application/scratch rows and both existing application photos
+  preserved. Source baseline changes are only two P5-B test files plus the new
+  continuation wrapper and documentation. A read-only SQL alias syntax error was
+  corrected; no original delta-assertion or initial 9/9 pass is claimed.
+- Updated verification/package/status/handoff records. Approval consumed; no
+  automatic rerun. Preserved all P5-A/P5-B work with no staging/commit/push/merge,
+  branch switch or P5-C implementation.
+
+## 2026-12-05 - Approved P5-B ticket editing implemented and verified
+
+- Executed the approved plan while retaining all uncommitted P5-A work. Added
+  a separate TicketUpdateForm and dedicated complete snapshot/service/repository.
+  Original number/encoder/time/deletion metadata remain immutable; unchanged
+  inactive references and recorded charge snapshots remain valid.
+- Added transactionally locked full-state conflict detection, atomic selective
+  charge/header updates, current-price add/re-add, no-op handling, session guards,
+  rollback/uncertain outcomes and explicit reconciliation. Main owns editors;
+  confirmed updates refresh P5-A list/details while preserving P4 entry drafts.
+- Added update-specific photo staging/markers/recovery keyed to the editing
+  account. Keep/Add/Replace/Remove never overwrite/delete finalized old photos;
+  uncertain outcomes retain attempt evidence. Verification-only receipts cannot
+  promote an uncommitted photo. No schema or production data mutation.
+- Final full rebuilding gate 31/31, no timeouts, 24 existing warnings/zero errors.
+  P5-B service/photo 21/21, UI 12/12, read-only SQL 5/5, rollback SQL 25/25.
+  P4 backend/UI/photo rollback 33/33, 6/6, 6/6; P5-A rollback 11/11. All original
+  application/scratch values and application media preserved. A temporary
+  package-only nullability warning was fixed; no test suite failed.
+- Prepared but did not execute the separately gated durable package (13 new
+  retained isolated rows and five generated images). Added P5_B_VERIFICATION,
+  package plan and test instructions; updated approval/status/handoff records.
+  Owner P5-B UI/Designer review and durable execution remain outstanding.
+- Preserved 77 protected earlier Designer/resource/project-user/database/asset
+  files. No Git staging/commit/push/merge/branch change. Stop before P5-C.
+
+## 2026-12-05 - P5-B plan prepared; publication deferred
+
+- Owner requested P5-B progression and preservation of uncommitted P5-A for a
+  combined publication after the phases. Kept codex/p5-a-ticket-retrieval at P4
+  a5efa7e; no staging, commit, push, merge or branch change.
+- Added P5_B_PLAN.md: full original-state transactional comparison, unchanged
+  inactive-reference handling, active replacements, explicit retained/new/re-added
+  charge pricing, separate Designer editor and update-specific photo recovery.
+  Proposed indefinite retention of superseded final images and temporary-only
+  cleanup after confirmed failure; no schema change or automatic purge.
+- Completed the concrete plan required by the uploaded brief before coding.
+  Plan/photo policy and proposed bounded rollback tests await approval; durable
+  fixture execution requires a separate package. No P5-C/D/P6 work authorized.
+- All 187 source/database/test/tool hashes match the last P5-A review baseline.
+  Preserved P5-A files and owner assets; documentation only. No fresh build/test,
+  SQL mutation or IDE result claimed. Inspection-command failures and corrected
+  searches are recorded in the plan; final documentation checks in the handoff.
+
+## 2026-12-04 - P5-A owner form/Designer review and post-review regression
+
+- Owner reported reviewing the forms and checking them in Designer. Recorded
+  that report without claiming every manual checklist item or save/close/reopen.
+- Rebuilt and reran Test-ImplementedModules.ps1 -IncludeReadOnlySql: exit 0,
+  28/28 entries, no timeouts, 24 existing warnings/zero errors. P5-A UI 10/10 and
+  read-only SQL 6/6; application values/media preserved. Evidence:
+  tmp/regression-20261204-221338-2491a74c/.
+- Current 187 source/database/test/tool hashes unchanged. No source correction,
+  test weakening, SQL mutation suite, durable execution or Git publication.
+  Updated review/status/handoff documentation; stop before P5-B.
+
+## 2026-12-04 - Approved P5-A retrieval and read-only details implemented
+
+- Created approved codex/p5-a-ticket-retrieval from local/live P4 a5efa7e,
+  preserving pending planning documentation. No commit/push/merge.
+- Added four parameterized SQL searches, charged-ID EXISTS membership, complete
+  historical snapshot totals, consistent 50-row paging, typed Designer grids,
+  read-only detail tabs and safe finalized-photo viewing by eligible personnel.
+  Historical inactive references and separate driver/owner identities remain.
+- Main opens the list; New Ticket preserves/reopens the existing Main-owned P4
+  entry/draft. Confirmed saves refresh applied list filters. Session invalidation,
+  stale callbacks, preview disposal and closed-window guards are tested.
+- Final rebuilding gate 28/28, 24 baseline warnings/zero errors. New service/media
+  14/14, UI 10/10, read-only SQL 6/6, rollback SQL 11/11. P4 rollback ticket 33/33,
+  photo 6/6 and UI SQL 6/6 passed. One temporary test nullability warning corrected;
+  missing-write-flag test deliberately exited 1 before SQL. No failing test suite.
+- Original all-column database fingerprints and stored media hashes match.
+  1,000 new fictional paging records and other new scratch fixtures rolled back;
+  no durable SQL run, production ticket change or photo overwrite/deletion.
+  All existing Designer/resx/assets/database scripts preserved. Runtime captures
+  inspected; actual owner UI/Designer acceptance remains pending.
+- Added P5_A_VERIFICATION and updated plan/status/handoff/test instructions.
+  Stop before P5-B; publication and subsequent progression require approval.
+
+## 2026-12-04 - P5-A retrieval and details plan prepared
+
+- Owner explicitly authorized P5-A planning under the supplied controlled P5
+  brief. Added P5_A_PLAN.md after inspecting course/approved requirements, P4
+  plans/evidence, actual ticket/photo/session code, SQL schema and test contracts.
+- Verified clean local/live P4 at a5efa7e; main remains de5066b. Proposed
+  codex/p5-a-ticket-retrieval from P4, pending explicit branch approval.
+- Proposed four required searches, EXISTS charged-ID membership, separate
+  all-charge snapshot totals, deterministic paging, historical-reference joins,
+  read-only details and finalized-photo access by eligible personnel. Preserve
+  Main-owned creation/recovery drafts when introducing the ticket list.
+- Fresh full build exit 0: 24 warnings/zero errors. SELECT-only deployed schema
+  check passed COMPLETE: ten tables, 42,089 total rows, three tickets/six charges.
+  Confirmed actual snapshot IDs/totals, 55 definitions/52 active, 897 barangays.
+  Restricted Git/SQL attempts and WindowsApps Python alias failed; normal-access
+  Git/SQL and bundled Python succeeded. Exact checks/limits are in the plan.
+- No implementation, regression/mutation tests, photo operations or Git writes.
+  Updated current status/handoff; preserved original planning and prior evidence.
+  Await plan/coding approval, proposed rollback-test scope and branch permission;
+  no P5-B/P5-C/P5-D/P6 work is authorized.
+
 ## 2026-12-04 - P4 owner acceptance and combined checkpoint
 
 - Owner reviewed Ticket Edit Form and confirmed photo attachment works. Verified

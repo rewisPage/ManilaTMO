@@ -7,6 +7,7 @@ namespace ManilaTMO.WinForms.Forms;
 
 public partial class TicketEditForm : Form
 {
+    public event EventHandler? TicketConfirmed;
     private readonly ITicketEntryService? _service;
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Dictionary<string, CancellationTokenSource> _lookups = new();
@@ -337,7 +338,7 @@ public partial class TicketEditForm : Form
         _uncertain = result.Status is TicketReconciliationStatus.Unresolved or TicketReconciliationStatus.Busy || _service.RequiresReconciliation;
         statusLabel.Text = result.Message;
         if (result.Status == TicketReconciliationStatus.Matching && result.Receipt is { } receipt)
-            Complete(receipt, result.IsDeleted ? "Matching ticket is deleted. Its number remains reserved." : "Matching stored ticket found. This does not identify which identical request created it.");
+            Complete(receipt, result.IsDeleted ? "Matching ticket is deleted. Its number remains reserved." : "Matching stored ticket found. This does not identify which identical request created it.", !result.IsDeleted);
         else if (result.Status == TicketReconciliationStatus.Absent)
         { _submitted = null; _reviewed = null; _blockedRevision = -1; Review(false); statusLabel.Text = "No ticket found. Review the retained entries and choose Save to retry."; }
         else if (result.Status == TicketReconciliationStatus.Conflict)
@@ -346,14 +347,16 @@ public partial class TicketEditForm : Form
         if (result.Photo is not null) ShowPhotoResult(result.Photo, result.Status == TicketReconciliationStatus.Matching);
         UpdateState();
     }
-    private void Complete(TicketSaveReceipt receipt, string message)
+    private void Complete(TicketSaveReceipt receipt, string message, bool notify = true)
     {
+        bool first = !_complete;
         _complete = true; _dirty = false; _uncertain = false;
         _hasStoredPhoto = receipt.PhotoRelativePath is not null;
         reviewTextBox.Text = $"{message}\r\n\r\nTicket: {receipt.TicketNumber}\r\nEncoded by personnel ID: {receipt.EncodedByPersonnelID}\r\nEncoded (Manila): {receipt.EncodedAt:dd MMM yyyy HH:mm:ss}\r\n\r\n"
             + string.Join("\r\n", receipt.Charges.Select(x => $"{x.ViolationNameAtRecording} — PHP {x.FineAmountAtRecording:N2}"))
             + $"\r\n\r\n{receipt.Charges.Count} charge(s) · Total: PHP {receipt.TotalFine:N2}\r\n\r\nChoose Close when finished.";
         tabs.SelectedTab = reviewTab; statusLabel.Text = message;
+        if (first && notify && !receipt.IsVerificationOnly && Alive) TicketConfirmed?.Invoke(this, EventArgs.Empty);
     }
 
     private void UpdateState()
@@ -479,7 +482,7 @@ public partial class TicketEditForm : Form
             if (Pending)
             {
                 e.Cancel = true;
-                if (MessageBox.Show(this, "The save outcome is unresolved. Hide this draft and reopen Driver Violations to check it? Do not encode it under another number.",
+                if (MessageBox.Show(this, "The save outcome is unresolved. Hide this draft and choose Driver Violations, then New Ticket to resume it? Do not encode it under another number.",
                     "Unresolved ticket", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes) Hide();
                 return;
             }

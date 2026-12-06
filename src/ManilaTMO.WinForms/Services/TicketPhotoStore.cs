@@ -12,7 +12,7 @@ using ManilaTMO.WinForms.Models;
 namespace ManilaTMO.WinForms.Services;
 
 internal enum PhotoStoreStage { BeforeCopy, AfterCopy, BeforeMarker, BeforePromote, BeforeCleanup }
-internal sealed class TicketPhotoStore : ITicketPhotoStore
+internal sealed partial class TicketPhotoStore : ITicketPhotoStore, ITicketPhotoReader, ITicketUpdatePhotoStore
 {
     private readonly TicketPhotoOptions _options;
     private readonly string _root;
@@ -27,6 +27,20 @@ internal sealed class TicketPhotoStore : ITicketPhotoStore
         _database = database; _logger = logger;
     }
     internal static bool IsRelativePhotoPath(string? path) => TicketPhotoPath.IsValid(path);
+    // Viewing finalized attachments never acquires a lease or promotes/cleans recovery files.
+    public Task<TicketPhotoResult> LoadStoredAsync(string? relativePath, CancellationToken token) => Task.Run(() =>
+    {
+        token.ThrowIfCancellationRequested();
+        if (relativePath is null) return new TicketPhotoResult(TicketPhotoAvailability.None, "No photograph attached.");
+        try { return Load(relativePath, token); }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception e)
+        {
+            Log(e);
+            return new TicketPhotoResult(TicketPhotoAvailability.Unavailable,
+                "The ticket is valid, but its optional photograph is missing, inaccessible or invalid. Stored files are unchanged.");
+        }
+    }, token);
     internal static string RequestHash(TicketCreateRequest request) => Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
     {
         request.TicketNumber, request.DriverID, request.VehicleID, request.TrafficEnforcerID, request.ViolationDateTime,

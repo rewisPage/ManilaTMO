@@ -30,7 +30,13 @@ internal static class DriverSqlTests
             await suite.Check("Real application driver records support license, surname and age reads",async () =>
             {
                 var repo = new SqlDriverRepository(new()); var date = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(8));
-                var all = await repo.SearchAsync(new(Status: DriverStatusFilter.All),date,default); Require(all.Count == 2);
+                var all = await repo.SearchAsync(new(Status: DriverStatusFilter.All),date,default);
+                // Compare with current owner data, not the original two-row demonstration seed.
+                await using var expectedCommand = new SqlCommand("SELECT DriverID FROM dbo.Drivers ORDER BY DriverID;", app);
+                await using var expectedReader = await expectedCommand.ExecuteReaderAsync();
+                var expectedIds = new List<int>();
+                while (await expectedReader.ReadAsync()) expectedIds.Add(expectedReader.GetInt32(0));
+                Require(all.Select(row => row.DriverID).OrderBy(id => id).SequenceEqual(expectedIds));
                 foreach(var row in all)
                 {
                     Require((await repo.SearchAsync(new(row.LicenseNumber,Status: DriverStatusFilter.All),date,default)).Single().DriverID == row.DriverID);

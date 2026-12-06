@@ -21,6 +21,12 @@ public partial class MainForm : Form
     private MyProfileForm? _profile;
     private readonly Func<ITicketEntryService>? _ticketFactory;
     private TicketEditForm? _ticket;
+    private readonly Func<ITicketReadService>? _ticketReadFactory;
+    private TicketsForm? _tickets;
+    private readonly Func<ITicketUpdateService>? _ticketUpdateFactory;
+    private readonly Dictionary<int, TicketUpdateForm> _ticketUpdates = new();
+    private readonly Func<ITicketDeleteService>? _ticketDeleteFactory;
+    private readonly Dictionary<int, PasswordConfirmDialog> _ticketDeletes = new();
     private bool _invalidated, _cleaned;
     public event EventHandler? LogoutRequested;
     public event EventHandler? SessionInvalidated;
@@ -29,7 +35,8 @@ public partial class MainForm : Form
 
     public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null,
         Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null,
-        Func<ITicketEntryService>? ticketFactory = null)
+        Func<ITicketEntryService>? ticketFactory = null, Func<ITicketReadService>? ticketReadFactory = null,
+        Func<ITicketUpdateService>? ticketUpdateFactory = null, Func<ITicketDeleteService>? ticketDeleteFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
@@ -39,13 +46,16 @@ public partial class MainForm : Form
         _violationFactory = violationFactory;
         _enforcerFactory = enforcerFactory;
         _ticketFactory = ticketFactory;
+        _ticketReadFactory = ticketReadFactory;
+        _ticketUpdateFactory = ticketUpdateFactory;
+        _ticketDeleteFactory = ticketDeleteFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
         driversButton.Enabled = driverFactory is not null;
         vehiclesButton.Enabled = vehicleFactory is not null && driverFactory is not null;
         violationsButton.Enabled = violationFactory is not null;
         enforcersButton.Enabled = enforcerFactory is not null;
-        ticketsButton.Enabled = ticketFactory is not null;
+        ticketsButton.Enabled = ticketFactory is not null && ticketReadFactory is not null;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -67,6 +77,62 @@ public partial class MainForm : Form
 
     private void ticketsButton_Click(object? sender, EventArgs e)
     {
+        if (_ticketReadFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_tickets is { IsDisposed: false }) { _tickets.Activate(); return; }
+        _tickets = new TicketsForm(_ticketReadFactory(), _ticketReadFactory);
+        _tickets.NewTicketRequested += (_, _) => OpenTicketEntry();
+        if (_ticketUpdateFactory is not null) _tickets.EditTicketRequested += OpenTicketUpdate;
+        if (_ticketDeleteFactory is not null) _tickets.DeleteTicketRequested += OpenTicketDelete;
+        _tickets.Show(this);
+    }
+
+    private void OpenTicketUpdate(int ticketID)
+    {
+        if (_ticketUpdateFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_ticketDeletes.TryGetValue(ticketID, out var deleting) && !deleting.IsDisposed)
+        { if (!deleting.Visible) deleting.Show(this); deleting.Activate(); return; }
+        if (_ticketUpdates.TryGetValue(ticketID, out var existing) && !existing.IsDisposed)
+        { if (!existing.Visible) existing.Show(this); existing.Activate(); return; }
+        var editor = new TicketUpdateForm(_ticketUpdateFactory(), ticketID);
+        _ticketUpdates[ticketID] = editor;
+        editor.TicketConfirmed += async (_, _) =>
+        {
+            if (ReferenceEquals(_session?.Current, _identity) && _identity is not null && _tickets is { IsDisposed: false } list)
+                await list.TicketUpdatedAsync(ticketID);
+        };
+        editor.Show(this);
+    }
+
+    private void OpenTicketDelete(int ticketID)
+    {
+        if (_ticketDeleteFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_ticketUpdates.TryGetValue(ticketID, out var editing) && !editing.IsDisposed)
+        {
+            if (!editing.Visible) editing.Show(this);
+            editing.Activate();
+            MessageBox.Show(editing, "Close this ticket's editor using its Save/Cancel controls before deleting. Unresolved saves must be checked first.",
+                "Ticket editor is open", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        if (_ticketDeletes.TryGetValue(ticketID, out var existing) && !existing.IsDisposed)
+        { if (!existing.Visible) existing.Show(this); existing.Activate(); return; }
+        var dialog = new PasswordConfirmDialog(_ticketDeleteFactory(), ticketID);
+        _ticketDeletes[ticketID] = dialog;
+        dialog.TicketDeleted += async (_, _) =>
+        {
+            if (_identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+            try
+            {
+                if (_tickets is { IsDisposed: false } list && !await list.TicketDeletedAsync(ticketID))
+                    dialog.ReportRefreshFailure();
+            }
+            catch { dialog.ReportRefreshFailure(); }
+        };
+        dialog.Show(this);
+    }
+
+    private void OpenTicketEntry()
+    {
         if (_ticketFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
         if (_ticket is { IsDisposed: false })
         {
@@ -75,6 +141,11 @@ public partial class MainForm : Form
             return;
         }
         _ticket = new TicketEditForm(_ticketFactory());
+        _ticket.TicketConfirmed += async (_, _) =>
+        {
+            if (ReferenceEquals(_session?.Current, _identity) && _identity is not null && _tickets is { IsDisposed: false })
+                await _tickets.RefreshRecordsAsync();
+        };
         _ticket.Show(this);
     }
 
@@ -164,6 +235,11 @@ public partial class MainForm : Form
         _violations?.Dispose();
         _enforcers?.Dispose();
         _ticket?.Dispose();
+        _tickets?.Dispose();
+        foreach (var editor in _ticketUpdates.Values) editor.Dispose();
+        _ticketUpdates.Clear();
+        foreach (var dialog in _ticketDeletes.Values) dialog.Dispose();
+        _ticketDeletes.Clear();
         if (_session is not null) _session.SessionEnded -= SessionEnded;
         _identity = null;
         identityLabel.Text = "";

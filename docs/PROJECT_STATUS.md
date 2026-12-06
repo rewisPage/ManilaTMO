@@ -1,8 +1,190 @@
 # Manila-TMO project status
 
-Last updated: **4 December 2026 (Asia/Manila)**.
+Last updated: **6 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **6 December: owner authorized publishing the combined P5 checkpoint as `P5`.**
+  This supersedes earlier hold-commit/push instructions for P5. Scope includes
+  all P5-A/B/C/D source, forms/resources, tests, tools and documentation.
+  Source manifest matches 219/219 files; latest full gate remains 34/34,
+  24 existing warnings/zero errors. No source changes or new SQL tests were needed
+  for publication. Final manual integration/Designer review is still unreported;
+  publication authorization does not invent a completed review. No P6 or main merge.
+  See [P5_VERIFICATION.md](P5_VERIFICATION.md) for the checkpoint operation.
+
+- **6 December: P5-D automated implementation/verification complete; owner review pending.**
+  Final rebuilding gate **34/34**, 24 existing warnings/zero errors, no timeouts:
+  `tmp/regression-20261206-140003-a67609c3/`. All 14 rollback suites passed after
+  correcting an obsolete driver seed-count assertion (initial 17/18, fresh 18/18);
+  P1 rollback 4/4. New integrated lifecycle passed within P5-C SQL 28/28; retrieval
+  UI 11/11. All three databases and existing images preserved. No production,
+  Designer or schema changes. See [P5_D_VERIFICATION.md](P5_D_VERIFICATION.md)
+  and [P5_VERIFICATION.md](P5_VERIFICATION.md). Final integration/Designer review
+  and owner acceptance remain pending. Keep all files uncommitted/unpushed; no P6.
+
+- **6 December: P5-D execution approved and underway.** Owner approved the plan,
+  including its rollback-only tests. Integration tests are being added to
+  existing suites. No durable reruns, commits, pushes or P6 are authorized.
+  See [P5_D_PLAN.md](P5_D_PLAN.md); pending-plan wording below is historical.
+
+- **6 December: P5-D implementation plan prepared; execution awaits approval.**
+  The owner authorized planning after P5-C finalization. Read
+  [P5_D_PLAN.md](P5_D_PLAN.md) for integration scenarios, full regression coverage,
+  the proposed new-fixture rollback-only test contract, preservation checks and
+  final manual review. This supersedes the earlier stop-before-P5-D instruction
+  for planning only. No P5-D implementation, build or SQL tests were run.
+  Preserve all pending P5 files uncommitted/unpushed on the current branch;
+  no durable-package rerun, publication or P6 is authorized.
+
+- **6 December: P5-C finalized after owner review and approved durable tests.**
+  Owner reports reviewing the forms/delete function and explicitly authorized
+  durable execution/finalization. The package passed **8/8 in one run**, including
+  both real SQL lock races, real rollback, lost COMMIT acknowledgement and
+  separate-process read-only confirmation. Retained exactly 19 new isolated rows:
+  tickets **19–21**, six charges and ten dependencies; each ticket totals PHP 69.12.
+  Both finalized photos and two source images remain. All original ten-table
+  values and 847 pre-existing image/media entries were preserved.
+  Fresh full gate **34/34**, no timeouts, **24 existing warnings/zero errors**:
+  `tmp/regression-20261206-120150-201813c5/`. P5-C safe modes passed 19/19, 9/9,
+  4/4. See [P5_C_VERIFICATION.md](P5_C_VERIFICATION.md) for exact evidence/limits.
+  No production source/Designer/schema changes were needed in this execution turn.
+  Owner review is recorded as reported; no independent IDE round trip is claimed.
+  Durable approval is consumed; preserve all fixture files and the repeat guard.
+  Keep P5-A/P5-B/P5-C uncommitted/unpushed on the same branch.
+  **Stop before P5-D/P6.** Earlier pending-review/durable statements are historical.
+
+- **5 December: approved P5-C implemented; authorized automated checks passed.**
+  Owner explicitly approved P5_C_PLAN. Added current-account password-confirmed
+  soft deletion, Designer dialog, session/ticket/state binding, shared retry
+  protection, exact-state transactional conflicts and read-only uncertain-result
+  checks. Only deletion metadata changes; charges, history, UpdatedAt and photos
+  remain. See [P5_C_VERIFICATION.md](P5_C_VERIFICATION.md).
+  Final rebuilding gate **34/34**, no timeouts, **24 existing warnings/zero errors**:
+  `tmp/regression-20261205-234919-9b55b8ea/`. P5-C service **19/19**, UI **9/9**,
+  read-only SQL **4/4**, rollback SQL **27/27**. Existing P2 auth **13/13**,
+  P4 backend/UI/photo **33/33**, **6/6**, **6/6**, P5-A **11/11**, P5-B **25/25**
+  rollback checks passed. Original application/scratch rows and both application
+  photos preserved; no schema/durable SQL change. A test-only enum compile error
+  was fixed before successful tests; no test suite failed.
+  Manual owner UI/Designer review and real committed/racing deletion checks remain
+  outstanding. [Durable test proposal](P5_C_COMMIT_TEST_PLAN.md) requires separate
+  approval and has no executable mode yet. No earlier package was rerun.
+  Preserve P5-A/P5-B/P5-C work on the same branch with no staging/commit/push/merge.
+  **Stop before P5-D/P6.** Earlier P5-C approval-pending statements are historical.
+
+- **5 December: P5-C implementation plan prepared; P5-A/P5-B preserved.**
+  Owner authorized starting P5-C planning and again deferred commits/pushes.
+  [P5_C_PLAN.md](P5_C_PLAN.md) proposes password re-verification for the exact
+  current session/ticket, short-lived single-use confirmation, shared retry
+  protection, full-state concurrency checks and a transaction updating only the
+  three deletion columns. Ticket/charge/photo history and number uniqueness stay
+  intact. It includes UI/navigation, uncertain-result handling, acceptance tests
+  and a bounded new-fixture rollback contract. The uploaded brief requires the
+  complete design and approval before implementation; coding awaits that approval.
+  All **203** files match the post-P5-B source baseline. No implementation,
+  database/photo changes, fresh build/tests, branch change or Git publication.
+  Latest actual full gate remains **31/31**, 24 existing warnings/zero errors.
+  Keep all pending work on `codex/p5-a-ticket-retrieval`. Earlier stop-before-P5-C
+  statements are superseded for this planning only. **Do not start P5-D/P6.**
+  P5-B durable approvals remain consumed; no fixture-package rerun is authorized.
+
+- **5 December: owner reports form review; approved P5-B test package complete.**
+  Initial durable run stopped at a test-helper path guard (**5/7**), after real
+  race/rollback and JPEG recovery checks. Fixed only the P5-B test probe; retained
+  JPEG/PNG read-only probes passed. A bounded continuation on the same ticket
+  completed the remaining lost-acknowledgement and association-removal checks
+  (**4/4**), with no new SQL rows and only the final approved PNG. Full fresh
+  gate **31/31**, no timeouts, 24 existing warnings/zero errors; P5-B service/photo
+  **22/22**, UI **12/12**, read-only SQL **5/5**. Evidence:
+  `tmp/regression-20261205-184612-777e5209/`.
+  The isolated package retains 13 fixture rows, three finalized photos and two
+  source images; ticket 18 has two charges totaling PHP 69.12 and no photo
+  association. Original rows and both application photos are preserved. Owner
+  Designer save/close/reopen was not independently observed. Details, actual
+  failures/commands and limitations: [P5_B_VERIFICATION.md](P5_B_VERIFICATION.md).
+  Approval is consumed; no automatic fixture-package or continuation rerun.
+  Production source/owner Designers unchanged in this test turn. Preserve all
+  P5-A/P5-B files uncommitted/unpushed on the same branch. **Do not start P5-C.**
+  Earlier pending-review/unexecuted-package statements below are historical.
+
+- **5 December: approved P5-B implementation and authorized automated checks complete.**
+  Owner approved executing P5_B_PLAN. Added a separate Designer editor, complete
+  original-state comparison and atomic update, retained historical prices/inactive
+  references, active replacements, and update-specific photo recovery with retained
+  superseded files. P4 creation and P5-A retrieval remain available. See
+  [P5_B_VERIFICATION.md](P5_B_VERIFICATION.md) for commands, evidence and limits.
+  Final full gate **31/31**, **24 existing warnings/zero errors**, no timeouts.
+  P5-B service/photo **21/21**, UI **12/12**, read-only SQL **5/5**, scratch rollback
+  **25/25**. P4 backend/UI/photo rollback **33/33**, **6/6**, **6/6**; P5-A rollback
+  **11/11**. Existing application/scratch values and application media preserved.
+  All 77 protected earlier Designer/resource/project-user/database/asset files
+  match; the P5-A ticket list gains only the planned edit integration.
+  Owner P5-B UI/Designer review is pending. The separately prepared
+  [durable package](P5_B_COMMIT_TEST_PLAN.md) is compiled but **not executed**;
+  real committed/racing updates and separate-process recovery remain unverified.
+  No schema change, durable test fixture, staging/commit/push/merge or branch
+  switch. Keep all P5-A/P5-B work on codex/p5-a-ticket-retrieval for the owner's
+  later combined publication instruction. **Stop before P5-C.** Earlier planning
+  approval-pending statements are historical and superseded by execution approval.
+
+- **5 December: P5-B plan prepared; P5-A preserved and publication deferred.**
+  Owner requested progression to the P5-B implementation plan and explicitly
+  instructed keeping P5-A uncommitted/unpushed for a combined later publication.
+  [P5_B_PLAN.md](P5_B_PLAN.md) proposes full-state transactional conflict checks,
+  retained charge snapshots, active replacements for changed references, a
+  separate Designer editor and update-specific photo recovery. Superseded final
+  photos are retained indefinitely. The uploaded brief explicitly requires
+  approval of the complete plan and photo policy before coding; those decisions
+  and bounded rollback-only test scope now await approval. No P5-B code or SQL
+  mutation has started. Keep the current branch; no P5-C/D or P6 progression.
+  All 187 source/database/test/tool files match the P5-A post-review baseline.
+  No fresh build/test result is claimed for this documentation-only work. The
+  latest gate remains the 4 December 28/28 result below. Earlier stop-before-P5-B
+  statements are superseded only for this planning progression. Completion of
+  phases does not automatically authorize a commit/push.
+
+- **4 December: owner reports P5-A form and Designer review; fresh gate passed.**
+  Owner stated that the forms were reviewed and checked in Designer. Recorded as
+  reported; individual checklist steps and save/close/reopen were not separately
+  confirmed. Post-review rebuilding gate **28/28**, no timeouts, **24 existing
+  warnings/zero errors**. P5-A UI 10/10 and read-only SQL 6/6 passed. Evidence:
+  `tmp/regression-20261204-221338-2491a74c/`. All 187 current source/database/test/tool
+  hashes preserved; no source fixes or SQL mutation suites. See the owner-review
+  addendum in [P5_A_VERIFICATION.md](P5_A_VERIFICATION.md). Work remains uncommitted
+  on `codex/p5-a-ticket-retrieval`; no publication or P5-B authorization is inferred.
+
+- **4 December: approved P5-A implementation and automated verification complete.**
+  Owner explicitly approved implementation, the proposed branch and rollback-only
+  scratch tests. Work is uncommitted on `codex/p5-a-ticket-retrieval`, based on
+  verified P4 `a5efa7e`. [P5_A_VERIFICATION.md](P5_A_VERIFICATION.md) records
+  commands, preservation and limits. TicketsForm adds four required SQL searches,
+  one-row-per-ticket paging and read-only details/photos. Main retains the P4 entry
+  form and unresolved drafts; historical references/fine snapshots remain visible.
+  Final rebuilding gate **28/28**, no timeouts, **24 existing warnings/zero errors**.
+  New service/media **14/14**, UI **10/10**, read-only SQL **6/6**, rollback SQL
+  **11/11**; P4 rollback backend **33/33**, photo **6/6**, UI SQL **6/6**.
+  All-ten-table original values and existing photo files preserved; no schema or
+  durable database changes. Existing Designer/resources/assets remain unchanged.
+  Actual owner P5-A UI/Designer review is pending. No staging/commit/push/merge;
+  stop before P5-B. Historical planning-only statements below are superseded.
+
+- **4 December: P5-A planning authorized and prepared; coding awaits approval.**
+  See [P5-A implementation plan](P5_A_PLAN.md). Current clean entry checkpoint
+  was local/live `P4` at `a5efa7e002ae41b588e83f9494b22b25f40392c6`; live main
+  remains `de5066b`. Proposed `codex/p5-a-ticket-retrieval` branch is not created.
+  Plan covers four SQL searches, one row per ticket, snapshot totals, historical
+  references, read-only details/photos and navigation preserving P4 drafts.
+  Fresh full build passed with 24 warnings/zero errors; read-only deployed schema
+  passed COMPLETE. Current application has three tickets/six charges/one photo
+  reference, 55 definitions/52 active and 897 Manila barangays. No regression or
+  mutation suite ran; prior P4 passes remain historical. Restricted Git/SQL and
+  Python-alias failures and successful retries are recorded in the plan.
+  Documentation only: no implementation, SQL data/photo change, branch switch,
+  staging, commit, push or merge. Await explicit plan/implementation and branch
+  approvals; rollback test scope is proposed for approval. Stop before P5-B.
+  This planning authorization supersedes earlier statements that P5 is wholly
+  unauthorized; it does not authorize coding or later subphases.
 
 - **4 December: owner P4 review accepted; checkpoint branch `P4` authorized.**
   Owner reviewed the updated Ticket Edit Form and successfully attached a photo.

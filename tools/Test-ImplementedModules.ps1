@@ -32,12 +32,12 @@ try {
     if ($results[0].ExitCode -eq 0) {
         # Keep this manifest current as phases are accepted. A new module must not
         # replace verification of earlier modules. Every test runs in its own process.
-        foreach ($mode in @('auth', 'ui', 'personnel', 'personnel-ui', 'drivers', 'drivers-ui', 'vehicles', 'vehicles-ui', 'violations', 'violations-ui', 'enforcers', 'enforcers-ui', 'catalog', 'catalog-expansion', 'tickets', 'tickets-ui', 'photos', 'photos-ui')) {
+        foreach ($mode in @('auth', 'ui', 'personnel', 'personnel-ui', 'drivers', 'drivers-ui', 'vehicles', 'vehicles-ui', 'violations', 'violations-ui', 'enforcers', 'enforcers-ui', 'catalog', 'catalog-expansion', 'tickets', 'tickets-ui', 'photos', 'photos-ui', 'ticket-read', 'ticket-read-ui', 'ticket-update', 'ticket-update-ui', 'ticket-delete', 'ticket-delete-ui')) {
             Invoke-Check $mode @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', ('--' + $mode))
         }
         Invoke-Check 'startup-offline' @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build')
         if ($IncludeReadOnlySql) {
-            foreach ($mode in @('drivers-ui-sql', 'vehicles-ui-sql', 'tickets-readonly-sql', 'tickets-ui-readonly-sql')) {
+            foreach ($mode in @('drivers-ui-sql', 'vehicles-ui-sql', 'tickets-readonly-sql', 'tickets-ui-readonly-sql', 'ticket-read-readonly-sql', 'ticket-update-readonly-sql', 'ticket-delete-readonly-sql')) {
                 Invoke-Check $mode @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', ('--' + $mode))
             }
             Invoke-Check 'connection-sql' @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', '--sql', '--sql-failure')
