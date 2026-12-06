@@ -2,6 +2,11 @@
 
 ## Current handoff — 6 December 2026
 
+**P5 is now committed and pushed:** checkpoint `cb8d5cd` on `P5` tracks
+`origin/P5`. All 73 pending P5 files were included; local ignored evidence remains.
+See [P5_VERIFICATION.md](P5_VERIFICATION.md) for the successful publication receipt
+and preserved cosmetic Designer whitespace finding. No main merge or P6.
+
 **Latest authorization: publish all P5 work on new checkpoint branch `P5`.**
 The owner's explicit commit/push request supersedes earlier publication holds.
 Include P5-A through P5-D and their documentation; preserve local ignored

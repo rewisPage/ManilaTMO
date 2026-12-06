@@ -2,6 +2,10 @@
 
 ## 2026-12-06 - Authorized combined P5 checkpoint publication
 
+- Completed: checkpoint `cb8d5cd` (73 files) pushed to `origin/P5` with tracking.
+  Recorded this result in a follow-up documentation-only commit. Staged whitespace
+  check reported one existing Designer EOF blank line; preserved without code edits.
+
 - Owner requested committing and pushing all P5 files to a new branch named
   `P5`. This explicitly supersedes previous uncommitted/unpushed instructions.
 - Checkpoint includes P5-A/B/C/D implementation, forms/resources, tests/tools

@@ -2,6 +2,19 @@
 
 ## P5 checkpoint publication — 6 December 2026
 
+**Published successfully:** checkpoint `cb8d5cd` contains 73 changed files
+(9,871 insertions, 19 deletions). `git push -u origin P5` succeeded and configured
+tracking of `origin/P5`. Branch:
+[P5 on GitHub](https://github.com/rewisPage/ManilaTMO/tree/P5).
+This publication receipt is recorded in a subsequent documentation-only commit.
+No main merge or force push was performed.
+
+The staged whole-checkpoint whitespace check exposed one pre-existing extra
+blank line at EOF in `TicketUpdateForm.Designer.cs:654` and exited 2.
+The Designer was preserved unchanged; this cosmetic finding did not invalidate
+the previously passed build/tests. Earlier tracked-only whitespace checks did
+not include that then-untracked file.
+
 Owner explicitly requested: "Now commit and push all P5 Files to the github under
 a new checkpoint branch name P5, update its .md file about this operation."
 This supersedes earlier publication holds. Requested branch: **`P5`**, based on

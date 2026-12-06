@@ -4,6 +4,11 @@ Last updated: **6 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **P5 checkpoint published:** `cb8d5cd`, 73 files, pushed successfully to
+  `origin/P5` with upstream tracking. Publication receipt is in
+  [P5_VERIFICATION.md](P5_VERIFICATION.md). No main merge or P6. Earlier
+  uncommitted/unpushed statements below describe historical phase work.
+
 - **6 December: owner authorized publishing the combined P5 checkpoint as `P5`.**
   This supersedes earlier hold-commit/push instructions for P5. Scope includes
   all P5-A/B/C/D source, forms/resources, tests, tools and documentation.
