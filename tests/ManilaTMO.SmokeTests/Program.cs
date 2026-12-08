@@ -7,7 +7,7 @@ using ManilaTMO.WinForms.Services;
 
 namespace ManilaTMO.SmokeTests;
 
-// Deliberately a dependency-free executable, not a dotnet test / xUnit project.
+// Console smoke-test runner, with PdfPig for independent PDF inspection; no xUnit runner.
 internal static class Program
 {
     private const string ValidConnection =
@@ -17,6 +17,24 @@ internal static class Program
     private static async Task<int> Main(string[] args)
     {
         string repository = FindRepository();
+        if (args.Any(a => a.StartsWith("--reports-integration", StringComparison.Ordinal)))
+            return await ReportIntegrationTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--reports-pdf", StringComparison.Ordinal)))
+            return await ReportPdfTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--reports", StringComparison.Ordinal)))
+            return await ReportTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--ticket-delete", StringComparison.Ordinal)))
+            return await TicketDeleteTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--ticket-update", StringComparison.Ordinal)))
+            return await TicketUpdateTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--ticket-read", StringComparison.Ordinal)))
+            return await TicketReadTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--photos", StringComparison.Ordinal)))
+            return await PhotoTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--tickets-ui", StringComparison.Ordinal)))
+            return await TicketUiTests.RunAsync(args, repository);
+        if (args.Any(a => a.StartsWith("--tickets", StringComparison.Ordinal)))
+            return await TicketTests.RunAsync(args, repository);
         if (args.Any(a => a.StartsWith("--catalog-expansion", StringComparison.Ordinal)))
             return await CatalogExpansionTests.RunAsync(args, repository);
         if (args.Any(a => a.StartsWith("--catalog", StringComparison.Ordinal)))

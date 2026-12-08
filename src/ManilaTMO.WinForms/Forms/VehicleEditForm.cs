@@ -1,6 +1,6 @@
-using System.ComponentModel;
 using ManilaTMO.WinForms.Models;
 using ManilaTMO.WinForms.Services;
+using System.ComponentModel;
 
 namespace ManilaTMO.WinForms.Forms;
 
@@ -118,8 +118,14 @@ public partial class VehicleEditForm : Form
         if (result.Success) { _dirty = false; VehicleSaved?.Invoke(this, EventArgs.Empty); Close(); return; }
         if (result.Errors is not null)
             foreach (var error in result.Errors)
-                errorProvider.SetError(error.Key switch { "PlateNumber" => plateTextBox, "VehicleType" => typeTextBox,
-                    "VehicleColor" => colorTextBox, "VehicleMake" => makeTextBox, _ => ownerLicenseTextBox }, error.Value);
+                errorProvider.SetError(error.Key switch
+                {
+                    "PlateNumber" => plateTextBox,
+                    "VehicleType" => typeTextBox,
+                    "VehicleColor" => colorTextBox,
+                    "VehicleMake" => makeTextBox,
+                    _ => ownerLicenseTextBox
+                }, error.Value);
         Busy(false);
     }
     private bool DiscardConfirmed() => !_dirty || MessageBox.Show(this, "Discard unsaved vehicle changes?", "Vehicle details",

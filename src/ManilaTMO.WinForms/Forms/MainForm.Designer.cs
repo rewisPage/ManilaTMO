@@ -264,6 +264,7 @@ partial class MainForm
         ticketsButton.TabIndex = 6;
         ticketsButton.Text = "Driver Violations";
         ticketsButton.UseVisualStyleBackColor = false;
+        ticketsButton.Click += ticketsButton_Click;
         // 
         // reportsButton
         // 

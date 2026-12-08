@@ -43,6 +43,22 @@ public sealed class SessionContext
 
     internal void EndAttempt() { lock (_gate) _attemptActive = false; }
 
+    // The decision to admit a commit is ordered against Clear/TryBeginAttempt.
+    // Once admitted, a server commit may finish after logout; it always belongs
+    // to this exact captured identity. No monitor is held while awaiting SQL.
+    internal bool TryAuthorizeTicketCommit(AuthenticatedSession identity, CancellationToken token)
+    {
+        lock (_gate)
+            return !token.IsCancellationRequested && ReferenceEquals(_current, identity);
+    }
+
+    // Same admission boundary as ticket commits; do not hold the session monitor during filesystem I/O.
+    internal bool TryAuthorizeReportExport(AuthenticatedSession identity, CancellationToken token)
+    {
+        lock (_gate)
+            return !token.IsCancellationRequested && ReferenceEquals(_current, identity);
+    }
+
     internal void Clear()
     {
         bool ended;

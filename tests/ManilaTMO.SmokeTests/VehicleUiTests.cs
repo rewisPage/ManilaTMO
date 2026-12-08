@@ -37,7 +37,18 @@ internal static class VehicleUiTests
             Require(grid.Columns.Count == 8 && !grid.AutoGenerateColumns);
             Require(grid.DataSource is BindingSource { DataSource: Type type } && type == typeof(VehicleRecord));
             Require(grid.Columns.Cast<DataGridViewColumn>().Select(c => c.DataPropertyName).SequenceEqual(new[] { "PlateNumber", "VehicleType", "VehicleColor", "VehicleMake", "OwnerLicenseNumber", "OwnerName", "OwnerStatus", "Status" }));
-            Require(C<GroupBox>(edit, "vehicleDetailsGroup").Controls.Count == 1 && C<GroupBox>(edit, "registeredOwnerGroup").Controls.Count == 1);
+            // Owner-reviewed layout uses cards in place of the former GroupBoxes.
+            // Verify actual containment and required fields, not detached legacy controls.
+            var vehicleCard = C<Panel>(edit, "vehicleDetailsCard");
+            var ownerCard = C<Panel>(edit, "registeredOwnerCard");
+            var fields = C<TableLayoutPanel>(edit, "fieldsPanel");
+            Require(vehicleCard.Parent == fields && ownerCard.Parent == fields);
+            Require(vehicleCard.Controls.Count == 1 && vehicleCard.Controls[0] == C<TableLayoutPanel>(edit, "vehicleDetailsLayout"));
+            Require(ownerCard.Controls.Count == 1 && ownerCard.Controls[0] == C<TableLayoutPanel>(edit, "ownerLayout"));
+            foreach (string field in new[] { "plateTextBox", "typeTextBox", "colorTextBox", "makeTextBox" })
+                Require(C<TextBox>(vehicleCard, field) == C<TextBox>(edit, field));
+            Require(C<TextBox>(ownerCard, "ownerLicenseTextBox") == C<TextBox>(edit, "ownerLicenseTextBox"));
+            Require(C<Button>(ownerCard, "findOwnerButton") == C<Button>(edit, "findOwnerButton"));
             Require(C<TextBox>(edit, "plateTextBox").MaxLength == 20 && C<Panel>(edit, "scrollPanel").AutoScroll);
             list.Dispose(); list.Dispose(); edit.Dispose(); edit.Dispose();
         });
