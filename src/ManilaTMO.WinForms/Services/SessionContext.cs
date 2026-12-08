@@ -52,6 +52,13 @@ public sealed class SessionContext
             return !token.IsCancellationRequested && ReferenceEquals(_current, identity);
     }
 
+    // Same admission boundary as ticket commits; do not hold the session monitor during filesystem I/O.
+    internal bool TryAuthorizeReportExport(AuthenticatedSession identity, CancellationToken token)
+    {
+        lock (_gate)
+            return !token.IsCancellationRequested && ReferenceEquals(_current, identity);
+    }
+
     internal void Clear()
     {
         bool ended;

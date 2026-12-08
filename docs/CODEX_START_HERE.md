@@ -1,6 +1,203 @@
 # Codex handoff — Manila-TMO Driver Violations Management System
 
-## Current handoff — 6 December 2026
+## Current handoff — 8 December 2026
+
+**Publication authorization update:** the owner now explicitly requests staging
+and committing all P6 work, pushing branch `P6` and merging it into `main`.
+Earlier no-publication instructions are superseded for these operations. The
+tested source manifest matches 272/272 files; no implementation change or new
+test run is claimed for publication. Retain remaining manual-check limitations
+and stop before P7. Record confirmed publication results when available.
+
+**P6-D implementation and automated verification complete. Stop after P6.**
+Read [P6_VERIFICATION.md](P6_VERIFICATION.md) for the ten-report acceptance matrix,
+timings, limitations and checkpoint proposal, and
+[P6_D_VERIFICATION.md](P6_D_VERIFICATION.md) for exact commands and receipts.
+The owner approved P6-D and its bounded rollback-only contract.
+
+Final full rebuilding gate **42/42**, zero failures/timeouts, **24 existing
+warnings/zero errors**: `tmp/regression-20261208-125056-d4cd8e67/`. New independent
+integration **14/14**; separate scratch rollback **23/23**. Production report
+code/layout required no changes. Existing SQL rows/photos/history, owner
+Designers/assets, prior P6 files and P5 remain preserved. Keep the empty preview
+resource that appeared during continuation; its presence is not a Designer pass.
+
+Owner accepted all ten PDF appearances and explicitly confirmed checklist items
+3 (logout with Reports/preview open) and 4 (MainForm navigation). Manual grid/
+filter/sort/charge counts, specific multi-page/PHP review and an actual ReportsForm
+Designer save/close/reopen remain unreported. Rerun the full gate after Designer
+changes. Do not turn automated checks into unreported owner acceptance.
+
+Remain on `codex/p6-a-report-services`, HEAD/P5 `35b376ff`. Combined P6 work is
+uncommitted. No commit/push/merge, branch switch, durable-fixture rerun or P7 is
+authorized. Earlier handoffs below describe their historical stages.
+
+## Previous P6-D planning handoff — 8 December 2026
+
+**P6-C PDF appearance accepted by owner; P6-D plan awaits execution approval.**
+The owner reports that all report types look fine in PDF format and authorizes
+preparing the P6-D plan. Read [P6_D_PLAN.md](P6_D_PLAN.md). It covers the ten-report
+matrix, historical scenarios, fresh full regression, separate load/preview/save
+benchmarks, preservation, manual review and consolidated P6 documentation.
+
+Proposed execution reuses existing tests, adds one read-only integration mode,
+and extends report rollback assertions under the explicit new-fixture contract
+for `ManilaTMO_P1A_Verification`. No SQL writes to the application database,
+durable-fixture reruns, new packages or UI redesign. **Wait for approval of P6-D
+execution and the rollback-only contract before implementing/running tests.**
+
+All **270/270** P6-C final source hashes remain unchanged in this planning turn.
+No new build, test or SQL connection is claimed. Latest actual gate remains
+**41/41**, 24 existing warnings/zero errors at
+`tmp/regression-20261208-063714-6de063a0/`. Retain previous P6 receipts and owner
+Designer/assets/data/photo history. Same branch `codex/p6-a-report-services`;
+HEAD/P5 `35b376ff`. No commit/push/merge, branch switch or P7 authorization.
+
+Record only the owner's PDF-appearance acceptance now; remaining manual grid,
+lifecycle/navigation and actual Designer round-trip checks are separate. Earlier
+pending-PDF-review and no-P6-D entries below describe their historical stage.
+
+## Previous custom-preview handoff — 8 December 2026
+
+**P6-C finalized with the explicitly approved custom PDF preview.** The owner
+paused to consider PrintPreviewDialog, then chose to continue and finalize the
+custom window. Read [P6_C_PREVIEW_VERIFICATION.md](P6_C_PREVIEW_VERIFICATION.md)
+for implementation, commands, retained initial failures and final receipts.
+
+The flow is **Preview PDF -> review/zoom/pages -> Save PDF...**. Close without
+saving leaves no file. Save cancellation/failure permits retry in the same preview.
+Preparation is asynchronous and memory-only; saving copies the prepared PDF
+without another query/render or timestamp change. All ten reports retain the
+complete applied snapshot, existing logo/header, historical fines and filters.
+No additional packages or Designer/resx edits were needed.
+
+Fresh rebuilding gate **41/41**, zero timeouts, **24 existing warnings/zero
+errors**: `tmp/regression-20261208-063714-6de063a0/`. PDF **27/27**, preview/UI
+**11/11**, SQL/PDF **13/13**. Existing report service/UI **23/23**, **15/15**;
+report SQL and SQL/UI both **16/16**. Source manifest: 270 entries under
+`tmp/p6-c-preview/final-source-manifest.json`. Final report artifacts and rendered
+review copies are under `tmp/p6-c-preview/review/`; original receipts are retained.
+
+Preserve all P6 work, owner Designers/assets, SQL data/photos/history and P5.
+Branch remains `codex/p6-a-report-services`; HEAD/P5 remain `35b376ff`.
+Owner hands-on review of the final preview, physical printing and an actual
+Visual Studio Designer round trip are unreported. No commit/push/merge, branch
+switch or P6-D is authorized. Rerun the gate after any Designer save.
+
+## Previous export-only handoff — 8 December 2026
+
+**Approved P6-C PDF export implemented and verified; owner PDF review pending.** The owner
+approved P6_C_PLAN and both named packages, and specifically required a shared
+professional header with the existing logo. Read
+[P6_C_VERIFICATION.md](P6_C_VERIFICATION.md) for current results and initial
+failures; retain the original planning/verification history.
+
+All ten variants export the active applied immutable snapshot, with every row,
+shared formatting, exact-driver filters and recorded fines. No SQL re-query.
+Every page shares the unchanged embedded owner logo, report identity, Manila
+timestamp and footer. Ordinary entries paginate together; exceptionally long
+text can continue. Save/overwrite/cancel/logout and independent PDF content tests
+are integrated. The full rebuilding gate now includes three PDF modes.
+
+Final gate: **41/41**, no timeouts, **24 existing warnings/zero errors** at
+`tmp/regression-20261208-014156-3e3c00ba/`. PDF **25/25**, PDF UI **7/7**,
+SQL/PDF **13/13**; all prior report service/UI/SQL checks also passed. All 267
+final source-manifest entries match (`tmp/p6-c/final-source-manifest.json`).
+Review samples and PNGs are local ignored artifacts in `tmp/p6-c/review/`.
+
+Preserve all earlier P6 files, owner Designers/resources, SQL data, photographs,
+fine history and P5. Remain on `codex/p6-a-report-services`, HEAD/P5 `35b376ff`.
+Owner manual PDF review is the next acceptance step after verification. No
+commit/push/merge, branch switch or P6-D is authorized. An actual Visual Studio
+Designer round trip remains unreported; rerun the gate after any Designer save.
+Earlier stop-before-P6-C and pending-plan text below is historical.
+
+## Previous planning handoff — 7 December 2026
+
+**P6-B finalized after owner-reported UI acceptance; P6-C plan awaits approval.**
+The owner reviewed the redesigned report form and reports it is working fine.
+Record that acceptance without claiming an independently observed UI session or
+a specific Visual Studio Designer save/close/reopen. See the finalization receipt
+in [P6_B_REDESIGN_VERIFICATION.md](P6_B_REDESIGN_VERIFICATION.md).
+
+Read [P6_C_PLAN.md](P6_C_PLAN.md) before further work. It proposes QuestPDF
+2026.9.2 for local snapshot-only PDF generation and test-only PdfPig 0.1.16 for
+independent content inspection. It covers licensing, all-row export semantics,
+readable layouts, atomic file publication, session cancellation and regression
+verification. **STOP for owner approval of this plan and named packages.**
+No P6-C code/package change or P6-D execution is authorized yet.
+
+All 232 final P6-B source-manifest entries still match; no new build or SQL test
+was run in this documentation/planning turn. The last final gate remains 38/38,
+24 existing warnings/zero errors at `tmp/regression-20261207-140808-743b1c71/`.
+Preserve all P6 files, pending owner edits, SQL data, photos and historical fines.
+Stay on `codex/p6-a-report-services`; HEAD/P5 remain `35b376ff`. No commit, push,
+merge or branch change. Rerun the full gate after any subsequent Designer save.
+Earlier pending UI acceptance and P6-C prohibitions below are historical;
+only P6-C planning has now been authorized.
+
+## Previous redesign implementation handoff — 7 December 2026
+
+**Approved P6-B Report Center redesign implemented and verified.** The
+owner reviewed the first interface and requested recreation using the supplied
+tabbed reference. Approval includes management-specific searches and exact-driver
+history. Read [P6_B_REDESIGN_PLAN.md](P6_B_REDESIGN_PLAN.md) and
+[P6_B_REDESIGN_VERIFICATION.md](P6_B_REDESIGN_VERIFICATION.md).
+
+Five tabs, ten report variants, automatic defaults, remembered per-tab results,
+pending/applied filters and 50-row display pages over complete snapshots are
+implemented. Driver search requires explicit name/license selection; SQL uses
+DriverID and includes inactive historical drivers. Generic searches use bounded,
+escaped parameters. Export PDF remains disabled. Targeted service **23/23**, UI
+**15/15**, read-only SQL **16/16**, SQL/UI **16/16** passed, including SQL/photo
+preservation. Final rebuilding gate **38/38**, no timeouts, **24 existing warnings/
+zero errors**: `tmp/regression-20261207-140808-743b1c71/`. All 232 final manifest
+entries match (`tmp/p6-b-redesign/final-source-manifest.json`).
+
+Stay on codex/p6-a-report-services; P5/HEAD remain 35b376ff. No SQL mutation,
+scratch/durable rerun, package/schema change, commit/push/merge or P6-C. Request
+owner review of the redesigned form and real Visual Studio Designer round trip;
+rerun the full gate after a Designer save. Earlier first-layout receipts below
+are historical and must not be substituted for redesign verification.
+
+## Previous first-layout handoff — 7 December 2026
+
+**P6-B implemented and automated verification complete; owner IDE review pending.**
+Read [P6_B_PLAN.md](P6_B_PLAN.md) and [P6_B_VERIFICATION.md](P6_B_VERIFICATION.md).
+One authenticated ReportsForm displays all ten complete P6-A snapshots, explicit
+typed virtual columns and applied metadata. Pending inputs are distinguished;
+reset, refresh, cancellation, retry, navigation and logout are covered. Targeted
+UI **12/12**, SQL/UI **14/14**, all-ten-table/photo preservation passed. Final
+expanded rebuilding gate **38/38**, no timeouts, **24 existing warnings/zero
+errors**: `tmp/regression-20261207-003501-7e5634db/`. All 231 source-manifest
+entries match the final tested tree (`tmp/p6-b/final-source-manifest.json`).
+
+Stay on `codex/p6-a-report-services` with P5 `35b376ff` unchanged. Existing
+Designers/resources remain byte-preserved. No SQL writes, rollback/durable suites,
+PDF packages/export, P6-C/D/P7, commit/push or merge. Request actual owner
+Visual Studio inspection and rerun the full gate after a Designer save. Stop
+before P6-C; approval for P6-B does not authorize publication. Earlier entries
+below are historical and do not override this scope.
+
+## Previous handoff — 6 December 2026
+
+**P6-A implemented and verified; owner dataset review pending.** Read
+[P6_A_PLAN.md](P6_A_PLAN.md) and [P6_A_VERIFICATION.md](P6_A_VERIFICATION.md).
+The owner also explicitly approved the branch and rollback-only scratch tests.
+Current branch: `codex/p6-a-report-services`, based on published P5 `35b376ff`.
+Preserve all prior production/Designer/assets and SQL data. No ReportsForm,
+PDF packages/export, P6-B/C/D, P7, commit/push or main merge is authorized.
+Final gate **36/36**, **24 existing warnings/zero errors**, no timeouts; report
+service **21/21**, read-only SQL **14/14**, rollback SQL **21/21**. Evidence:
+`tmp/regression-20261206-224631-dcfd57f6/`. Live ten-report datasets:
+`tmp/p6-a/b3573f58911546e0b496eab3a3ab171d/`. Request owner dataset acceptance
+and stop before P6-B. No independent report UI/Designer/PDF check is claimed.
+
+The owner now reports all seven final P5 manual acceptance checks worked,
+including search, details, editing, password confirmation, navigation, logout
+and Visual Studio Designer checks. Record this as **owner-reported acceptance**,
+not independent observation. Earlier pending-review/authorization entries below
+are historical and do not override the current P6-A authorization.
 
 **P5 is now committed and pushed:** checkpoint `cb8d5cd` on `P5` tracks
 `origin/P5`. All 73 pending P5 files were included; local ignored evidence remains.

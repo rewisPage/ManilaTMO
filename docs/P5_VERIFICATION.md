@@ -1,5 +1,16 @@
 # Consolidated P5 verification
 
+## Owner-reported final P5 acceptance - 6 December 2026
+
+In the P6 planning request, the owner confirmed that all seven final P5 manual
+acceptance checks worked correctly, including ticket search, read-only details,
+editing, password confirmation, navigation, logout and Visual Studio Designer
+checks. Record this as **owner-reported P5 manual acceptance**. Codex did not
+independently observe those manual actions. Earlier pending/unreported review
+wording below describes the prior state and is retained as historical evidence.
+This documentation update is part of approved P6-A implementation, not a new
+P5 test run or publication. Subsequent Designer edits still require a fresh gate.
+
 ## P5 checkpoint publication — 6 December 2026
 
 **Published successfully:** checkpoint `cb8d5cd` contains 73 changed files

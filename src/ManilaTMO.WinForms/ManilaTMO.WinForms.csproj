@@ -13,6 +13,9 @@
   <ItemGroup>
     <InternalsVisibleTo Include="ManilaTMO.SmokeTests" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.7" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <EmbeddedResource Include="../../assets/ManilaTMO-Logo.png" LogicalName="ManilaTMO.ReportLogo.png" />
+    <None Update="Licenses/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

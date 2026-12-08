@@ -1,5 +1,13 @@
 # P5-D integration verification
 
+## Subsequent owner-reported acceptance - 6 December 2026
+
+The owner has now confirmed all seven final P5 manual checks worked correctly:
+ticket search, read-only details, editing, password confirmation, navigation,
+logout and Visual Studio Designer checks. This is **owner-reported acceptance**,
+not independent Codex observation. Earlier pending-review statements below are
+historical. Recorded during the next authorized documentation update (P6-A).
+
 6 December 2026 (Asia/Manila). Owner approved execution of
 [P5_D_PLAN.md](P5_D_PLAN.md), including ordinary rollback-only tests.
 Automated verification is complete; final owner integration/Designer review

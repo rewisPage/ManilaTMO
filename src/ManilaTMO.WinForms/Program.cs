@@ -53,7 +53,9 @@ internal static class Program
                 () => new TicketService(new Configuration.ConnectionSettingsProvider(), session, logger),
                 () => new TicketReadService(new Configuration.ConnectionSettingsProvider(), session, logger),
                 () => new TicketUpdateService(new Configuration.ConnectionSettingsProvider(), session, logger),
-                () => new TicketDeleteService(new Configuration.ConnectionSettingsProvider(), confirmation, session, logger));
+                () => new TicketDeleteService(new Configuration.ConnectionSettingsProvider(), confirmation, session, logger),
+                () => new ReportService(new Configuration.ConnectionSettingsProvider(), session, logger),
+                () => new ReportPdfExportService(session, logger));
             Application.Run(context);
         }
         catch (Exception exception)

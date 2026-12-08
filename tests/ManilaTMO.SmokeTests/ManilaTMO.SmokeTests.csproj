@@ -6,8 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>12.0</LangVersion>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.16" />
     <Compile Include="../../tools/ManilaTMO.DatabaseSetup/PasswordHash.cs" Link="Provisioning/PasswordHash.cs" />
     <ProjectReference Include="../../src/ManilaTMO.WinForms/ManilaTMO.WinForms.csproj" />
   </ItemGroup>

@@ -26,6 +26,9 @@ public partial class MainForm : Form
     private readonly Func<ITicketUpdateService>? _ticketUpdateFactory;
     private readonly Dictionary<int, TicketUpdateForm> _ticketUpdates = new();
     private readonly Func<ITicketDeleteService>? _ticketDeleteFactory;
+    private readonly Func<IReportService>? _reportFactory;
+    private readonly Func<IReportPdfExportService>? _reportPdfFactory;
+    private ReportsForm? _reports;
     private readonly Dictionary<int, PasswordConfirmDialog> _ticketDeletes = new();
     private bool _invalidated, _cleaned;
     public event EventHandler? LogoutRequested;
@@ -36,7 +39,8 @@ public partial class MainForm : Form
     public MainForm(SessionContext session, Func<PersonnelService>? personnelFactory = null, Func<DriverService>? driverFactory = null,
         Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null,
         Func<ITicketEntryService>? ticketFactory = null, Func<ITicketReadService>? ticketReadFactory = null,
-        Func<ITicketUpdateService>? ticketUpdateFactory = null, Func<ITicketDeleteService>? ticketDeleteFactory = null)
+        Func<ITicketUpdateService>? ticketUpdateFactory = null, Func<ITicketDeleteService>? ticketDeleteFactory = null,
+        Func<IReportService>? reportFactory = null, Func<IReportPdfExportService>? reportPdfFactory = null)
     {
         _identity = session.Current ?? throw new InvalidOperationException("An authenticated session is required.");
         _session = session;
@@ -49,6 +53,8 @@ public partial class MainForm : Form
         _ticketReadFactory = ticketReadFactory;
         _ticketUpdateFactory = ticketUpdateFactory;
         _ticketDeleteFactory = ticketDeleteFactory;
+        _reportFactory = reportFactory;
+        _reportPdfFactory = reportPdfFactory;
         InitializeComponent();
         personnelButton.Enabled = profileButton.Enabled = personnelFactory is not null;
         driversButton.Enabled = driverFactory is not null;
@@ -56,6 +62,8 @@ public partial class MainForm : Form
         violationsButton.Enabled = violationFactory is not null;
         enforcersButton.Enabled = enforcerFactory is not null;
         ticketsButton.Enabled = ticketFactory is not null && ticketReadFactory is not null;
+        reportsButton.Enabled = reportFactory is not null;
+        reportsButton.Click += reportsButton_Click;
         identityLabel.Text = _identity.DisplayName + "  |  " + _identity.PersonnelNumber;
         session.SessionEnded += SessionEnded;
     }
@@ -74,6 +82,14 @@ public partial class MainForm : Form
     }
 
     private void logoutButton_Click(object? sender, EventArgs e) => LogoutRequested?.Invoke(this, EventArgs.Empty);
+
+    private void reportsButton_Click(object? sender, EventArgs e)
+    {
+        if (_reportFactory is null || _identity is null || !ReferenceEquals(_session?.Current, _identity)) return;
+        if (_reports is { IsDisposed: false }) { if (!_reports.Visible) _reports.Show(this); _reports.Activate(); return; }
+        _reports = new ReportsForm(_reportFactory(), _reportPdfFactory?.Invoke());
+        _reports.Show(this);
+    }
 
     private void ticketsButton_Click(object? sender, EventArgs e)
     {
@@ -236,6 +252,7 @@ public partial class MainForm : Form
         _enforcers?.Dispose();
         _ticket?.Dispose();
         _tickets?.Dispose();
+        _reports?.Dispose();
         foreach (var editor in _ticketUpdates.Values) editor.Dispose();
         _ticketUpdates.Clear();
         foreach (var dialog in _ticketDeletes.Values) dialog.Dispose();

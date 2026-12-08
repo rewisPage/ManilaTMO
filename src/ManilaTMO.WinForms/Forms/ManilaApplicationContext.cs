@@ -17,6 +17,8 @@ public sealed class ManilaApplicationContext : ApplicationContext
     private readonly Func<ITicketReadService>? _ticketReadFactory;
     private readonly Func<ITicketUpdateService>? _ticketUpdateFactory;
     private readonly Func<ITicketDeleteService>? _ticketDeleteFactory;
+    private readonly Func<IReportService>? _reportFactory;
+    private readonly Func<IReportPdfExportService>? _reportPdfFactory;
     private bool _exiting;
     internal Form? ActiveForm { get; private set; }
 
@@ -24,7 +26,8 @@ public sealed class ManilaApplicationContext : ApplicationContext
         SessionContext session, IExceptionLogger logger, Func<PersonnelService>? personnelFactory = null,
         Func<DriverService>? driverFactory = null, Func<VehicleService>? vehicleFactory = null, Func<ViolationService>? violationFactory = null, Func<TrafficEnforcerService>? enforcerFactory = null,
         Func<ITicketEntryService>? ticketFactory = null, Func<ITicketReadService>? ticketReadFactory = null,
-        Func<ITicketUpdateService>? ticketUpdateFactory = null, Func<ITicketDeleteService>? ticketDeleteFactory = null)
+        Func<ITicketUpdateService>? ticketUpdateFactory = null, Func<ITicketDeleteService>? ticketDeleteFactory = null,
+        Func<IReportService>? reportFactory = null, Func<IReportPdfExportService>? reportPdfFactory = null)
     {
         _authentication = authentication;
         _session = session;
@@ -38,6 +41,8 @@ public sealed class ManilaApplicationContext : ApplicationContext
         _ticketReadFactory = ticketReadFactory;
         _ticketUpdateFactory = ticketUpdateFactory;
         _ticketDeleteFactory = ticketDeleteFactory;
+        _reportFactory = reportFactory;
+        _reportPdfFactory = reportPdfFactory;
         var checker = new ConnectionCheckForm(connection, logger);
         checker.ConnectionSucceeded += (_, _) => ShowLogin();
         SwitchTo(checker);
@@ -50,7 +55,7 @@ public sealed class ManilaApplicationContext : ApplicationContext
         login.Authenticated += (_, _) =>
         {
             if (_exiting || !ReferenceEquals(ActiveForm, login) || !_session.IsAuthenticated) return;
-            var main = new MainForm(_session, _personnelFactory, _driverFactory, _vehicleFactory, _violationFactory, _enforcerFactory, _ticketFactory, _ticketReadFactory, _ticketUpdateFactory, _ticketDeleteFactory);
+            var main = new MainForm(_session, _personnelFactory, _driverFactory, _vehicleFactory, _violationFactory, _enforcerFactory, _ticketFactory, _ticketReadFactory, _ticketUpdateFactory, _ticketDeleteFactory, _reportFactory, _reportPdfFactory);
             main.SessionInvalidated += (_, _) => { if (ReferenceEquals(ActiveForm, main)) ShowLogin(); };
             main.LogoutRequested += (_, _) =>
             {
