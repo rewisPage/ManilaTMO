@@ -4,6 +4,14 @@ Last updated: **8 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
 
+- **8 December: P6 published and merged into main.** Checkpoint `ef9557c`
+  contains 74 reviewed files on GitHub branch `P6`. Merge `b7320d9` is pushed to
+  `main`; its tree equals the P6 checkpoint, with existing P4/P5 history retained.
+  P5 remains `35b376ff`. The workspace is on `main`. A documentation-only receipt
+  follows the merge. See [P6_VERIFICATION.md](P6_VERIFICATION.md) for the publication
+  commands, connector fallback and remaining manual checks. No source changes,
+  SQL writes, new test run or P7 work occurred during publication.
+
 - **8 December: owner authorized P6 GitHub publication.** Stage and commit the
   completed P6 work on the explicitly requested branch `P6`, push to origin and
   merge into `main`. This supersedes earlier publication restrictions only;

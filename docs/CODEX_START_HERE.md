@@ -2,6 +2,15 @@
 
 ## Current handoff — 8 December 2026
 
+**P6 is published and merged.** GitHub branch `P6` contains checkpoint `ef9557c`
+(74 files). `main` contains merge `b7320d9`, whose tree equals that checkpoint,
+plus the subsequent documentation-only publication receipt. Workspace is on
+`main`; P5 remains `35b376ff`. See [P6_VERIFICATION.md](P6_VERIFICATION.md).
+No new tests or source changes during publication; the verified P6-D results
+and remaining manual-check limitations below still apply. Stop before P7.
+
+## Previous publication authorization and P6-D handoff — 8 December 2026
+
 **Publication authorization update:** the owner now explicitly requests staging
 and committing all P6 work, pushing branch `P6` and merging it into `main`.
 Earlier no-publication instructions are superseded for these operations. The

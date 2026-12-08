@@ -1,5 +1,18 @@
 # Implementation changelog
 
+## 2026-12-08 - P6 published on GitHub and merged into main
+
+- Committed 74 reviewed files as `ef9557c` on the requested branch `P6` and
+  successfully ran `git push -u origin P6`. No runtime data/artifacts were added.
+- GitHub connector PR creation returned HTTP 403, resource not accessible by
+  integration. Used native Git instead: fetched, switched to main, synchronized
+  with `--ff-only`, merged `P6` with `--no-ff`, then pushed `main`. No PR was created.
+  Merge `b7320d9` has exactly the P6 tree and preserves existing P4/P5 ancestry.
+- Initial sandboxed fetch and remote verification lacked filesystem/network
+  access; elevated retries succeeded. No forced update, branch deletion, SQL
+  mutation or implementation change. P5 remains `35b376ff`. Publication receipts
+  are in [P6_VERIFICATION.md](P6_VERIFICATION.md); P7 remains unauthorized.
+
 ## 2026-12-08 - P6 checkpoint publication authorized
 
 - Owner requested staging/committing P6, pushing the exact branch name `P6` and

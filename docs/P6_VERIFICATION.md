@@ -2,8 +2,33 @@
 
 Date: 8 December 2026 (Asia/Manila).
 Status: **P6-D implementation and automated verification complete**; remaining
-manual acceptance is tracked separately below. Subsequent owner authorization
-permits committing/pushing branch `P6` and merging into `main`; P7 is not authorized.
+manual acceptance is tracked separately below. **Published on branch `P6` and
+merged into `main` by owner authorization.** P7 is not authorized.
+
+## GitHub publication receipt — 8 December 2026
+
+- Checkpoint [ef9557c](https://github.com/rewisPage/ManilaTMO/commit/ef9557c5b6185003b5422fff4044b2c992507147):
+  74 reviewed files, all P6 implementation/tests/docs/licenses and P6-A's P5
+  acceptance notes. `git switch -c P6`, explicit `git add`, `git commit` and
+  `git push -u origin P6` succeeded. [P6 branch](https://github.com/rewisPage/ManilaTMO/tree/P6).
+- GitHub connector PR creation returned HTTP 403 (resource not accessible by
+  integration); no PR was created. Native Git completed the authorized merge:
+  `git fetch origin`, `git switch main`, `git merge --ff-only origin/main`,
+  `git merge --no-ff P6`, then `git push origin main` all succeeded.
+- Merge [b7320d9](https://github.com/rewisPage/ManilaTMO/commit/b7320d9dd3649b699fc8fbf46072bec6b023c60a)
+  preserves the existing P4/P5 ancestry because remote main was still at P3-D.
+  `git diff --quiet P6 main` confirmed the merge tree equals the checkpoint.
+  P5 remains `35b376ff1abc12d14df698d9affca62b2d5ec31a`; no history rewrite.
+- `git ls-remote origin refs/heads/P6 refs/heads/main` confirmed checkpoint and
+  merge refs after publication. Initial sandboxed fetch/remote verification
+  failed for filesystem/network access; elevated retries succeeded. GitHub
+  reported no push-triggered workflow runs for the checkpoint; no remote CI pass
+  is claimed. Existing local P6-D gate remains 42/42, with 24 warnings/zero errors.
+- No source edits or new tests during publication; 272/272 tested source hashes
+  matched before staging. Staged whitespace findings are recorded below and
+  preserved. Runtime PDFs, SQL data, photographs and local settings are excluded.
+  This documentation-only receipt follows the merge on main. Remaining manual
+  checks are unchanged; no P7 work was started.
 
 ## Requirements and implementation
 
