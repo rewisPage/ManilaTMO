@@ -1,19 +1,30 @@
 # Manila-TMO Driver Violations Management System
 
-Event-Driven Programming coursework. **P0-P3.5 are implemented and published.
-P4-A ticket-recording backend is implemented and verified, including separately
-approved isolated commit/concurrency tests. The P4-B Ticket Entry interface is
-implemented and owner-reviewed; its separately approved durable UI save tests
-passed 6/6. [Verification](docs/P4_B_VERIFICATION.md) records results and limits.
-P4-C optional photograph support is implemented: [verification](docs/P4_C_VERIFICATION.md)
-records the regression gate and authorized rollback tests. The owner reviewed the
-updated Ticket Edit Form and confirmed photo attachment; read-only verification
-confirmed the resulting ticket, two saved charges and its finalized JPEG. The separately approved
-[durable photo test package](docs/P4_C_COMMIT_TEST_PLAN.md) ran once: **7/7 passed**.
-[Combined P4 acceptance](docs/P4_VERIFICATION.md) is complete for the owner-authorized
-checkpoint **P4**, containing all three subphases and preserved owner form edits.**
-See [current status](docs/PROJECT_STATUS.md), [P4-A verification](docs/P4_A_VERIFICATION.md)
-and [the isolated test execution record](docs/P4_A_COMMIT_TEST_PLAN.md).
+Event-Driven Programming coursework in C# Windows Forms (.NET 8) and local SQL
+Server. **P0-P6 are implemented; P6 is published and merged into main. P7-A/B/C
+and P7-D documentation/automated verification are complete. The owner accepted
+the listed published-app checks; the full live write rehearsal remains pending
+separate approval. P7 is not yet declared fully accepted.**
+The current P7 work and owner UI customizations remain uncommitted. See
+[current status](docs/PROJECT_STATUS.md) and [P7 verification](docs/P7_VERIFICATION.md)
+for actual results and remaining manual/operational checks.
+
+Operational guides:
+
+- [Database setup and existing-installation checks](docs/DATABASE_SETUP_GUIDE.md)
+- [Manual SQL/photo backup and isolated restore](docs/BACKUP_RESTORE_GUIDE.md)
+- [Fictional demonstration-data readiness](docs/DEMO_DATA_READINESS.md)
+- [Executable installation and publishing](docs/DEPLOYMENT_GUIDE.md)
+- [Capstone delivery index and exact release checksum](docs/CAPSTONE_DELIVERY.md)
+- [Final acceptance checklist](docs/FINAL_ACCEPTANCE_CHECKLIST.md)
+- [Demo script and separately gated write-rehearsal proposal](docs/DEMO_SCRIPT.md)
+
+These guides do not authorize database writes, backup/restore or Git publication.
+P7-D follows its [approved plan](docs/P7_D_PLAN.md). Fresh full regression passed
+43/43 and package verification 11/11; the rebuild has 26 existing warnings and
+zero errors. See [actual P7-D results](docs/P7_D_VERIFICATION.md). The 17-row
+isolated write rehearsal still requires separate approval. Optional P8 remains
+unauthorized. Preserve existing records, photographs and owner-designed forms.
 
 The professor's [case study](docs/Case_Study_7.pdf) defines the course requirements;
 [the approved plan](docs/System_Planning_Analysis.md) defines implementation decisions.
@@ -38,7 +49,9 @@ Uncertain files are retained for recovery; there is no automatic orphan purge.
 
 Photos are local to the Windows profile. SQL backup does not include them: back up
 the photo folder separately (including `.staging`/`.pending` if present). There is
-no automatic synchronization, backup, photo history or saved-ticket photo editing.
+no automatic synchronization, backup or photo-history browser. P5 supports keeping,
+removing or replacing a saved ticket's photo reference while retaining old image
+files; see [P5 verification](docs/P5_VERIFICATION.md).
 
 A C# .NET 8 Windows Forms window checks the local SQL Server connection at startup.
 Success opens the personnel Login form; failure offers **Retry** and **Exit**. Retry reloads the
@@ -48,9 +61,9 @@ clicks are disabled, and closing cancels an active check.
 Predefined personnel log in using the existing P1-B passwords; Main displays their
 identity. Logout clears session and returns to an empty Login; closing exits cleanly.
 Login retains the owner's artwork; Main retains editable poster/banner PictureBoxes.
-Agency Personnel, My Profile, Drivers, Vehicles, Violations, Traffic Enforcers and
-Driver Violations (new ticket entry) are available from Main. Other module
-navigation is disabled until its phase is approved.
+Agency Personnel, My Profile, Drivers, Vehicles, Violations, Traffic Enforcers,
+ticket recording/search/details/editing/password-confirmed soft deletion and the
+Report Center are available. Dashboard and Activity Log remain deferred.
 
 The read-only directory searches actual personnel by exact Personnel ID Number or
 partial Last Name. Empty search/Show all displays all personnel, including inactive
@@ -63,8 +76,9 @@ both windows. Failed or interrupted saves require reloading to check stored valu
 The application uses the local SQL Server **ManilaTMO** database. Profile saves
 update allowed fields and UpdatedAt; account identity/passwords and other personnel
 cannot be edited. There is no staff registration or account administration.
-Reports, dashboard and Activity Log are not implemented. See
-[P1 setup](docs/P1_VERIFICATION.md) and [P2 verification](docs/P2_VERIFICATION.md).
+P6 provides all ten mandatory reports with filters, grids, PDF preview and export.
+See [P6 verification](docs/P6_VERIFICATION.md),
+[database setup](docs/DATABASE_SETUP_GUIDE.md) and [P2 verification](docs/P2_VERIFICATION.md).
 
 Drivers supports registration, view/edit and confirmed deactivation. Search by
 exact license/permit number, partial last name and calculated age; combined filters
@@ -123,12 +137,13 @@ src/ManilaTMO.WinForms/
   Program.cs                        Startup, composition, exception handlers
   Forms/                            Windows Forms controls and events
   Services/                         Application workflow and safe results
-  Data/                             SQL probe, account/personnel reads, own-profile saves
+  Data/                             SQL repositories, transactions and read-only reports
   Models/                           Results and authenticated identity
   Configuration/                    JSON settings loading and validation
   Infrastructure/                   Technical exception logging
   appsettings.json
-tests/ManilaTMO.SmokeTests/           P0/P1, authentication and UI lifecycle checks
+tests/ManilaTMO.SmokeTests/           All implemented module, UI, SQL and PDF checks
+tools/ManilaTMO.DatabaseSetup/       Guarded reference import/account provisioning
 docs/                               Original requirements and milestone notes
 ```
 
@@ -146,8 +161,9 @@ The ten-table database schema and setup scripts are in database/.
   management client, not the SQL Server service.
 - Your Windows user must be permitted to connect to the local instance and `ManilaTMO`.
 - Internet access for the initial NuGet restore. The project pins
-  [Microsoft.Data.SqlClient 6.1.7](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.7),
-  which supports .NET 8; the application needs no internet after restore.
+  [Microsoft.Data.SqlClient 6.1.7](https://www.nuget.org/packages/Microsoft.Data.SqlClient/6.1.7)
+  and QuestPDF 2026.9.2; PdfPig 0.1.16 is test-only. Runtime operations are local.
+  Preserve native PDF dependencies, fonts and [license notices](docs/THIRD_PARTY_NOTICES.md).
 
 ## Open in Visual Studio 2022
 
@@ -158,7 +174,8 @@ The ten-table database schema and setup scripts are in database/.
 4. In Solution Explorer, right-click **ManilaTMO.WinForms** and choose
    **Set as Startup Project**. The smoke-check console is not the application.
 5. Open `src/ManilaTMO.WinForms/appsettings.json`; adjust the local instance if needed.
-   Keep `Database=ManilaTMO` for P1.
+   Keep `Database=ManilaTMO` for the current installation. The setup CLI remains
+   fixed to `.\SQLEXPRESS`; see the setup guide before choosing another instance.
 6. Right-click the solution and select **Restore NuGet Packages**, then
    **Build > Build Solution** (`Ctrl+Shift+B`).
 7. Run using **Debug > Start Without Debugging** (`Ctrl+F5`), or `F5` for debugging.
@@ -204,10 +221,10 @@ files support manual styling. Keep names, event handlers and DataPropertyName
 bindings intact. After saving/reopening Designer, rebuild and run `--violations-ui`.
 Inactive description controls are read-only but remain scrollable/selectable.
 
-Demo definitions remain clearly fictional. The compiled fines PDF has not been
-imported or legally verified. Its review/import belongs to separately approved
-P3.5 after P3-D and before P4. See [P3-C verification](docs/P3_C_VERIFICATION.md)
-for test evidence, existing seed-verifier discrepancy and manual review limits.
+P3.5 imported 52 reviewed coursework reference definitions and retained three
+fictional demo definitions inactive. These are not certified current Manila
+ordinance penalties. See [catalog provenance](database/p3-5/README.md) and
+[P3-C verification](docs/P3_C_VERIFICATION.md) for earlier module evidence.
 
 ## Local connection configuration
 
@@ -261,4 +278,15 @@ copy from the source, then click Retry. Verify success without restarting. Also
 verify Exit and closing during a pending attempt. Do not change or stop a shared
 SQL service solely for this test.
 
-P3-D adds Traffic Enforcer registration, badge/name search, editing and deactivation from Main. Forms remain Designer-editable. Verification and limitations: docs/P3_D_VERIFICATION.md and docs/P3_VERIFICATION.md. P3.5 import and P4 remain deferred.
+P3-D provides Traffic Enforcer registration, badge/name search, editing and
+deactivation. Forms remain Designer-editable. After a Designer save/close/reopen,
+run the full rebuilding regression gate; a build alone cannot detect lost grid
+columns. Preserve control names, event handlers, typed BindingSource components
+and DataPropertyName bindings.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-ImplementedModules.ps1 -IncludeReadOnlySql
+```
+
+The gate never runs SQL mutation suites. Rollback-only and durable SQL packages
+need separate approval; earlier approvals are not reusable execution permission.

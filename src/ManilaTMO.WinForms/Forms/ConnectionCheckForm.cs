@@ -74,7 +74,7 @@ public partial class ConnectionCheckForm : Form
         }
         catch (Exception exception)
         {
-            bool logged = _logger?.TryLog(exception, "Connection check UI") ?? false;
+            bool logged = _logger.TryLogSafely(exception, "Connection check UI");
             if (!_closing && !IsDisposed)
             {
                 statusLabel.Text = "An unexpected error occurred. Select Retry to try again."

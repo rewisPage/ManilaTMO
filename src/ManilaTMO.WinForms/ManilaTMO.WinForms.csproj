@@ -9,6 +9,7 @@
     <RootNamespace>ManilaTMO.WinForms</RootNamespace>
     <AssemblyName>ManilaTMO</AssemblyName>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ManilaTMO.SmokeTests" />

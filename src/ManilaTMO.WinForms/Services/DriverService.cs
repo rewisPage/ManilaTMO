@@ -146,6 +146,8 @@ public sealed class DriverService : IDisposable
         }
         Text("LicenseNumber", e.LicenseNumber, 25, true); Text("FirstName", e.FirstName, 60, true);
         Text("LastName", e.LastName, 60, true); Text("MiddleName", e.MiddleName, 60, false); Text("Suffix", e.Suffix, 15, false);
+        foreach (var (field, value) in new[] { ("FirstName", e.FirstName), ("MiddleName", e.MiddleName), ("LastName", e.LastName), ("Suffix", e.Suffix) })
+            if (!errors.ContainsKey(field) && !PersonNameValidation.IsValid(value)) errors[field] = PersonNameValidation.Message;
         Text("Gender", e.Gender, 30, true); Text("CivilStatus", e.CivilStatus, 30, true);
         if (e.LicenseTypeID is < 1 or > 4) errors["LicenseTypeID"] = "Select a predefined license/permit type.";
         string license = normalizeLicense ? e.LicenseNumber.Trim().ToUpperInvariant() : e.LicenseNumber;

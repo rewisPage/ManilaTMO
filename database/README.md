@@ -2,14 +2,21 @@
 
 Status: **P1-A deployed and verified after explicit execution approval**.
 The 85 scratch behavioral cases passed during P1-A, when both databases were empty.
-**P1-B execution and matching reruns are now complete; each database has 42,030
-verified reference/demo/account rows.** Do not rerun the empty-scratch P1-A harness
+**P1-B execution and matching reruns completed with 42,030 rows per database at
+that historical checkpoint. Later phases and owner edits changed current counts.** Do not rerun the empty-scratch P1-A harness
 against these populated databases. Instructions below retain execution gates for
 future runs. See
 [p1-b/README.md](p1-b/README.md) for the verified source, seeds, account tool and
 execution sequence. The application now connects to ManilaTMO.
 No script in this directory is run by application startup, build, or
 the existing smoke harness.
+
+For current P7-B operation, start with the
+[consolidated setup guide](../docs/DATABASE_SETUP_GUIDE.md),
+[paired SQL/photo backup guide](../docs/BACKUP_RESTORE_GUIDE.md) and
+[execution evidence](../docs/P7_B_VERIFICATION.md). The P1 phase descriptions below
+are historical. Use read-only inspection on the existing owner database; the
+historical two-target deployment block is not permission to run it now.
 
 ## Source and implementation contract
 
@@ -50,8 +57,8 @@ files remain unchanged; this document records implementation decisions.
 
 The Manila code is corroborated by the
 [PSA City of Manila reference](https://psa.gov.ph/classification/psgc/barangays/1380600000).
-P1-B must separately obtain and validate the chosen official release, hierarchy,
-source/version, download information and checksum. A syntactically valid code
+P1-B obtained and validated the pinned release, hierarchy, source/version and
+checksums; the normalized CSV and manifest are checked in. A syntactically valid code
 does not prove that a geographic row is official. Do not infer a dataset release
 from a documentation example.
 
@@ -110,7 +117,7 @@ This technical flag is a guard, **not evidence of owner approval**.
 
 Only two exact target names are supported:
 
-- `ManilaTMO`: the application database, kept empty throughout P1-A.
+- `ManilaTMO`: the populated application database (kept empty only during P1-A).
 - `ManilaTMO_P1A_Verification`: a dedicated scratch database with the same ten
   tables; behavioral tests accept only this target.
 

@@ -56,7 +56,7 @@ public partial class LoginForm : Form
         catch (OperationCanceledException) when (_closing) { }
         catch (Exception exception)
         {
-            _logger?.TryLog(exception, "Login interface");
+            _logger.TryLogSafely(exception, "Login interface");
             if (!_closing && !IsDisposed) statusLabel.Text = "Sign-in could not be completed. Please try again.";
         }
         finally

@@ -1,5 +1,128 @@
 # Implementation changelog
 
+## 2026-12-10 - P7-D isolated core rehearsal completed
+
+- Owner completed the short live walkthrough in the approved isolated SQL Express
+  database and supplied screenshots. The one-time helper provisioned eight
+  fictional dependencies; the production EXE created three tickets and six charge
+  snapshots. Read-only verification found exactly the approved 17 additions and
+  confirmed all original rows in all three fingerprinted databases remain equal.
+- Screenshot evidence and SQL inspection confirm SEARCH/EDIT active, DELETE
+  soft-deleted only after correct password, PHP 100/250 historical charges
+  retained after Alpha catalog amount changed to PHP 125, EDIT remarks updated,
+  and no photo references/actions. Duplicate ticket number was rejected.
+- Owner requested a short rehearsal; the ten-report live preview/export pass was
+  skipped. Full entry photo-tree byte verification was not completed in this
+  continuation because the Python launcher could not start. No app/schema/SQL
+  scripts/Designer or existing records were edited; no backup/restore, republish
+  or Git operation. Earlier automated receipts remain 43/43 and 11/11, not rerun
+  after this documentation update. See P7_D_VERIFICATION.md.
+
+## 2026-12-09 - P7-D documentation, verification and published-app owner acceptance
+
+- Owner approved the presented P7-D plan. Added the approved plan, final acceptance
+  checklist, timed demo script with separately gated 17-row isolated write proposal,
+  capstone delivery index, P7-D verification and consolidated P7 receipt. Updated
+  README/status/handoff; original planning/course documents remain unchanged.
+- Fresh full rebuilding gate **43/43**, wrapper exit 0, zero timeouts, **26 existing
+  warnings/zero errors**. Warning lines match P7-C. Fresh existing-package verifier
+  **11/11**, wrapper exit 0, zero timeouts; actual EXE/Retry/bundled-runtime,
+  populated grids/photos and all ten SQL/grid/preview/PDF comparisons passed.
+  Original ZIP remains byte-identical; no republish or production/test/tool change.
+- Initial restricted read-only fingerprint exited 1 with SSPI authentication
+  failure; unchanged normal-authentication retry exited 0. Before/after fingerprints
+  preserve all ten tables/42,098 rows. Owner source/Designer/resources/assets and
+  all four runtime photos remain preserved. See P7_D_VERIFICATION.md for evidence.
+- Owner answered "Completed all listed checks successfully" for the published EXE's
+  private login, navigation/searches, photos, report previews/PDF saving and
+  logout/restart. Recorded as owner-reported acceptance; no specific all-ten manual
+  enumeration, timed rehearsal, printing/DPI or Designer round trip is inferred.
+- Full live create/edit/delete rehearsal is pending separate approval and narrow
+  helper preparation. No SQL writes/rollback suites, account provisioning, backup,
+  photo copy, restore, service/permission change or Git mutation. P7 is not declared
+  fully accepted. Retain `codex/p7-a-hardening` at `864c404`, nothing staged; no P8.
+
+## 2026-12-09 - P7-C executable package and local deployment verification complete
+
+- Owner approved the presented P7-C plan. Added guarded publish/package and
+  published-application verification scripts, focused deployment tests, installation
+  guide, approved plan and actual receipt. Added win-x64 RuntimeIdentifiers and RID
+  lock metadata to application/tests; prior package versions/content hashes unchanged.
+- Final ZIP contains Release self-contained .NET 8.0.32, adjacent configuration,
+  required native/font/resource assets, original runtime/package notices and SHA-256
+  manifest. No runtime data/photos, credentials or smoke-test/PdfPig files are shipped.
+  Only test copies receive test-only dependencies; shared files must hash-match.
+- Final package verifier **11/11**, zero timeouts: actual EXE error/Retry/Login
+  transition, bundled CLR/assembly paths, synthetic navigation, populated grids,
+  four stored photos and all ten SQL/grid/preview/PDF comparisons. Clean-machine
+  environment is unavailable according to owner; private login/visual review pending.
+- Restricted baseline gate was **31/43** due twelve SQL authentication failures.
+  Normal-authentication gate passed **43/43**, then final current-source CSV confirms
+  **43/43**, zero timeouts, **26 existing warnings/zero errors**. Final terminal
+  session was already released on continuation; its wrapper exit was not recovered.
+  All per-check exits, final logs and 278 source hashes were inspected directly.
+- Retained initial RID-lock failure, PowerShell 5.1 array handling failure, hidden
+  EXE window-test failure and long metadata-path extraction failure. Corrected
+  tooling/tests only; no production Form or business-code change. Expected checksum
+  and development-host guard rejections also passed. See P7_C_VERIFICATION.md.
+- Before/after fingerprints preserve all ten tables/42,098 rows. Four photographs,
+  41 Designer/resource files, original planning documents/assets/SQL remain unchanged.
+  Owner whitespace findings (674) remain; scoped P7-C checks pass. Same branch/HEAD,
+  no staging/commit/push, SQL mutation, setup, backup/migration/restore or service
+  changes. Stop before P7-D and optional P8.
+
+## 2026-12-09 - P7-B database, backup and demo-readiness documentation verified
+
+- Owner approved P7-B execution and deferred further UI refinement. Added the
+  approved plan, consolidated setup guide, manual SQL/photo backup and isolated
+  restore guide, fictional demo-data strategy and actual verification receipt.
+  Corrected obsolete README status and added current operational links.
+- Preserved all pending P7-A/owner work. TicketsForm Designer differed from the
+  P7-A saved hash at entry; retained it and ran a fresh rebuilding regression.
+  No production, test, SQL, package, Designer/resource or asset change.
+- Initial restricted gate: 31/43, with twelve SQL connection failures and no
+  timeouts. Normal-Windows-authentication retry of the unchanged full gate:
+  **43/43**, zero timeouts, **26 warnings/zero errors**. Hardening 73/73 and
+  report integration 14/14. No encryption downgrade or assertions weakened.
+- Schema dictionary/syntax, live complete metadata, pinned PSGC and both account
+  hash formats pass. Setup self-tests **20/20**, deployed catalog **5/5** and
+  expansion **6/6**. Four/four stored photo references decode, including deleted
+  tickets. See P7_B_VERIFICATION.md for exact commands and retained failures.
+- All ten tables/42,098 rows and all four original images preserved; all 41
+  Designer/resource files unchanged from entry. Scoped documentation checks pass;
+  674 pre-existing owner whitespace findings remain untouched.
+- Setup/backup/restore instructions are documented procedures, not execution
+  receipts. No actual backup/copy, fresh setup, provisioning, restore, SQL writes,
+  service interruption, configuration change or Git operation. Owner P7-B review
+  pending; stop before P7-C/D and optional P8. Original planning documents retained.
+
+## 2026-12-08 to 2026-12-09 - P7-A hardening and full input validation review
+
+- Owner approved P7-A and separately approved rollback-only scratch SQL checks.
+  Created codex/p7-a-hardening from verified local/live main 864c404.
+- Reproduced numeric personal-name acceptance in Drivers/Enforcers; shared
+  Unicode-aware validation now rejects numeric/symbol inputs with per-field
+  feedback, preserving accents, initials, apostrophes, hyphens and optional names.
+- Guarded startup/login fallback logging and retained safe photo/PDF diagnostic
+  type/stack metadata. No schema, package or production repository changes.
+- Initial new tests exposed 11 failures (59/70); corrected tests/fixes pass 73/73.
+  One test-only private-helper compilation error was corrected and retained in
+  evidence. First rebuilding gate 43/43, 24 existing warnings/zero errors.
+- Owner subsequently customized nine Designer/resource files; preserved all nine
+  hashes. Resumed gate failed 3/43 modes after Designer omitted report-grid
+  AutoGenerateColumns=false; restored it in runtime code. Targeted UI then found
+  an exact-case STATUS label assertion; retained semantic/clipping checks and
+  ensured actual normal/minimum sizing without changing owner styling.
+- Final rebuilt gate passed 43/43, zero timeouts, 26 warnings/zero errors;
+  hardening 73/73, live report UI 16/16 and integration 14/14. Approved scratch
+  rollback suites passed creation 33/33, edit 26/26, deletion 29/29, reports 23/23,
+  including new real command timeouts and original data/photo preservation.
+  Final 275-file source manifest unchanged after testing. Owner-file whitespace
+  findings remain preserved. See P7_A_VERIFICATION.md and the full form validation
+  inventory in P7_A_FIELD_VALIDATION.md. Owner P7-A acceptance pending.
+- Recorded owner-reported P6 final manual acceptance, not independently observed
+  testing. No commit/push/merge or later P7 sub-phase started.
+
 ## 2026-12-08 - P6 published on GitHub and merged into main
 
 - Committed 74 reviewed files as `ef9557c` on the requested branch `P6` and

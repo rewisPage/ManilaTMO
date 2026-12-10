@@ -1,7 +1,16 @@
 # P1-B reference data and fictional demonstration setup
 
-**Execution and verification completed on 17 November 2026. Both databases contain
-42,030 rows; matching reruns preserved every stored value and both accounts.** Run setup commands from the repository root. The WinForms startup probe connects to `ManilaTMO`.
+**Execution and verification completed on 17 November 2026 with 42,030 rows per
+database at that checkpoint; matching reruns preserved every stored value and
+both accounts. Current counts and edited values differ.** Run setup commands from the repository root. The WinForms startup probe connects to `ManilaTMO`.
+
+For new operations use the [P7-B setup guide](../../docs/DATABASE_SETUP_GUIDE.md).
+Do not rerun this historical two-target setup against evolved owner data: the
+original exact-value seed verification can reject later driver edits and P3.5
+retirement of demo violations. The helper writes to both databases; flags and old
+approval text do not authorize a new run. Current read-only verification and
+unexecuted setup/backup/restore limits are in
+[P7_B_VERIFICATION.md](../../docs/P7_B_VERIFICATION.md).
 
 ## Release and provenance
 

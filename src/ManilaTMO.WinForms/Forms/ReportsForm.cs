@@ -31,7 +31,13 @@ public partial class ReportsForm : Form
         _tabs.Add(new("personnel", personnelTab, ReportId.R06));
         _tabs.Add(new("catalog", catalogTab, ReportId.R07, ReportId.R08));
         _tabs.Add(new("charges", chargesTab, ReportId.R09, ReportId.R10));
-        foreach (var tab in _tabs) tab.Control<Button>("ExportButton").Click += exportButton_Click;
+        foreach (var tab in _tabs)
+        {
+            // ReportDefinition owns the columns; Designer serialization can omit this setting.
+            // Keep the runtime contract without changing the owner's Designer layout.
+            tab.Control<DataGridView>("Grid").AutoGenerateColumns = false;
+            tab.Control<Button>("ExportButton").Click += exportButton_Click;
+        }
         managementTabs.Selecting += (_, e) => { if (_exporting) e.Cancel = true; };
     }
     public ReportsForm(IReportService service) : this()
@@ -431,7 +437,7 @@ public partial class ReportsForm : Form
         catch (Exception error)
         {
             if (!Alive) return;
-            new FileExceptionLogger().TryLog(new Exception($"PDF UI: {error.GetType().FullName}; {error.StackTrace}"), "Report PDF interaction");
+            new FileExceptionLogger().TryLogTechnical(error, "Report PDF interaction");
             Status(tab, "PDF export could not be completed. Choose the destination again and retry.");
         }
         finally

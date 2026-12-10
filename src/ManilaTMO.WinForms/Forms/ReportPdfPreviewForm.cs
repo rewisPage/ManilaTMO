@@ -110,7 +110,7 @@ internal sealed class ReportPdfPreviewForm : Form
         try { await _save(this, _lifetime.Token); }
         catch (Exception error)
         {
-            new Infrastructure.FileExceptionLogger().TryLog(new Exception($"PDF preview interaction: {error.GetType().FullName}; {error.StackTrace}"), "Report PDF preview");
+            Infrastructure.ExceptionLogging.TryLogTechnical(new Infrastructure.FileExceptionLogger(), error, "Report PDF preview");
             message = "The save could not be completed. Choose Save PDF to retry.";
         }
         finally

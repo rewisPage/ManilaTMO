@@ -262,7 +262,7 @@ internal sealed partial class TicketPhotoStore : ITicketPhotoStore, ITicketPhoto
     private void DeleteChecked(string path) { CheckPath(path); File.Delete(path); }
     private void TryDelete(string path) { try { DeleteChecked(path); } catch (Exception e) { Log(e); } }
     // I/O/decoder exception messages can contain source paths or image metadata.
-    private void Log(Exception e) { try { _logger.TryLog(new IOException("Photo operation: " + e.GetType().Name), "Ticket photograph operation"); } catch { } }
+    private void Log(Exception e) => _logger.TryLogTechnical(e, "Ticket photograph operation");
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern uint GetFinalPathNameByHandle(SafeFileHandle file, StringBuilder path, uint length, uint flags);
 }

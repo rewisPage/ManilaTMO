@@ -130,6 +130,19 @@ internal static class TicketUpdateSqlTests
                     Require((await faulty.UpdateAsync(f.Actor, o, r, () => true, default)).Status == TicketUpdateStatus.TechnicalFailure);
                     Require(o.SameState((await repo.LoadAsync(f.Actor, o.Header.TicketID, default)).Snapshot!));
                 });
+            await Case("P7-A real command timeout after charge removal restores the complete original edit", async (c, tx, f, o, repo) =>
+            {
+                var faulty = new SqlTicketUpdateRepository(c, tx, new TicketUpdateHooks { AtStage = async (stage, connection, transaction, token) =>
+                {
+                    if (stage != TicketUpdateStage.AfterRemoval) return;
+                    await using var command = new SqlCommand("WAITFOR DELAY '00:00:03';", connection, transaction) { CommandTimeout = 1 };
+                    await command.ExecuteNonQueryAsync(token);
+                }});
+                var request = TicketUpdateRequest.From(o);
+                request = request with { Fields = request.Fields with { Remarks = "Must roll back timeout" }, Charges = request.Charges.Skip(1).ToArray() };
+                Require((await faulty.UpdateAsync(f.Actor, o, request, () => true, default)).Status == TicketUpdateStatus.TechnicalFailure);
+                Require(o.SameState((await repo.LoadAsync(f.Actor, o.Header.TicketID, default)).Snapshot!));
+            });
             foreach (string kind in new[] { "same-second-header", "child-only", "case", "nullable" })
                 await Case("SQL stale " + kind + " without relying on UpdatedAt", async (c, tx, f, o, repo) =>
                 {

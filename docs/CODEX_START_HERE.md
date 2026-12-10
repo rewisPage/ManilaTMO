@@ -1,6 +1,116 @@
 # Codex handoff — Manila-TMO Driver Violations Management System
 
-## Current handoff — 8 December 2026
+## Current P7-D handoff - 10 December 2026
+
+P7-D documentation and automated verification are complete under the owner's
+explicit approval of [P7_D_PLAN.md](P7_D_PLAN.md). Read [P7-D results](P7_D_VERIFICATION.md),
+[P7 consolidation](P7_VERIFICATION.md), [delivery index](CAPSTONE_DELIVERY.md),
+[acceptance checklist](FINAL_ACCEPTANCE_CHECKLIST.md) and [demo script](DEMO_SCRIPT.md).
+Full rebuilding gate **43/43**, package verification **11/11**, both wrapper exit 0,
+zero timeouts; **26 existing warnings/zero errors**, unchanged warning messages.
+Gate: `tmp/regression-20261209-211303-b59801df/`; package verifier:
+`tmp/p7-c/verification-241f832db6b24a95a9cc0aa08c1ab2bc/`.
+
+The owner confirms the published P7-C EXE's login, navigation/searches, stored
+photos, report previews/PDF saving and logout/restart worked. Record owner-reported
+acceptance of that list, not independent observation or per-report/per-search
+enumeration. Clean-machine remains unavailable; printing/DPI and a new Designer
+round trip are unverified. No backup/restore was performed.
+
+The owner completed the approved shortened core rehearsal in the isolated
+ManilaTMO_P4A_CommitVerification database. Read-only inspection confirms exactly
+17 new rows, all original rows preserved in three databases, three tickets/six
+charges, two active tickets and one soft-deleted ticket. The ten-report live PDF
+segment and fresh photo-byte hash check remain unverified. Details are in
+P7_D_VERIFICATION.md. No optional P8.
+
+All original application rows are preserved. Owner Designer files/resources and
+all 2,827 inventoried rehearsal/runtime photo files match their entry hashes.
+P7 source/test/tool changes and owner layout edits from P7-A/B/C are included in
+the pending checkpoint; the rehearsal helper is under tools/ManilaTMO.Rehearsal.
+P7-D evidence: `tmp/p7-d/rehearsal-20261209-a/` and
+`tmp/p7-d/implementation-6c93f847c83741f49f800677318cb2fb/`.
+The original P7-C ZIP/checksum is retained, not republished. Local ignored artifacts
+need an explicit future transfer decision; no Git operation/publication occurred.
+At P7-D completion the branch remained `codex/p7-a-hardening` at HEAD `864c404`;
+Git publication is now authorized by the owner. Earlier stop-before-P7-D text is
+historical for the approved scope.
+
+## Previous P7-C handoff — 9 December 2026
+
+P7-C implementation/local automated verification is complete under explicit owner
+approval. Read [P7_C_VERIFICATION.md](P7_C_VERIFICATION.md),
+[approved plan](P7_C_PLAN.md) and [deployment guide](DEPLOYMENT_GUIDE.md).
+Final ZIP is `tmp/p7-c/publish-d679b4136369480487cf08befed5893b/ManilaTMO-win-x64.zip`.
+Release/win-x64 self-contained runtime 8.0.32, complete native/font/notice assets;
+no SQL data, credentials, runtime photos/logs or test libraries in the distributable.
+
+Final package verifier **11/11**, full rebuilding gate **43/43**, zero timeouts,
+**26 existing warnings/zero errors**. Gate:
+`tmp/regression-20261209-104627-deb0c5f3/`; package checks:
+`tmp/p7-c/verification-998da5243296491a8bef0a3d2fd1e04d/`.
+The final terminal session was unavailable on continuation; completed CSV/logs
+confirm every entry exit 0. Do not invent a recovered wrapper exit receipt.
+All **278/278** final source hashes match. Existing lock entries are unchanged;
+project RuntimeIdentifiers and lock additions enable win-x64 publishing.
+
+All ten tables/42,098 rows, four photographs, 41 Designer/resource files and
+original planning/assets/SQL remain preserved. No production C#/layout changes.
+Retain the current owner files; do not reset them to any earlier manifest.
+The owner reports no separate clean Windows environment. Actual EXE hidden
+startup/Retry and bundled-runtime checks passed; private owner login/visual review,
+clean-machine, printing/DPI and Designer round-trip checks are not inferred.
+
+Remain on `codex/p7-a-hardening`, HEAD `864c404`, with pending P7-A/B/C and owner
+work uncommitted; nothing staged. No SQL mutation/restore/provisioning, backup/photo
+migration, service/permission/software-installation or Git publication occurred.
+Those operations remain separately gated. **Stop before P7-D and optional P8.**
+Earlier stop-before-P7-C text is historical and superseded only for approved P7-C.
+
+## Previous P7-B handoff — 9 December 2026
+
+The owner approved P7-B execution and postponed further UI refinements. Approved
+documentation/read-only verification is complete; owner review pending. Read
+[P7_B_VERIFICATION.md](P7_B_VERIFICATION.md), [setup guide](DATABASE_SETUP_GUIDE.md),
+[paired backup/restore guide](BACKUP_RESTORE_GUIDE.md) and
+[demo readiness](DEMO_DATA_READINESS.md). No production/test/SQL/Designer changes.
+
+Final full rebuilt gate **43/43**, zero timeouts, **26 warnings/zero errors**:
+`tmp/regression-20261209-101459-69bbdf34/`. Initial restricted attempt was 31/43
+because all twelve SQL modes failed authentication; the unchanged normal-access
+retry passed. Setup self-tests 20/20, deployed catalog 5/5 and expansion 6/6;
+four/four existing photo references decode. All ten tables/42,098 rows, four
+images and 41 Designer/resource files preserved. Evidence under `tmp/p7-b/`.
+
+The current TicketsForm Designer differs from the earlier P7-A saved manifest;
+preserve the P7-B entry bytes and fresh evidence, not the stale nine-file baseline.
+No actual Designer round trip or new private manual login is claimed. P7-B
+approval authorizes progression, not unreported P7-A manual acceptance results.
+
+Remain on `codex/p7-a-hardening`, HEAD `864c404`; P7-A/owner/P7-B changes are
+uncommitted. No backup creation/photo copy, fresh setup/provisioning, restore,
+service/configuration changes, SQL mutation suites or Git publication occurred.
+Those operations need separate concrete approval. **Stop before P7-C/D/P8**.
+Earlier handoffs below are historical.
+
+## Previous P7-A handoff — 9 December 2026
+
+P7-A implementation and separately bounded rollback-only SQL tests are approved.
+Branch `codex/p7-a-hardening` is based on main `864c404`. Read
+[P7_A_VERIFICATION.md](P7_A_VERIFICATION.md) and
+[P7_A_FIELD_VALIDATION.md](P7_A_FIELD_VALIDATION.md). Implementation and automated
+verification complete: final rebuilt gate 43/43 (26 warnings, zero errors/timeouts),
+hardening 73/73; separately approved rollback suites 33/33, 26/26, 29/29 and 23/23.
+Final evidence: `tmp/regression-20261208-235636-1d58b9f2/`.
+Preserve all nine owner Designer/resource files captured in
+`tmp/p7-a/owner-ui-resumed.json`; do not reset or reformat them. All nine match;
+existing data/photos remain preserved. Report-grid initialization is repaired in
+runtime code; the label test accepts owner capitalization and tests actual sizes.
+Owner P7-A acceptance remains pending. No commit/push/merge or P7-B.
+The owner reports final P6 manual acceptance; do not represent it as independent
+observation. Earlier handoffs below are historical.
+
+## Previous P6 handoff — 8 December 2026
 
 **P6 is published and merged.** GitHub branch `P6` contains checkpoint `ef9557c`
 (74 files). `main` contains merge `b7320d9`, whose tree equals that checkpoint,

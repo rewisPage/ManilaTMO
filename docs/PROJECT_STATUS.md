@@ -1,8 +1,87 @@
 # Manila-TMO project status
 
-Last updated: **8 December 2026 (Asia/Manila)**.
+Last updated: **10 December 2026 (Asia/Manila)**.
 
 ## Phase and authorization
+
+- **10 December: P7-D core rehearsal and verification complete.** Owner performed
+  the approved live walkthrough in the isolated `ManilaTMO_P4A_CommitVerification`
+  target and supplied screenshots. Read-only inspection confirms exactly 17
+  additions, three new tickets/six charges, soft deletion of DELETE, SEARCH/EDIT
+  active, and all original rows in all three databases preserved. Catalog Alpha
+  is PHP 125 while recorded charges remain PHP 100; EDIT remarks updated; all new
+  tickets have no photo. Earlier P7-D documentation, full gate **43/43** and
+  published package verification **11/11** remain recorded. Owner omitted the
+  ten-report live export pass to keep the walkthrough short. Current core is
+  complete; fresh byte-for-byte photo-tree verification, clean-machine,
+  printing/DPI and Designer round-trip checks remain unverified. See
+  [P7_D_VERIFICATION.md](P7_D_VERIFICATION.md). No production app/forms or SQL
+  scripts changed. Branch/HEAD unchanged; nothing staged and no Git publication.
+  Stop at P7-D; no P8.
+- **9 December: approved P7-D documentation and automated verification complete;
+  published-app checks accepted by owner. The core live rehearsal is recorded above.**
+  Added requirement/AT/report acceptance checklist, timed demo script and concrete
+  separately gated 17-row rehearsal proposal, capstone delivery index and P7
+  consolidation. Fresh full rebuilding gate **43/43**, package verification
+  **11/11**, both exit 0 with zero timeouts; **26 existing warnings/zero errors**.
+  All ten tables/42,098 rows are unchanged; source/owner assets/photos are preserved.
+  Owner answered "Completed all listed checks successfully" for published EXE
+  login, navigation/searches, photos, report previews/PDF saving and logout/restart.
+  This is owner-reported, not agent-observed or an all-ten/per-search enumeration.
+  See [P7_D_VERIFICATION.md](P7_D_VERIFICATION.md), [P7 summary](P7_VERIFICATION.md)
+  and [delivery index](CAPSTONE_DELIVERY.md). Full live create/edit/delete rehearsal
+  was pending at that point; superseded by the 10 December core rehearsal receipt.
+  No production/Designer/test/SQL/package changes, SQL writes, provisioning,
+  backup/photo copy, restore, service changes, republish or Git mutations. Same
+  branch `codex/p7-a-hardening`, HEAD `864c404`; nothing staged. No optional P8.
+  Earlier stop-before-P7-D text is superseded only for this approved scope.
+
+- **9 December: approved P7-C implementation and local verification complete;
+  owner acceptance pending.** Added guarded Release/win-x64 self-contained
+  publishing, ZIP/checksum/notice packaging, installation guide and verification
+  against actual published files. Final package gate **11/11**, full regression
+  **43/43**, zero timeouts, **26 existing warnings/zero errors**. Bundled runtime
+  **8.0.32**; original NuGet versions retained with additive RID lock metadata.
+  All ten tables/42,098 rows, four photographs, 41 Designer/resource files and
+  original planning/assets/SQL are preserved. No production C# or layout change.
+  See [P7_C_VERIFICATION.md](P7_C_VERIFICATION.md) for final ZIP/checksum, retained
+  failures, exact commands and resumed-terminal qualification. Owner confirmed
+  no separate clean Windows environment is available; private login/visual
+  acceptance is unperformed. Same branch `codex/p7-a-hardening`, HEAD `864c404`;
+  nothing staged or published. No SQL writes, backup/migration/restore, service
+  changes or later phase. **Stop before P7-D and optional P8.** Earlier
+  stop-before-P7-C entries are superseded solely for the approved P7-C work.
+
+- **9 December: approved P7-B documentation and verification complete; owner review pending.**
+  Added consolidated setup, paired SQL/photo backup/restore and fictional demo
+  readiness guides; corrected obsolete README statements. No implementation,
+  Designer, SQL/script, package or test change. Fresh normal-authentication full
+  gate **43/43**, zero timeouts, **26 warnings/zero errors**; setup self-tests
+  **20/20**, deployed catalog **5/5** and expansion **6/6**. Initial restricted
+  gate was 31/43 because all twelve SQL modes failed authentication; retained.
+  All ten tables/42,098 rows, four photographs and 41 Designer/resource files
+  preserved. Current TicketsForm Designer differs from the older P7-A manifest
+  and was tested without resetting it. See [P7_B_VERIFICATION.md](P7_B_VERIFICATION.md).
+  No backup/copy, fresh setup, restore, SQL write, Git operation or P7-C/D/P8.
+  Explicit P7-B progression approval supersedes prior stop-before-P7-B text;
+  unreported P7-A manual checks are not inferred. Remain on codex/p7-a-hardening.
+
+- **9 December: P7-A implementation and automated verification complete.** Owner also
+  requested a field-by-field validation review and separately approved bounded
+  rollback-only SQL tests. Work is on `codex/p7-a-hardening` from main `864c404`.
+  Reproduced/fixed numeric driver/enforcer names, throwing startup/UI logging and
+  lost photo/PDF diagnostic metadata. Preserved all nine subsequently customized
+  owner Designer/resource files; repaired report-grid initialization in runtime
+  code. Final rebuilt gate: 43/43, zero timeouts, 26 warnings/zero errors;
+  hardening 73/73. Approved rollback suites: creation 33/33, edit 26/26,
+  deletion 29/29, reports 23/23; existing data/photos preserved. See
+  P7_A_VERIFICATION.md and P7_A_FIELD_VALIDATION.md for commands, earlier failures,
+  warning/whitespace qualifications and manual limits. No publication or
+  P7-B/C/D/P8. Owner acceptance remains pending.
+- **Owner-reported P6 final manual acceptance:** in the P7 request the owner
+  confirmed completing the final P6 manual checklist, with Reports, PDF previews/
+  exports and relevant interface checks working correctly. This supersedes the
+  earlier pending owner-check wording; it is not independent Codex observation.
 
 - **8 December: P6 published and merged into main.** Checkpoint `ef9557c`
   contains 74 reviewed files on GitHub branch `P6`. Merge `b7320d9` is pushed to

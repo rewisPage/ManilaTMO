@@ -151,6 +151,17 @@ internal static class TicketDeleteSqlTests
                     : stage == "cancel" ? TicketDeleteStatus.Cancelled : TicketDeleteStatus.TechnicalFailure));
                 Require(x.Original.SameState(await x.Read()));
             });
+            await Case("P7-A real command timeout after deletion metadata restores all original history", async x =>
+            {
+                var hooks = new TicketDeleteHooks { AtStage = async (stage, connection, transaction, token) =>
+                {
+                    if (stage != TicketDeleteStage.AfterMetadata) return;
+                    await using var command = new SqlCommand("WAITFOR DELAY '00:00:03';", connection, transaction) { CommandTimeout = 1 };
+                    await command.ExecuteNonQueryAsync(token);
+                }};
+                Require((await x.Delete(hooks)).Status == TicketDeleteStatus.TechnicalFailure);
+                Require(x.Original.SameState(await x.Read()));
+            });
             foreach (string change in new[] { "header", "child", "null", "case" })
             await Case("Full-state comparison rejects stale " + change + " without deleting newer state", async x =>
             {

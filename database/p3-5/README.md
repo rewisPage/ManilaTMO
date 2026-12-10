@@ -1,5 +1,10 @@
 # P3.5 approved catalog import
 
+For installation order and current-state checks use the
+[P7-B setup guide](../../docs/DATABASE_SETUP_GUIDE.md). Commands below retain their
+historical approvals; future APPLY or rollback-only VALIDATE runs still need
+separate authorization. No catalog write or demo reactivation is included in P7-B.
+
 ## Current expanded catalog
 
 On 2 December the owner separately approved the 47-record expansion after dataset
@@ -103,4 +108,5 @@ The deployed check is read-only: it verifies exact approved records, constraints
 populated list/editor controls and unchanged application data. Actual CRUD mutation
 regressions use new fictional fixtures in scratch and roll back.
 
-No P4, commit or push is authorized by dataset or application-execution approval.
+Dataset/execution approval did not authorize later phases or Git publication.
+P4-P6 have since completed under separate approvals; consult current project status.

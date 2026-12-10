@@ -38,7 +38,7 @@ public sealed class ConnectionCheckService
         }
         catch (Exception exception)
         {
-            var logged = _logger.TryLog(exception, "Local SQL Server connection check");
+            var logged = _logger.TryLogSafely(exception, "Local SQL Server connection check");
             var message = exception switch
             {
                 FileNotFoundException =>

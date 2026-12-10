@@ -1,5 +1,41 @@
 # P0 smoke checks
 
+## P7-C published deployment checks — 9 December 2026
+
+The ordinary rebuilding gate remains 43 entries with read-only SQL. It verifies
+development output; it is not evidence that the deployed EXE uses its own runtime.
+Run the separate publisher/verifier from the repository root:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Publish-ManilaTMO.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Test-PublishedApplication.ps1 -PublishReceipt <publish-receipt.json> -IncludeReadOnlySql
+```
+
+The verifier extracts and hashes the ZIP, publishes the Release/win-x64 test host,
+then adds test-only components to a separate package copy. Every shared file must
+match the real package. `--published` is a fail-closed dispatch wrapper that checks
+the package hashes and loaded application/CLR/Desktop/SQL/PDF assembly paths before
+allowing any listed mode. It rejects running from the normal development output.
+The verification host and actual child EXE both use the bundled runtime.
+
+Allowed modes: `--deployment`, `--ui`, and (with the switch) `--deployment-readonly-sql`,
+`--drivers-ui-sql`, `--vehicles-ui-sql`, `--ticket-read-readonly-sql`,
+`--reports-integration-readonly-sql`. No mutation or rollback fixture mode is allowed.
+Do not manually add test libraries to the distributable or overwrite a conflicting
+DLL to make a test host work. The original ZIP/extraction hashes are rechecked.
+
+The actual EXE tests use a second disposable copy with missing/malformed settings,
+an unreachable loopback endpoint, and normal Retry. Launches are hidden, control
+states are inspected, and only child-owned windows receive normal close messages.
+This is automated executable evidence, not an owner visual/private-login check.
+All ten synthetic PDF/previews and existing live SQL/grid/PDF comparisons run.
+Existing ticket/photo reads never promote or clean recovery files.
+
+See [P7-C verification](../../docs/P7_C_VERIFICATION.md) for failures, actual
+commands and limits. No separate clean Windows environment is available according
+to the owner; neither that check nor an unperformed private login is claimed.
+The historical phase-specific receipts below retain their original scope.
+
 ## Current P5-D integration verification — 6 December 2026
 
 P5-D execution is approved, including ordinary rollback tests. All P5 work stays
@@ -688,3 +724,19 @@ preview is open. A new query retains recorded charge values; saving retains the
 exact prepared bytes. Original application/scratch rows and photos are checked.
 No P4/P5 durable package is invoked. See `docs/P6_D_PLAN.md` for authorization
 boundaries and `docs/P6_D_VERIFICATION.md` for execution results.
+
+# P7-A hardening checks
+
+`dotnet run --project tests/ManilaTMO.SmokeTests --no-build -- --hardening`
+runs 73 offline checks for personal-name validation, form field boundaries,
+logging privacy/usefulness and failure-safe startup/login handlers. It uses
+synthetic repositories/configuration and isolated files under `tmp/p7-a`; no SQL
+is opened. Names are validated at Save, including pasted text. Driver/Enforcer
+UI suites additionally verify all four name fields show errors without writes.
+
+The all-module runner includes `hardening`; `-IncludeReadOnlySql` still performs
+no SQL mutations. P7-A adds one real timeout rollback case each to
+`--ticket-update-sql --allow-scratch-writes` and
+`--ticket-delete-sql --allow-scratch-writes`. These remain separately approved
+scratch-only operations, never automatic durable-fixture reruns. See
+`docs/P7_A_VERIFICATION.md` for commands, preservation evidence and limitations.

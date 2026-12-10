@@ -82,6 +82,8 @@ public sealed class TrafficEnforcerService : IDisposable
             ("LastName", edit.LastName, 60, true), ("Suffix", edit.Suffix, 15, false) })
             if ((required && string.IsNullOrWhiteSpace(value)) || (value?.Trim().Length ?? 0) > length || (value?.Any(char.IsControl) ?? false))
                 errors[field] = $"{(required ? "Required; " : "Optional; ")}maximum {length} characters, without control characters.";
+        foreach (var (field, value) in new[] { ("FirstName", edit.FirstName), ("MiddleName", edit.MiddleName), ("LastName", edit.LastName), ("Suffix", edit.Suffix) })
+            if (!errors.ContainsKey(field) && !PersonNameValidation.IsValid(value)) errors[field] = PersonNameValidation.Message;
         static string? Optional(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         return errors.Count > 0 ? TrafficEnforcerResult<TrafficEnforcerEdit>.Fail("Please correct the highlighted fields.", errors)
             : TrafficEnforcerResult<TrafficEnforcerEdit>.Ok(new(badge, edit.FirstName.Trim(), Optional(edit.MiddleName), edit.LastName.Trim(), Optional(edit.Suffix)));

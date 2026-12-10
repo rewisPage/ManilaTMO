@@ -36,6 +36,7 @@ try {
             Invoke-Check $mode @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', ('--' + $mode))
         }
         Invoke-Check 'startup-offline' @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build')
+        Invoke-Check 'hardening' @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', '--hardening')
         if ($IncludeReadOnlySql) {
             foreach ($mode in @('drivers-ui-sql', 'vehicles-ui-sql', 'tickets-readonly-sql', 'tickets-ui-readonly-sql', 'ticket-read-readonly-sql', 'ticket-update-readonly-sql', 'ticket-delete-readonly-sql', 'reports-readonly-sql', 'reports-ui-readonly-sql', 'reports-pdf-readonly-sql', 'reports-integration-readonly-sql')) {
                 Invoke-Check $mode @('run', '--project', 'tests/ManilaTMO.SmokeTests', '--no-build', '--', ('--' + $mode))

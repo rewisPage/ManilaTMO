@@ -92,6 +92,16 @@ internal static class DriverUiTests
             C<ComboBox>(edit,"barangayComboBox").SelectedIndex=0;
             C<Button>(edit,"saveButton").PerformClick();await Until(()=>C<Button>(edit,"saveButton").Enabled);Require(repo.Writes==0);
             C<DateTimePicker>(edit,"birthDatePicker").Value=new(2000,1,1);C<DateTimePicker>(edit,"birthDatePicker").Checked=true;
+            foreach (string field in new[] { "firstNameTextBox", "middleNameTextBox", "lastNameTextBox", "suffixTextBox" })
+            {
+                var input = C<TextBox>(edit, field); string original = input.Text;
+                input.Text = "Ana123"; C<Button>(edit,"saveButton").PerformClick();
+                await Until(()=>edit.IsDisposed || C<Button>(edit,"saveButton").Enabled);
+                Require(!edit.IsDisposed && repo.Writes == 0);
+                var errors = (ErrorProvider)typeof(DriverEditForm).GetField("errorProvider", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(edit)!;
+                Require(errors.GetError(input).Length > 0);
+                input.Text = original;
+            }
             C<Button>(edit,"saveButton").PerformClick();await Until(()=>edit.IsDisposed);Require(repo.Row.LicenseNumber=="PERMIT-123");
         });
         await suite.Check("Region/province changes clear descendants before selecting a new address",async()=>

@@ -1,5 +1,14 @@
 # P6 — Mandatory reports, PDF preview and export
 
+## Owner-reported final P6 acceptance — 8 December 2026
+
+In the P7 request, the owner confirmed completing the final P6 manual checklist
+and reported that Reports, PDF previews/exports and relevant interface checks
+work correctly. Recorded during approved P7-A implementation as **owner-reported
+P6 manual acceptance**, not independently observed testing. Earlier pending
+manual-check wording below describes the historical stage. Later Designer edits
+still require a fresh full regression gate; P7-A records those actual checks.
+
 Date: 8 December 2026 (Asia/Manila).
 Status: **P6-D implementation and automated verification complete**; remaining
 manual acceptance is tracked separately below. **Published on branch `P6` and

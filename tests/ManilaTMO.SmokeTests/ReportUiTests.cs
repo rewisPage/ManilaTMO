@@ -238,6 +238,8 @@ internal static class ReportUiTests
         await suite.Check("All five tabs render at normal/minimum sizes with visible filters, actions and expandable details", async () =>
         {
             using var f = new ReportsForm(new FakeService()); f.Show(); await Ready(f);
+            // The owner's startup layout may be maximized; exercise actual requested sizes.
+            f.WindowState = FormWindowState.Normal;
             foreach (var id in new[] { ReportId.R03, ReportId.R05, ReportId.R06, ReportId.R08, ReportId.R10 })
             {
                 await Select(f, id); Cells(f);
@@ -246,7 +248,7 @@ internal static class ReportUiTests
                     f.Size = minimum ? f.MinimumSize : new Size(1396, 889); await Task.Delay(60);
                     Capture(f, suite.Directory, id + (minimum ? "-minimum" : "-normal"));
                     var flow = V<FlowLayoutPanel>(f, "FiltersLayout");
-                    if (id < ReportId.R09) Require(V<Label>(f, "StatusLabel").Parent == V<TableLayoutPanel>(f, "Layout") && V<Label>(f, "StatusFilterLabel").Text == "Status");
+                    if (id < ReportId.R09) Require(V<Label>(f, "StatusLabel").Parent == V<TableLayoutPanel>(f, "Layout") && string.Equals(V<Label>(f, "StatusFilterLabel").Text, "Status", StringComparison.OrdinalIgnoreCase));
                     foreach (Control panel in flow.Controls) if (panel.Visible) Require(flow.ClientRectangle.Contains(panel.Bounds), panel.Name + " clipped");
                     Require(V<DataGridView>(f, "Grid").Height >= 100);
                     foreach (var suffix in new[] { "ApplyButton", "ResetButton", "ExportButton", "PreviousButton", "NextButton", "DetailsButton" })

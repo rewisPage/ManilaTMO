@@ -1,11 +1,16 @@
 #nullable enable
+
 namespace ManilaTMO.WinForms.Forms;
 
 partial class TicketEditForm
 {
     private System.ComponentModel.IContainer? components;
     private TableLayoutPanel rootLayout = null!;
+    private TableLayoutPanel headerLayout = null!;
+    private Panel headerTitlePanel = null!;
+    private Panel headerAccentBar = null!;
     private Label headingLabel = null!;
+    private Label subtitleLabel = null!;
     private TabControl tabs = null!;
     private TabPage peopleTab = null!;
     private TabPage placeTab = null!;
@@ -16,6 +21,8 @@ partial class TicketEditForm
     private Button backButton = null!;
     private Button nextButton = null!;
     private Button cancelButton = null!;
+    private Panel peopleCardPanel = null!;
+    private Label peopleHeaderLabel = null!;
     private TableLayoutPanel peopleLayout = null!;
     private Label ticketNumberLabel = null!;
     private TextBox ticketNumberTextBox = null!;
@@ -41,6 +48,8 @@ partial class TicketEditForm
     private ComboBox enforcerComboBox = null!;
     private Label enforcerDetailsLabel = null!;
     private Label registrationLabel = null!;
+    private Panel placeCardPanel = null!;
+    private Label placeHeaderLabel = null!;
     private TableLayoutPanel placeLayout = null!;
     private Label dateLabel = null!;
     private DateTimePicker datePicker = null!;
@@ -63,6 +72,7 @@ partial class TicketEditForm
     private CheckBox impoundedCheckBox = null!;
     private Label remarksLabel = null!;
     private TextBox remarksTextBox = null!;
+    private Panel chargesCardPanel = null!;
     private TableLayoutPanel chargesLayout = null!;
     private TableLayoutPanel catalogSearchLayout = null!;
     private TextBox catalogTextBox = null!;
@@ -86,6 +96,8 @@ partial class TicketEditForm
     private Label totalLabel = null!;
     private Button removeChargeButton = null!;
     private Label catalogNoticeLabel = null!;
+    private Panel reviewCardPanel = null!;
+    private Label reviewHeaderLabel = null!;
     private TableLayoutPanel reviewLayout = null!;
     private TextBox reviewTextBox = null!;
     private TableLayoutPanel saveLayout = null!;
@@ -94,6 +106,8 @@ partial class TicketEditForm
     private BindingSource catalogBindingSource = null!, chargesBindingSource = null!;
     private ErrorProvider errorProvider = null!;
     private TabPage photoTab = null!;
+    private Panel photoCardPanel = null!;
+    private Label photoHeaderLabel = null!;
     private TableLayoutPanel photoLayout = null!, photoActionsLayout = null!;
     private Label photoHelpLabel = null!, photoDetailsLabel = null!, photoStatusLabel = null!;
     private PictureBox photoPictureBox = null!, reviewPhotoPictureBox = null!;
@@ -102,7 +116,11 @@ partial class TicketEditForm
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { ReleaseResources(); components?.Dispose(); }
+        if (disposing)
+        {
+            ReleaseResources();
+            components?.Dispose();
+        }
         base.Dispose(disposing);
     }
 
@@ -111,25 +129,25 @@ partial class TicketEditForm
         components = new System.ComponentModel.Container();
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
         photoDialog = new OpenFileDialog();
         catalogBindingSource = new BindingSource(components);
         chargesBindingSource = new BindingSource(components);
         errorProvider = new ErrorProvider(components);
-        photoTab = new TabPage();
-        photoLayout = new TableLayoutPanel();
-        photoHelpLabel = new Label();
-        photoActionsLayout = new TableLayoutPanel();
-        choosePhotoButton = new Button();
-        removePhotoButton = new Button();
-        checkPhotoButton = new Button();
-        photoDetailsLabel = new Label();
-        photoPictureBox = new PictureBox();
-        photoStatusLabel = new Label();
-        reviewPhotoPictureBox = new PictureBox();
         rootLayout = new TableLayoutPanel();
+        headerLayout = new TableLayoutPanel();
+        headerTitlePanel = new Panel();
+        headerAccentBar = new Panel();
         headingLabel = new Label();
+        subtitleLabel = new Label();
         tabs = new TabControl();
         peopleTab = new TabPage();
+        peopleCardPanel = new Panel();
         peopleLayout = new TableLayoutPanel();
         ticketNumberLabel = new Label();
         ticketNumberTextBox = new TextBox();
@@ -155,7 +173,9 @@ partial class TicketEditForm
         enforcerComboBox = new ComboBox();
         enforcerDetailsLabel = new Label();
         registrationLabel = new Label();
+        peopleHeaderLabel = new Label();
         placeTab = new TabPage();
+        placeCardPanel = new Panel();
         placeLayout = new TableLayoutPanel();
         dateLabel = new Label();
         datePicker = new DateTimePicker();
@@ -178,7 +198,9 @@ partial class TicketEditForm
         impoundedCheckBox = new CheckBox();
         remarksLabel = new Label();
         remarksTextBox = new TextBox();
+        placeHeaderLabel = new Label();
         chargesTab = new TabPage();
+        chargesCardPanel = new Panel();
         chargesLayout = new TableLayoutPanel();
         catalogSearchLayout = new TableLayoutPanel();
         catalogTextBox = new TextBox();
@@ -202,12 +224,27 @@ partial class TicketEditForm
         totalLabel = new Label();
         removeChargeButton = new Button();
         catalogNoticeLabel = new Label();
+        photoTab = new TabPage();
+        photoCardPanel = new Panel();
+        photoLayout = new TableLayoutPanel();
+        photoHelpLabel = new Label();
+        photoActionsLayout = new TableLayoutPanel();
+        choosePhotoButton = new Button();
+        removePhotoButton = new Button();
+        checkPhotoButton = new Button();
+        photoDetailsLabel = new Label();
+        photoPictureBox = new PictureBox();
+        photoStatusLabel = new Label();
+        photoHeaderLabel = new Label();
         reviewTab = new TabPage();
+        reviewCardPanel = new Panel();
         reviewLayout = new TableLayoutPanel();
         reviewTextBox = new TextBox();
+        reviewPhotoPictureBox = new PictureBox();
         saveLayout = new TableLayoutPanel();
         checkSavedButton = new Button();
         saveButton = new Button();
+        reviewHeaderLabel = new Label();
         statusLabel = new Label();
         footerLayout = new TableLayoutPanel();
         backButton = new Button();
@@ -216,27 +253,34 @@ partial class TicketEditForm
         ((System.ComponentModel.ISupportInitialize)catalogBindingSource).BeginInit();
         ((System.ComponentModel.ISupportInitialize)chargesBindingSource).BeginInit();
         ((System.ComponentModel.ISupportInitialize)errorProvider).BeginInit();
-        photoTab.SuspendLayout();
-        photoLayout.SuspendLayout();
-        photoActionsLayout.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)photoPictureBox).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)reviewPhotoPictureBox).BeginInit();
         rootLayout.SuspendLayout();
+        headerLayout.SuspendLayout();
+        headerTitlePanel.SuspendLayout();
         tabs.SuspendLayout();
         peopleTab.SuspendLayout();
+        peopleCardPanel.SuspendLayout();
         peopleLayout.SuspendLayout();
         placeTab.SuspendLayout();
+        placeCardPanel.SuspendLayout();
         placeLayout.SuspendLayout();
         flagsLayout.SuspendLayout();
         chargesTab.SuspendLayout();
+        chargesCardPanel.SuspendLayout();
         chargesLayout.SuspendLayout();
         catalogSearchLayout.SuspendLayout();
         catalogPageLayout.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)catalogGrid).BeginInit();
         ((System.ComponentModel.ISupportInitialize)chargesGrid).BeginInit();
         chargeActionsLayout.SuspendLayout();
+        photoTab.SuspendLayout();
+        photoCardPanel.SuspendLayout();
+        photoLayout.SuspendLayout();
+        photoActionsLayout.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)photoPictureBox).BeginInit();
         reviewTab.SuspendLayout();
+        reviewCardPanel.SuspendLayout();
         reviewLayout.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)reviewPhotoPictureBox).BeginInit();
         saveLayout.SuspendLayout();
         footerLayout.SuspendLayout();
         SuspendLayout();
@@ -260,172 +304,85 @@ partial class TicketEditForm
         errorProvider.BlinkStyle = ErrorBlinkStyle.NeverBlink;
         errorProvider.ContainerControl = this;
         // 
-        // photoTab
-        // 
-        photoTab.AutoScroll = true;
-        photoTab.Controls.Add(photoLayout);
-        photoTab.Location = new Point(4, 24);
-        photoTab.Name = "photoTab";
-        photoTab.Padding = new Padding(6);
-        photoTab.Size = new Size(172, 0);
-        photoTab.TabIndex = 3;
-        photoTab.Text = "4 · Photo (optional)";
-        photoTab.UseVisualStyleBackColor = true;
-        // 
-        // photoLayout
-        // 
-        photoLayout.ColumnCount = 1;
-        photoLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        photoLayout.Controls.Add(photoHelpLabel, 0, 0);
-        photoLayout.Controls.Add(photoActionsLayout, 0, 1);
-        photoLayout.Controls.Add(photoDetailsLabel, 0, 2);
-        photoLayout.Controls.Add(photoPictureBox, 0, 3);
-        photoLayout.Controls.Add(photoStatusLabel, 0, 4);
-        photoLayout.Dock = DockStyle.Fill;
-        photoLayout.Location = new Point(6, 6);
-        photoLayout.Name = "photoLayout";
-        photoLayout.RowCount = 5;
-        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
-        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-        photoLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
-        photoLayout.Size = new Size(160, 0);
-        photoLayout.TabIndex = 0;
-        // 
-        // photoHelpLabel
-        // 
-        photoHelpLabel.Dock = DockStyle.Fill;
-        photoHelpLabel.Location = new Point(3, 0);
-        photoHelpLabel.Name = "photoHelpLabel";
-        photoHelpLabel.Size = new Size(154, 46);
-        photoHelpLabel.TabIndex = 0;
-        photoHelpLabel.Text = "Optional: one JPEG or PNG, up to 5 MiB (5,242,880 bytes), 25 million pixels and 10,000 pixels per dimension.";
-        photoHelpLabel.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // photoActionsLayout
-        // 
-        photoActionsLayout.ColumnCount = 4;
-        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180F));
-        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
-        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180F));
-        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        photoActionsLayout.Controls.Add(choosePhotoButton, 0, 0);
-        photoActionsLayout.Controls.Add(removePhotoButton, 1, 0);
-        photoActionsLayout.Controls.Add(checkPhotoButton, 2, 0);
-        photoActionsLayout.Dock = DockStyle.Fill;
-        photoActionsLayout.Location = new Point(3, 49);
-        photoActionsLayout.Name = "photoActionsLayout";
-        photoActionsLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-        photoActionsLayout.Size = new Size(154, 38);
-        photoActionsLayout.TabIndex = 1;
-        // 
-        // choosePhotoButton
-        // 
-        choosePhotoButton.Dock = DockStyle.Fill;
-        choosePhotoButton.Location = new Point(3, 3);
-        choosePhotoButton.Name = "choosePhotoButton";
-        choosePhotoButton.Size = new Size(174, 32);
-        choosePhotoButton.TabIndex = 0;
-        choosePhotoButton.Text = "Choose / &replace photo";
-        choosePhotoButton.Click += choosePhotoButton_Click;
-        // 
-        // removePhotoButton
-        // 
-        removePhotoButton.Dock = DockStyle.Fill;
-        removePhotoButton.Location = new Point(183, 3);
-        removePhotoButton.Name = "removePhotoButton";
-        removePhotoButton.Size = new Size(134, 32);
-        removePhotoButton.TabIndex = 1;
-        removePhotoButton.Text = "Re&move photo";
-        removePhotoButton.Click += removePhotoButton_Click;
-        // 
-        // checkPhotoButton
-        // 
-        checkPhotoButton.Dock = DockStyle.Fill;
-        checkPhotoButton.Location = new Point(323, 3);
-        checkPhotoButton.Name = "checkPhotoButton";
-        checkPhotoButton.Size = new Size(174, 32);
-        checkPhotoButton.TabIndex = 2;
-        checkPhotoButton.Text = "Check &photo";
-        checkPhotoButton.Click += checkPhotoButton_Click;
-        // 
-        // photoDetailsLabel
-        // 
-        photoDetailsLabel.Dock = DockStyle.Fill;
-        photoDetailsLabel.Location = new Point(3, 90);
-        photoDetailsLabel.Name = "photoDetailsLabel";
-        photoDetailsLabel.Size = new Size(154, 56);
-        photoDetailsLabel.TabIndex = 2;
-        photoDetailsLabel.Text = "No photograph selected.";
-        photoDetailsLabel.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // photoPictureBox
-        // 
-        photoPictureBox.BackColor = Color.WhiteSmoke;
-        photoPictureBox.Dock = DockStyle.Fill;
-        photoPictureBox.Location = new Point(3, 149);
-        photoPictureBox.Name = "photoPictureBox";
-        photoPictureBox.Size = new Size(154, 1);
-        photoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
-        photoPictureBox.TabIndex = 3;
-        photoPictureBox.TabStop = false;
-        // 
-        // photoStatusLabel
-        // 
-        photoStatusLabel.Dock = DockStyle.Fill;
-        photoStatusLabel.Location = new Point(3, -63);
-        photoStatusLabel.Name = "photoStatusLabel";
-        photoStatusLabel.Size = new Size(154, 64);
-        photoStatusLabel.TabIndex = 4;
-        photoStatusLabel.Text = "A ticket can be saved without a photograph.";
-        photoStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // reviewPhotoPictureBox
-        // 
-        reviewPhotoPictureBox.Dock = DockStyle.Fill;
-        reviewPhotoPictureBox.Location = new Point(9, -36);
-        reviewPhotoPictureBox.Name = "reviewPhotoPictureBox";
-        reviewPhotoPictureBox.Size = new Size(130, 1);
-        reviewPhotoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
-        reviewPhotoPictureBox.TabIndex = 1;
-        reviewPhotoPictureBox.TabStop = false;
-        reviewPhotoPictureBox.Visible = false;
-        // 
         // rootLayout
         // 
-        rootLayout.AutoScroll = true;
+        rootLayout.BackColor = Color.FromArgb(244, 247, 250);
         rootLayout.ColumnCount = 1;
         rootLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        rootLayout.Controls.Add(headingLabel, 0, 0);
+        rootLayout.Controls.Add(headerLayout, 0, 0);
         rootLayout.Controls.Add(tabs, 0, 1);
         rootLayout.Controls.Add(statusLabel, 0, 2);
         rootLayout.Controls.Add(footerLayout, 0, 3);
         rootLayout.Dock = DockStyle.Fill;
         rootLayout.Location = new Point(0, 0);
-        rootLayout.Margin = new Padding(4);
         rootLayout.Name = "rootLayout";
-        rootLayout.Padding = new Padding(6);
+        rootLayout.Padding = new Padding(26, 18, 26, 14);
         rootLayout.RowCount = 4;
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
         rootLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+        rootLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
         rootLayout.Size = new Size(1120, 820);
         rootLayout.TabIndex = 0;
         // 
+        // headerLayout
+        // 
+        headerLayout.BackColor = Color.FromArgb(244, 247, 250);
+        headerLayout.ColumnCount = 1;
+        headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        headerLayout.Controls.Add(headerTitlePanel, 0, 0);
+        headerLayout.Dock = DockStyle.Fill;
+        headerLayout.Location = new Point(26, 18);
+        headerLayout.Margin = new Padding(0, 0, 0, 8);
+        headerLayout.Name = "headerLayout";
+        headerLayout.RowCount = 1;
+        headerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        headerLayout.Size = new Size(1068, 54);
+        headerLayout.TabIndex = 0;
+        // 
+        // headerTitlePanel
+        // 
+        headerTitlePanel.BackColor = Color.Transparent;
+        headerTitlePanel.Controls.Add(headerAccentBar);
+        headerTitlePanel.Controls.Add(headingLabel);
+        headerTitlePanel.Controls.Add(subtitleLabel);
+        headerTitlePanel.Dock = DockStyle.Fill;
+        headerTitlePanel.Location = new Point(0, 0);
+        headerTitlePanel.Margin = new Padding(0);
+        headerTitlePanel.Name = "headerTitlePanel";
+        headerTitlePanel.Size = new Size(1068, 54);
+        headerTitlePanel.TabIndex = 0;
+        // 
+        // headerAccentBar
+        // 
+        headerAccentBar.BackColor = Color.FromArgb(15, 39, 68);
+        headerAccentBar.Location = new Point(0, 6);
+        headerAccentBar.Name = "headerAccentBar";
+        headerAccentBar.Size = new Size(4, 42);
+        headerAccentBar.TabIndex = 0;
+        // 
         // headingLabel
         // 
-        headingLabel.Dock = DockStyle.Fill;
-        headingLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-        headingLabel.ForeColor = Color.FromArgb(25, 55, 90);
-        headingLabel.Location = new Point(10, 10);
-        headingLabel.Margin = new Padding(4);
+        headingLabel.AutoSize = true;
+        headingLabel.Font = new Font("Segoe UI", 18.5F, FontStyle.Bold);
+        headingLabel.ForeColor = Color.FromArgb(15, 39, 68);
+        headingLabel.Location = new Point(14, 1);
         headingLabel.Name = "headingLabel";
-        headingLabel.Size = new Size(1100, 36);
-        headingLabel.TabIndex = 0;
-        headingLabel.Text = "TICKET ENTRY  ·  Encode a physical Manila-TMO ticket";
-        headingLabel.TextAlign = ContentAlignment.MiddleLeft;
+        headingLabel.Size = new Size(156, 35);
+        headingLabel.TabIndex = 1;
+        headingLabel.Text = "Ticket Entry";
+        // 
+        // subtitleLabel
+        // 
+        subtitleLabel.AutoEllipsis = true;
+        subtitleLabel.Font = new Font("Segoe UI", 9F);
+        subtitleLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        subtitleLabel.Location = new Point(15, 32);
+        subtitleLabel.Name = "subtitleLabel";
+        subtitleLabel.Size = new Size(920, 18);
+        subtitleLabel.TabIndex = 2;
+        subtitleLabel.Text = "MANILA-TMO  •  Encode, Validate && Confirm a Physical Traffic Citation";
+        subtitleLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // tabs
         // 
@@ -435,33 +392,47 @@ partial class TicketEditForm
         tabs.Controls.Add(photoTab);
         tabs.Controls.Add(reviewTab);
         tabs.Dock = DockStyle.Fill;
-        tabs.Location = new Point(10, 54);
-        tabs.Margin = new Padding(4);
+        tabs.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+        tabs.Location = new Point(26, 80);
+        tabs.Margin = new Padding(0);
         tabs.Name = "tabs";
+        tabs.Padding = new Point(12, 8);
         tabs.SelectedIndex = 0;
-        tabs.Size = new Size(1100, 662);
-        tabs.TabIndex = 4;
+        tabs.Size = new Size(1068, 648);
+        tabs.TabIndex = 1;
         tabs.SelectedIndexChanged += tabs_SelectedIndexChanged;
         // 
         // peopleTab
         // 
-        peopleTab.AutoScroll = true;
-        peopleTab.Controls.Add(peopleLayout);
-        peopleTab.Location = new Point(4, 24);
+        peopleTab.BackColor = Color.FromArgb(244, 247, 250);
+        peopleTab.Controls.Add(peopleCardPanel);
+        peopleTab.Location = new Point(4, 36);
         peopleTab.Name = "peopleTab";
-        peopleTab.Padding = new Padding(6);
-        peopleTab.Size = new Size(1092, 634);
+        peopleTab.Padding = new Padding(10, 12, 10, 12);
+        peopleTab.Size = new Size(1060, 608);
         peopleTab.TabIndex = 0;
         peopleTab.Text = "1 · Ticket & persons";
-        peopleTab.UseVisualStyleBackColor = true;
+        // 
+        // peopleCardPanel
+        // 
+        peopleCardPanel.BackColor = Color.White;
+        peopleCardPanel.Controls.Add(peopleLayout);
+        peopleCardPanel.Controls.Add(peopleHeaderLabel);
+        peopleCardPanel.Dock = DockStyle.Fill;
+        peopleCardPanel.Location = new Point(10, 12);
+        peopleCardPanel.Name = "peopleCardPanel";
+        peopleCardPanel.Padding = new Padding(18, 12, 18, 14);
+        peopleCardPanel.Size = new Size(1040, 584);
+        peopleCardPanel.TabIndex = 0;
         // 
         // peopleLayout
         // 
         peopleLayout.AutoScroll = true;
+        peopleLayout.BackColor = Color.White;
         peopleLayout.ColumnCount = 3;
-        peopleLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170F));
+        peopleLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 175F));
         peopleLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        peopleLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+        peopleLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
         peopleLayout.Controls.Add(ticketNumberLabel, 0, 0);
         peopleLayout.Controls.Add(ticketNumberTextBox, 1, 0);
         peopleLayout.Controls.Add(encoderLabel, 0, 1);
@@ -487,34 +458,35 @@ partial class TicketEditForm
         peopleLayout.Controls.Add(enforcerDetailsLabel, 0, 11);
         peopleLayout.Controls.Add(registrationLabel, 0, 12);
         peopleLayout.Dock = DockStyle.Fill;
-        peopleLayout.Location = new Point(6, 6);
-        peopleLayout.Margin = new Padding(4);
+        peopleLayout.Location = new Point(18, 36);
         peopleLayout.Name = "peopleLayout";
-        peopleLayout.Padding = new Padding(6);
+        peopleLayout.Padding = new Padding(0, 4, 0, 0);
         peopleLayout.RowCount = 13;
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
         peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
-        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
-        peopleLayout.Size = new Size(1080, 622);
+        peopleLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        peopleLayout.Size = new Size(1004, 534);
         peopleLayout.TabIndex = 0;
         // 
         // ticketNumberLabel
         // 
         ticketNumberLabel.Dock = DockStyle.Fill;
-        ticketNumberLabel.Location = new Point(10, 10);
-        ticketNumberLabel.Margin = new Padding(4);
+        ticketNumberLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        ticketNumberLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        ticketNumberLabel.Location = new Point(0, 7);
+        ticketNumberLabel.Margin = new Padding(0, 3, 8, 3);
         ticketNumberLabel.Name = "ticketNumberLabel";
-        ticketNumberLabel.Size = new Size(162, 28);
+        ticketNumberLabel.Size = new Size(167, 30);
         ticketNumberLabel.TabIndex = 0;
         ticketNumberLabel.Text = "Physical ticket no. *";
         ticketNumberLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -523,71 +495,87 @@ partial class TicketEditForm
         // 
         peopleLayout.SetColumnSpan(ticketNumberTextBox, 2);
         ticketNumberTextBox.Dock = DockStyle.Fill;
-        ticketNumberTextBox.Location = new Point(180, 10);
-        ticketNumberTextBox.Margin = new Padding(4);
+        ticketNumberTextBox.Font = new Font("Segoe UI", 9.5F);
+        ticketNumberTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        ticketNumberTextBox.Location = new Point(175, 8);
+        ticketNumberTextBox.Margin = new Padding(0, 4, 22, 4);
         ticketNumberTextBox.MaxLength = 40;
         ticketNumberTextBox.Name = "ticketNumberTextBox";
-        ticketNumberTextBox.Size = new Size(890, 23);
-        ticketNumberTextBox.TabIndex = 1;
+        ticketNumberTextBox.Size = new Size(807, 24);
+        ticketNumberTextBox.TabIndex = 0;
         ticketNumberTextBox.TextChanged += Changed;
         // 
         // encoderLabel
         // 
+        encoderLabel.BackColor = Color.FromArgb(248, 250, 252);
         peopleLayout.SetColumnSpan(encoderLabel, 3);
         encoderLabel.Dock = DockStyle.Fill;
-        encoderLabel.Location = new Point(10, 46);
-        encoderLabel.Margin = new Padding(4);
+        encoderLabel.Font = new Font("Segoe UI", 8.75F);
+        encoderLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        encoderLabel.Location = new Point(0, 42);
+        encoderLabel.Margin = new Padding(0, 2, 22, 4);
         encoderLabel.Name = "encoderLabel";
-        encoderLabel.Size = new Size(1060, 30);
-        encoderLabel.TabIndex = 4;
+        encoderLabel.Padding = new Padding(10, 0, 10, 0);
+        encoderLabel.Size = new Size(982, 26);
+        encoderLabel.TabIndex = 1;
         encoderLabel.Text = "Encoding personnel";
         encoderLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // licenseLabel
         // 
         licenseLabel.Dock = DockStyle.Fill;
-        licenseLabel.Location = new Point(10, 84);
-        licenseLabel.Margin = new Padding(4);
+        licenseLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        licenseLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        licenseLabel.Location = new Point(0, 75);
+        licenseLabel.Margin = new Padding(0, 3, 8, 3);
         licenseLabel.Name = "licenseLabel";
-        licenseLabel.Size = new Size(162, 28);
-        licenseLabel.TabIndex = 8;
+        licenseLabel.Size = new Size(167, 32);
+        licenseLabel.TabIndex = 2;
         licenseLabel.Text = "Driver license search";
         licenseLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // licenseTextBox
         // 
         licenseTextBox.Dock = DockStyle.Fill;
-        licenseTextBox.Location = new Point(180, 84);
-        licenseTextBox.Margin = new Padding(4);
+        licenseTextBox.Font = new Font("Segoe UI", 9.5F);
+        licenseTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        licenseTextBox.Location = new Point(175, 77);
+        licenseTextBox.Margin = new Padding(0, 5, 8, 5);
         licenseTextBox.MaxLength = 40;
         licenseTextBox.Name = "licenseTextBox";
-        licenseTextBox.Size = new Size(770, 23);
-        licenseTextBox.TabIndex = 9;
+        licenseTextBox.Size = new Size(689, 24);
+        licenseTextBox.TabIndex = 1;
         licenseTextBox.TextChanged += personQueryChanged;
         licenseTextBox.KeyDown += searchTextBox_KeyDown;
         // 
         // driverSearchButton
         // 
-        driverSearchButton.AutoSize = true;
+        driverSearchButton.BackColor = Color.White;
+        driverSearchButton.Cursor = Cursors.Hand;
         driverSearchButton.Dock = DockStyle.Fill;
-        driverSearchButton.Location = new Point(958, 84);
-        driverSearchButton.Margin = new Padding(4);
-        driverSearchButton.MinimumSize = new Size(85, 30);
+        driverSearchButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        driverSearchButton.FlatStyle = FlatStyle.Flat;
+        driverSearchButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        driverSearchButton.ForeColor = Color.FromArgb(15, 39, 68);
+        driverSearchButton.Location = new Point(872, 75);
+        driverSearchButton.Margin = new Padding(0, 3, 22, 3);
         driverSearchButton.Name = "driverSearchButton";
-        driverSearchButton.Size = new Size(112, 30);
-        driverSearchButton.TabIndex = 10;
+        driverSearchButton.Size = new Size(110, 32);
+        driverSearchButton.TabIndex = 2;
         driverSearchButton.Text = "&Find driver";
-        driverSearchButton.UseVisualStyleBackColor = true;
+        driverSearchButton.UseVisualStyleBackColor = false;
         driverSearchButton.Click += driverSearchButton_Click;
         // 
         // driverLabel
         // 
         driverLabel.Dock = DockStyle.Fill;
-        driverLabel.Location = new Point(10, 120);
-        driverLabel.Margin = new Padding(4);
+        driverLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        driverLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        driverLabel.Location = new Point(0, 113);
+        driverLabel.Margin = new Padding(0, 3, 8, 3);
         driverLabel.Name = "driverLabel";
-        driverLabel.Size = new Size(162, 26);
-        driverLabel.TabIndex = 12;
+        driverLabel.Size = new Size(167, 30);
+        driverLabel.TabIndex = 3;
         driverLabel.Text = "Violating driver *";
         driverLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -597,72 +585,88 @@ partial class TicketEditForm
         driverComboBox.Dock = DockStyle.Fill;
         driverComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         driverComboBox.DropDownWidth = 650;
+        driverComboBox.Font = new Font("Segoe UI", 9.5F);
+        driverComboBox.ForeColor = Color.FromArgb(15, 39, 68);
         driverComboBox.IntegralHeight = false;
-        driverComboBox.Location = new Point(180, 120);
-        driverComboBox.Margin = new Padding(4);
+        driverComboBox.Location = new Point(175, 114);
+        driverComboBox.Margin = new Padding(0, 4, 22, 4);
         driverComboBox.MaxDropDownItems = 12;
         driverComboBox.Name = "driverComboBox";
-        driverComboBox.Size = new Size(890, 23);
-        driverComboBox.TabIndex = 13;
+        driverComboBox.Size = new Size(807, 25);
+        driverComboBox.TabIndex = 3;
         driverComboBox.SelectedIndexChanged += personSelected;
         // 
         // driverDetailsLabel
         // 
+        driverDetailsLabel.BackColor = Color.FromArgb(248, 250, 252);
         peopleLayout.SetColumnSpan(driverDetailsLabel, 3);
         driverDetailsLabel.Dock = DockStyle.Fill;
-        driverDetailsLabel.Location = new Point(10, 154);
-        driverDetailsLabel.Margin = new Padding(4);
+        driverDetailsLabel.Font = new Font("Segoe UI", 8.75F);
+        driverDetailsLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        driverDetailsLabel.Location = new Point(0, 148);
+        driverDetailsLabel.Margin = new Padding(0, 2, 22, 4);
         driverDetailsLabel.Name = "driverDetailsLabel";
-        driverDetailsLabel.Size = new Size(1060, 34);
-        driverDetailsLabel.TabIndex = 16;
+        driverDetailsLabel.Padding = new Padding(10, 0, 10, 0);
+        driverDetailsLabel.Size = new Size(982, 28);
+        driverDetailsLabel.TabIndex = 4;
         driverDetailsLabel.Text = "No driver selected.";
         driverDetailsLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // plateLabel
         // 
         plateLabel.Dock = DockStyle.Fill;
-        plateLabel.Location = new Point(10, 196);
-        plateLabel.Margin = new Padding(4);
+        plateLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        plateLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        plateLabel.Location = new Point(0, 183);
+        plateLabel.Margin = new Padding(0, 3, 8, 3);
         plateLabel.Name = "plateLabel";
-        plateLabel.Size = new Size(162, 28);
-        plateLabel.TabIndex = 20;
+        plateLabel.Size = new Size(167, 32);
+        plateLabel.TabIndex = 5;
         plateLabel.Text = "Vehicle plate search";
         plateLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // plateTextBox
         // 
         plateTextBox.Dock = DockStyle.Fill;
-        plateTextBox.Location = new Point(180, 196);
-        plateTextBox.Margin = new Padding(4);
+        plateTextBox.Font = new Font("Segoe UI", 9.5F);
+        plateTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        plateTextBox.Location = new Point(175, 185);
+        plateTextBox.Margin = new Padding(0, 5, 8, 5);
         plateTextBox.MaxLength = 40;
         plateTextBox.Name = "plateTextBox";
-        plateTextBox.Size = new Size(770, 23);
-        plateTextBox.TabIndex = 21;
+        plateTextBox.Size = new Size(689, 24);
+        plateTextBox.TabIndex = 4;
         plateTextBox.TextChanged += personQueryChanged;
         plateTextBox.KeyDown += searchTextBox_KeyDown;
         // 
         // vehicleSearchButton
         // 
-        vehicleSearchButton.AutoSize = true;
+        vehicleSearchButton.BackColor = Color.White;
+        vehicleSearchButton.Cursor = Cursors.Hand;
         vehicleSearchButton.Dock = DockStyle.Fill;
-        vehicleSearchButton.Location = new Point(958, 196);
-        vehicleSearchButton.Margin = new Padding(4);
-        vehicleSearchButton.MinimumSize = new Size(85, 30);
+        vehicleSearchButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        vehicleSearchButton.FlatStyle = FlatStyle.Flat;
+        vehicleSearchButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        vehicleSearchButton.ForeColor = Color.FromArgb(15, 39, 68);
+        vehicleSearchButton.Location = new Point(872, 183);
+        vehicleSearchButton.Margin = new Padding(0, 3, 22, 3);
         vehicleSearchButton.Name = "vehicleSearchButton";
-        vehicleSearchButton.Size = new Size(112, 30);
-        vehicleSearchButton.TabIndex = 22;
+        vehicleSearchButton.Size = new Size(110, 32);
+        vehicleSearchButton.TabIndex = 5;
         vehicleSearchButton.Text = "Find &vehicle";
-        vehicleSearchButton.UseVisualStyleBackColor = true;
+        vehicleSearchButton.UseVisualStyleBackColor = false;
         vehicleSearchButton.Click += vehicleSearchButton_Click;
         // 
         // vehicleLabel
         // 
         vehicleLabel.Dock = DockStyle.Fill;
-        vehicleLabel.Location = new Point(10, 232);
-        vehicleLabel.Margin = new Padding(4);
+        vehicleLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        vehicleLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        vehicleLabel.Location = new Point(0, 221);
+        vehicleLabel.Margin = new Padding(0, 3, 8, 3);
         vehicleLabel.Name = "vehicleLabel";
-        vehicleLabel.Size = new Size(162, 26);
-        vehicleLabel.TabIndex = 24;
+        vehicleLabel.Size = new Size(167, 30);
+        vehicleLabel.TabIndex = 6;
         vehicleLabel.Text = "Vehicle *";
         vehicleLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -672,72 +676,88 @@ partial class TicketEditForm
         vehicleComboBox.Dock = DockStyle.Fill;
         vehicleComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         vehicleComboBox.DropDownWidth = 650;
+        vehicleComboBox.Font = new Font("Segoe UI", 9.5F);
+        vehicleComboBox.ForeColor = Color.FromArgb(15, 39, 68);
         vehicleComboBox.IntegralHeight = false;
-        vehicleComboBox.Location = new Point(180, 232);
-        vehicleComboBox.Margin = new Padding(4);
+        vehicleComboBox.Location = new Point(175, 222);
+        vehicleComboBox.Margin = new Padding(0, 4, 22, 4);
         vehicleComboBox.MaxDropDownItems = 12;
         vehicleComboBox.Name = "vehicleComboBox";
-        vehicleComboBox.Size = new Size(890, 23);
-        vehicleComboBox.TabIndex = 25;
+        vehicleComboBox.Size = new Size(807, 25);
+        vehicleComboBox.TabIndex = 6;
         vehicleComboBox.SelectedIndexChanged += personSelected;
         // 
         // vehicleDetailsLabel
         // 
+        vehicleDetailsLabel.BackColor = Color.FromArgb(248, 250, 252);
         peopleLayout.SetColumnSpan(vehicleDetailsLabel, 3);
         vehicleDetailsLabel.Dock = DockStyle.Fill;
-        vehicleDetailsLabel.Location = new Point(10, 266);
-        vehicleDetailsLabel.Margin = new Padding(4);
+        vehicleDetailsLabel.Font = new Font("Segoe UI", 8.75F);
+        vehicleDetailsLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        vehicleDetailsLabel.Location = new Point(0, 256);
+        vehicleDetailsLabel.Margin = new Padding(0, 2, 22, 4);
         vehicleDetailsLabel.Name = "vehicleDetailsLabel";
-        vehicleDetailsLabel.Size = new Size(1060, 54);
-        vehicleDetailsLabel.TabIndex = 28;
+        vehicleDetailsLabel.Padding = new Padding(10, 4, 10, 4);
+        vehicleDetailsLabel.Size = new Size(982, 42);
+        vehicleDetailsLabel.TabIndex = 7;
         vehicleDetailsLabel.Text = "No vehicle selected. Driver and registered owner may be different people.";
         vehicleDetailsLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // badgeLabel
         // 
         badgeLabel.Dock = DockStyle.Fill;
-        badgeLabel.Location = new Point(10, 328);
-        badgeLabel.Margin = new Padding(4);
+        badgeLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        badgeLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        badgeLabel.Location = new Point(0, 305);
+        badgeLabel.Margin = new Padding(0, 3, 8, 3);
         badgeLabel.Name = "badgeLabel";
-        badgeLabel.Size = new Size(162, 28);
-        badgeLabel.TabIndex = 32;
+        badgeLabel.Size = new Size(167, 32);
+        badgeLabel.TabIndex = 8;
         badgeLabel.Text = "Enforcer badge search";
         badgeLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // badgeTextBox
         // 
         badgeTextBox.Dock = DockStyle.Fill;
-        badgeTextBox.Location = new Point(180, 328);
-        badgeTextBox.Margin = new Padding(4);
+        badgeTextBox.Font = new Font("Segoe UI", 9.5F);
+        badgeTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        badgeTextBox.Location = new Point(175, 307);
+        badgeTextBox.Margin = new Padding(0, 5, 8, 5);
         badgeTextBox.MaxLength = 40;
         badgeTextBox.Name = "badgeTextBox";
-        badgeTextBox.Size = new Size(770, 23);
-        badgeTextBox.TabIndex = 33;
+        badgeTextBox.Size = new Size(689, 24);
+        badgeTextBox.TabIndex = 7;
         badgeTextBox.TextChanged += personQueryChanged;
         badgeTextBox.KeyDown += searchTextBox_KeyDown;
         // 
         // enforcerSearchButton
         // 
-        enforcerSearchButton.AutoSize = true;
+        enforcerSearchButton.BackColor = Color.White;
+        enforcerSearchButton.Cursor = Cursors.Hand;
         enforcerSearchButton.Dock = DockStyle.Fill;
-        enforcerSearchButton.Location = new Point(958, 328);
-        enforcerSearchButton.Margin = new Padding(4);
-        enforcerSearchButton.MinimumSize = new Size(85, 30);
+        enforcerSearchButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        enforcerSearchButton.FlatStyle = FlatStyle.Flat;
+        enforcerSearchButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        enforcerSearchButton.ForeColor = Color.FromArgb(15, 39, 68);
+        enforcerSearchButton.Location = new Point(872, 305);
+        enforcerSearchButton.Margin = new Padding(0, 3, 22, 3);
         enforcerSearchButton.Name = "enforcerSearchButton";
-        enforcerSearchButton.Size = new Size(112, 30);
-        enforcerSearchButton.TabIndex = 34;
+        enforcerSearchButton.Size = new Size(110, 32);
+        enforcerSearchButton.TabIndex = 8;
         enforcerSearchButton.Text = "Find &enforcer";
-        enforcerSearchButton.UseVisualStyleBackColor = true;
+        enforcerSearchButton.UseVisualStyleBackColor = false;
         enforcerSearchButton.Click += enforcerSearchButton_Click;
         // 
         // enforcerNameLabel
         // 
         enforcerNameLabel.Dock = DockStyle.Fill;
-        enforcerNameLabel.Location = new Point(10, 364);
-        enforcerNameLabel.Margin = new Padding(4);
+        enforcerNameLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        enforcerNameLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        enforcerNameLabel.Location = new Point(0, 343);
+        enforcerNameLabel.Margin = new Padding(0, 3, 8, 3);
         enforcerNameLabel.Name = "enforcerNameLabel";
-        enforcerNameLabel.Size = new Size(162, 28);
-        enforcerNameLabel.TabIndex = 36;
+        enforcerNameLabel.Size = new Size(167, 30);
+        enforcerNameLabel.TabIndex = 9;
         enforcerNameLabel.Text = "Or enforcer name";
         enforcerNameLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -745,23 +765,27 @@ partial class TicketEditForm
         // 
         peopleLayout.SetColumnSpan(enforcerNameTextBox, 2);
         enforcerNameTextBox.Dock = DockStyle.Fill;
-        enforcerNameTextBox.Location = new Point(180, 364);
-        enforcerNameTextBox.Margin = new Padding(4);
+        enforcerNameTextBox.Font = new Font("Segoe UI", 9.5F);
+        enforcerNameTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        enforcerNameTextBox.Location = new Point(175, 344);
+        enforcerNameTextBox.Margin = new Padding(0, 4, 22, 4);
         enforcerNameTextBox.MaxLength = 150;
         enforcerNameTextBox.Name = "enforcerNameTextBox";
-        enforcerNameTextBox.Size = new Size(890, 23);
-        enforcerNameTextBox.TabIndex = 37;
+        enforcerNameTextBox.Size = new Size(807, 24);
+        enforcerNameTextBox.TabIndex = 9;
         enforcerNameTextBox.TextChanged += personQueryChanged;
         enforcerNameTextBox.KeyDown += searchTextBox_KeyDown;
         // 
         // enforcerLabel
         // 
         enforcerLabel.Dock = DockStyle.Fill;
-        enforcerLabel.Location = new Point(10, 400);
-        enforcerLabel.Margin = new Padding(4);
+        enforcerLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        enforcerLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        enforcerLabel.Location = new Point(0, 379);
+        enforcerLabel.Margin = new Padding(0, 3, 8, 3);
         enforcerLabel.Name = "enforcerLabel";
-        enforcerLabel.Size = new Size(162, 26);
-        enforcerLabel.TabIndex = 40;
+        enforcerLabel.Size = new Size(167, 30);
+        enforcerLabel.TabIndex = 10;
         enforcerLabel.Text = "Issuing enforcer *";
         enforcerLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -771,24 +795,30 @@ partial class TicketEditForm
         enforcerComboBox.Dock = DockStyle.Fill;
         enforcerComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         enforcerComboBox.DropDownWidth = 650;
+        enforcerComboBox.Font = new Font("Segoe UI", 9.5F);
+        enforcerComboBox.ForeColor = Color.FromArgb(15, 39, 68);
         enforcerComboBox.IntegralHeight = false;
-        enforcerComboBox.Location = new Point(180, 400);
-        enforcerComboBox.Margin = new Padding(4);
+        enforcerComboBox.Location = new Point(175, 380);
+        enforcerComboBox.Margin = new Padding(0, 4, 22, 4);
         enforcerComboBox.MaxDropDownItems = 12;
         enforcerComboBox.Name = "enforcerComboBox";
-        enforcerComboBox.Size = new Size(890, 23);
-        enforcerComboBox.TabIndex = 41;
+        enforcerComboBox.Size = new Size(807, 25);
+        enforcerComboBox.TabIndex = 10;
         enforcerComboBox.SelectedIndexChanged += personSelected;
         // 
         // enforcerDetailsLabel
         // 
+        enforcerDetailsLabel.BackColor = Color.FromArgb(248, 250, 252);
         peopleLayout.SetColumnSpan(enforcerDetailsLabel, 3);
         enforcerDetailsLabel.Dock = DockStyle.Fill;
-        enforcerDetailsLabel.Location = new Point(10, 434);
-        enforcerDetailsLabel.Margin = new Padding(4);
+        enforcerDetailsLabel.Font = new Font("Segoe UI", 8.75F);
+        enforcerDetailsLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        enforcerDetailsLabel.Location = new Point(0, 414);
+        enforcerDetailsLabel.Margin = new Padding(0, 2, 22, 4);
         enforcerDetailsLabel.Name = "enforcerDetailsLabel";
-        enforcerDetailsLabel.Size = new Size(1060, 34);
-        enforcerDetailsLabel.TabIndex = 44;
+        enforcerDetailsLabel.Padding = new Padding(10, 0, 10, 0);
+        enforcerDetailsLabel.Size = new Size(982, 28);
+        enforcerDetailsLabel.TabIndex = 11;
         enforcerDetailsLabel.Text = "No enforcer selected.";
         enforcerDetailsLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -796,33 +826,59 @@ partial class TicketEditForm
         // 
         peopleLayout.SetColumnSpan(registrationLabel, 3);
         registrationLabel.Dock = DockStyle.Fill;
-        registrationLabel.Location = new Point(10, 476);
-        registrationLabel.Margin = new Padding(4);
+        registrationLabel.Font = new Font("Segoe UI", 8.5F);
+        registrationLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        registrationLabel.Location = new Point(0, 450);
+        registrationLabel.Margin = new Padding(0, 4, 22, 0);
         registrationLabel.Name = "registrationLabel";
-        registrationLabel.Size = new Size(1060, 136);
-        registrationLabel.TabIndex = 48;
-        registrationLabel.Text = "Missing a record? Register/correct it in the existing Drivers, Vehicles or Traffic Enforcers module, then search again.";
-        registrationLabel.TextAlign = ContentAlignment.MiddleLeft;
+        registrationLabel.Size = new Size(982, 84);
+        registrationLabel.TabIndex = 12;
+        registrationLabel.Text = "Missing a record? Register or correct it in the Drivers, Vehicles, or Traffic Enforcers module, then search again.";
+        registrationLabel.TextAlign = ContentAlignment.BottomLeft;
+        // 
+        // peopleHeaderLabel
+        // 
+        peopleHeaderLabel.Dock = DockStyle.Top;
+        peopleHeaderLabel.Font = new Font("Segoe UI Semibold", 7.5F, FontStyle.Bold);
+        peopleHeaderLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        peopleHeaderLabel.Location = new Point(18, 12);
+        peopleHeaderLabel.Name = "peopleHeaderLabel";
+        peopleHeaderLabel.Size = new Size(1004, 24);
+        peopleHeaderLabel.TabIndex = 1;
+        peopleHeaderLabel.Text = "CITATION NUMBER, DRIVER, VEHICLE && ENFORCER LOOKUP";
+        peopleHeaderLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // placeTab
         // 
-        placeTab.AutoScroll = true;
-        placeTab.Controls.Add(placeLayout);
-        placeTab.Location = new Point(4, 24);
+        placeTab.BackColor = Color.FromArgb(244, 247, 250);
+        placeTab.Controls.Add(placeCardPanel);
+        placeTab.Location = new Point(4, 36);
         placeTab.Name = "placeTab";
-        placeTab.Padding = new Padding(6);
-        placeTab.Size = new Size(172, 0);
+        placeTab.Padding = new Padding(10, 12, 10, 12);
+        placeTab.Size = new Size(1060, 608);
         placeTab.TabIndex = 1;
         placeTab.Text = "2 · Place & time";
-        placeTab.UseVisualStyleBackColor = true;
+        // 
+        // placeCardPanel
+        // 
+        placeCardPanel.BackColor = Color.White;
+        placeCardPanel.Controls.Add(placeLayout);
+        placeCardPanel.Controls.Add(placeHeaderLabel);
+        placeCardPanel.Dock = DockStyle.Fill;
+        placeCardPanel.Location = new Point(10, 12);
+        placeCardPanel.Name = "placeCardPanel";
+        placeCardPanel.Padding = new Padding(18, 12, 18, 14);
+        placeCardPanel.Size = new Size(1040, 584);
+        placeCardPanel.TabIndex = 0;
         // 
         // placeLayout
         // 
         placeLayout.AutoScroll = true;
+        placeLayout.BackColor = Color.White;
         placeLayout.ColumnCount = 3;
-        placeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 185F));
+        placeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 195F));
         placeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        placeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+        placeLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 144F));
         placeLayout.Controls.Add(dateLabel, 0, 0);
         placeLayout.Controls.Add(datePicker, 1, 0);
         placeLayout.Controls.Add(timeLabel, 0, 1);
@@ -842,30 +898,31 @@ partial class TicketEditForm
         placeLayout.Controls.Add(remarksLabel, 0, 8);
         placeLayout.Controls.Add(remarksTextBox, 1, 8);
         placeLayout.Dock = DockStyle.Fill;
-        placeLayout.Location = new Point(6, 6);
-        placeLayout.Margin = new Padding(4);
+        placeLayout.Location = new Point(18, 36);
         placeLayout.Name = "placeLayout";
-        placeLayout.Padding = new Padding(6);
+        placeLayout.Padding = new Padding(0, 6, 0, 0);
         placeLayout.RowCount = 9;
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
-        placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
-        placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+        placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
-        placeLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 130F));
-        placeLayout.Size = new Size(160, 0);
+        placeLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        placeLayout.Size = new Size(1004, 534);
         placeLayout.TabIndex = 0;
         // 
         // dateLabel
         // 
         dateLabel.Dock = DockStyle.Fill;
-        dateLabel.Location = new Point(10, 10);
-        dateLabel.Margin = new Padding(4);
+        dateLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        dateLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        dateLabel.Location = new Point(0, 9);
+        dateLabel.Margin = new Padding(0, 3, 8, 3);
         dateLabel.Name = "dateLabel";
-        dateLabel.Size = new Size(177, 30);
+        dateLabel.Size = new Size(187, 32);
         dateLabel.TabIndex = 0;
         dateLabel.Text = "Incident date *";
         dateLabel.TextAlign = ContentAlignment.MiddleLeft;
@@ -875,22 +932,25 @@ partial class TicketEditForm
         placeLayout.SetColumnSpan(datePicker, 2);
         datePicker.CustomFormat = "dd MMM yyyy";
         datePicker.Dock = DockStyle.Fill;
+        datePicker.Font = new Font("Segoe UI", 9.5F);
         datePicker.Format = DateTimePickerFormat.Custom;
-        datePicker.Location = new Point(195, 10);
-        datePicker.Margin = new Padding(4);
+        datePicker.Location = new Point(195, 11);
+        datePicker.Margin = new Padding(0, 5, 22, 5);
         datePicker.Name = "datePicker";
-        datePicker.Size = new Size(1, 23);
-        datePicker.TabIndex = 1;
+        datePicker.Size = new Size(787, 24);
+        datePicker.TabIndex = 0;
         datePicker.ValueChanged += Changed;
         // 
         // timeLabel
         // 
         timeLabel.Dock = DockStyle.Fill;
-        timeLabel.Location = new Point(10, 48);
-        timeLabel.Margin = new Padding(4);
+        timeLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        timeLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        timeLabel.Location = new Point(0, 47);
+        timeLabel.Margin = new Padding(0, 3, 8, 3);
         timeLabel.Name = "timeLabel";
-        timeLabel.Size = new Size(177, 30);
-        timeLabel.TabIndex = 4;
+        timeLabel.Size = new Size(187, 32);
+        timeLabel.TabIndex = 1;
         timeLabel.Text = "Incident time (Manila) *";
         timeLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -899,105 +959,128 @@ partial class TicketEditForm
         placeLayout.SetColumnSpan(timePicker, 2);
         timePicker.CustomFormat = "HH:mm:ss";
         timePicker.Dock = DockStyle.Fill;
+        timePicker.Font = new Font("Segoe UI", 9.5F);
         timePicker.Format = DateTimePickerFormat.Custom;
-        timePicker.Location = new Point(195, 48);
-        timePicker.Margin = new Padding(4);
+        timePicker.Location = new Point(195, 49);
+        timePicker.Margin = new Padding(0, 5, 22, 5);
         timePicker.Name = "timePicker";
         timePicker.ShowUpDown = true;
-        timePicker.Size = new Size(1, 23);
-        timePicker.TabIndex = 5;
+        timePicker.Size = new Size(787, 24);
+        timePicker.TabIndex = 1;
         timePicker.ValueChanged += Changed;
         // 
         // regionTitleLabel
         // 
         regionTitleLabel.Dock = DockStyle.Fill;
-        regionTitleLabel.Location = new Point(10, 86);
-        regionTitleLabel.Margin = new Padding(4);
+        regionTitleLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        regionTitleLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        regionTitleLabel.Location = new Point(0, 84);
+        regionTitleLabel.Margin = new Padding(0, 2, 8, 2);
         regionTitleLabel.Name = "regionTitleLabel";
-        regionTitleLabel.Size = new Size(177, 30);
-        regionTitleLabel.TabIndex = 8;
+        regionTitleLabel.Size = new Size(187, 30);
+        regionTitleLabel.TabIndex = 2;
         regionTitleLabel.Text = "Region";
         regionTitleLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // regionLabel
         // 
+        regionLabel.BackColor = Color.FromArgb(248, 250, 252);
         placeLayout.SetColumnSpan(regionLabel, 2);
         regionLabel.Dock = DockStyle.Fill;
-        regionLabel.Location = new Point(195, 86);
-        regionLabel.Margin = new Padding(4);
+        regionLabel.Font = new Font("Segoe UI", 9F);
+        regionLabel.ForeColor = Color.FromArgb(15, 39, 68);
+        regionLabel.Location = new Point(195, 84);
+        regionLabel.Margin = new Padding(0, 2, 22, 2);
         regionLabel.Name = "regionLabel";
-        regionLabel.Size = new Size(1, 30);
-        regionLabel.TabIndex = 9;
+        regionLabel.Padding = new Padding(10, 0, 10, 0);
+        regionLabel.Size = new Size(787, 30);
+        regionLabel.TabIndex = 3;
         regionLabel.Text = "National Capital Region (NCR)";
         regionLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // cityTitleLabel
         // 
         cityTitleLabel.Dock = DockStyle.Fill;
-        cityTitleLabel.Location = new Point(10, 124);
-        cityTitleLabel.Margin = new Padding(4);
+        cityTitleLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        cityTitleLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        cityTitleLabel.Location = new Point(0, 118);
+        cityTitleLabel.Margin = new Padding(0, 2, 8, 2);
         cityTitleLabel.Name = "cityTitleLabel";
-        cityTitleLabel.Size = new Size(177, 30);
-        cityTitleLabel.TabIndex = 12;
+        cityTitleLabel.Size = new Size(187, 30);
+        cityTitleLabel.TabIndex = 4;
         cityTitleLabel.Text = "City";
         cityTitleLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // cityLabel
         // 
+        cityLabel.BackColor = Color.FromArgb(248, 250, 252);
         placeLayout.SetColumnSpan(cityLabel, 2);
         cityLabel.Dock = DockStyle.Fill;
-        cityLabel.Location = new Point(195, 124);
-        cityLabel.Margin = new Padding(4);
+        cityLabel.Font = new Font("Segoe UI", 9F);
+        cityLabel.ForeColor = Color.FromArgb(15, 39, 68);
+        cityLabel.Location = new Point(195, 118);
+        cityLabel.Margin = new Padding(0, 2, 22, 2);
         cityLabel.Name = "cityLabel";
-        cityLabel.Size = new Size(1, 30);
-        cityLabel.TabIndex = 13;
+        cityLabel.Padding = new Padding(10, 0, 10, 0);
+        cityLabel.Size = new Size(787, 30);
+        cityLabel.TabIndex = 5;
         cityLabel.Text = "City of Manila";
         cityLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // barangayFilterLabel
         // 
         barangayFilterLabel.Dock = DockStyle.Fill;
-        barangayFilterLabel.Location = new Point(10, 162);
-        barangayFilterLabel.Margin = new Padding(4);
+        barangayFilterLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        barangayFilterLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        barangayFilterLabel.Location = new Point(0, 153);
+        barangayFilterLabel.Margin = new Padding(0, 3, 8, 3);
         barangayFilterLabel.Name = "barangayFilterLabel";
-        barangayFilterLabel.Size = new Size(177, 30);
-        barangayFilterLabel.TabIndex = 16;
+        barangayFilterLabel.Size = new Size(187, 32);
+        barangayFilterLabel.TabIndex = 6;
         barangayFilterLabel.Text = "Find Manila barangay";
         barangayFilterLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // barangayFilterTextBox
         // 
         barangayFilterTextBox.Dock = DockStyle.Fill;
-        barangayFilterTextBox.Location = new Point(195, 162);
-        barangayFilterTextBox.Margin = new Padding(4);
+        barangayFilterTextBox.Font = new Font("Segoe UI", 9.5F);
+        barangayFilterTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        barangayFilterTextBox.Location = new Point(195, 155);
+        barangayFilterTextBox.Margin = new Padding(0, 5, 8, 5);
         barangayFilterTextBox.MaxLength = 100;
         barangayFilterTextBox.Name = "barangayFilterTextBox";
-        barangayFilterTextBox.Size = new Size(1, 23);
-        barangayFilterTextBox.TabIndex = 17;
+        barangayFilterTextBox.Size = new Size(657, 24);
+        barangayFilterTextBox.TabIndex = 2;
         barangayFilterTextBox.TextChanged += barangayFilterTextBox_TextChanged;
         // 
         // geographyRetryButton
         // 
-        geographyRetryButton.AutoSize = true;
+        geographyRetryButton.BackColor = Color.White;
+        geographyRetryButton.Cursor = Cursors.Hand;
         geographyRetryButton.Dock = DockStyle.Fill;
-        geographyRetryButton.Location = new Point(28, 162);
-        geographyRetryButton.Margin = new Padding(4);
-        geographyRetryButton.MinimumSize = new Size(85, 30);
+        geographyRetryButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        geographyRetryButton.FlatStyle = FlatStyle.Flat;
+        geographyRetryButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        geographyRetryButton.ForeColor = Color.FromArgb(15, 39, 68);
+        geographyRetryButton.Location = new Point(860, 153);
+        geographyRetryButton.Margin = new Padding(0, 3, 22, 3);
         geographyRetryButton.Name = "geographyRetryButton";
-        geographyRetryButton.Size = new Size(122, 30);
-        geographyRetryButton.TabIndex = 18;
+        geographyRetryButton.Size = new Size(122, 32);
+        geographyRetryButton.TabIndex = 3;
         geographyRetryButton.Text = "&Reload choices";
-        geographyRetryButton.UseVisualStyleBackColor = true;
+        geographyRetryButton.UseVisualStyleBackColor = false;
         geographyRetryButton.Click += geographyRetryButton_Click;
         // 
         // barangayLabel
         // 
         barangayLabel.Dock = DockStyle.Fill;
-        barangayLabel.Location = new Point(10, 200);
-        barangayLabel.Margin = new Padding(4);
+        barangayLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        barangayLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        barangayLabel.Location = new Point(0, 191);
+        barangayLabel.Margin = new Padding(0, 3, 8, 3);
         barangayLabel.Name = "barangayLabel";
-        barangayLabel.Size = new Size(177, 30);
-        barangayLabel.TabIndex = 20;
+        barangayLabel.Size = new Size(187, 32);
+        barangayLabel.TabIndex = 7;
         barangayLabel.Text = "Barangay *";
         barangayLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -1007,23 +1090,27 @@ partial class TicketEditForm
         barangayComboBox.Dock = DockStyle.Fill;
         barangayComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
         barangayComboBox.DropDownWidth = 650;
+        barangayComboBox.Font = new Font("Segoe UI", 9.5F);
+        barangayComboBox.ForeColor = Color.FromArgb(15, 39, 68);
         barangayComboBox.IntegralHeight = false;
-        barangayComboBox.Location = new Point(195, 200);
-        barangayComboBox.Margin = new Padding(4);
+        barangayComboBox.Location = new Point(195, 192);
+        barangayComboBox.Margin = new Padding(0, 4, 22, 4);
         barangayComboBox.MaxDropDownItems = 12;
         barangayComboBox.Name = "barangayComboBox";
-        barangayComboBox.Size = new Size(1, 23);
-        barangayComboBox.TabIndex = 21;
+        barangayComboBox.Size = new Size(787, 25);
+        barangayComboBox.TabIndex = 4;
         barangayComboBox.SelectedIndexChanged += Changed;
         // 
         // streetLabel
         // 
         streetLabel.Dock = DockStyle.Fill;
-        streetLabel.Location = new Point(10, 238);
-        streetLabel.Margin = new Padding(4);
+        streetLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        streetLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        streetLabel.Location = new Point(0, 229);
+        streetLabel.Margin = new Padding(0, 3, 8, 3);
         streetLabel.Name = "streetLabel";
-        streetLabel.Size = new Size(177, 30);
-        streetLabel.TabIndex = 24;
+        streetLabel.Size = new Size(187, 32);
+        streetLabel.TabIndex = 8;
         streetLabel.Text = "Street / road / landmark *";
         streetLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
@@ -1031,43 +1118,47 @@ partial class TicketEditForm
         // 
         placeLayout.SetColumnSpan(streetTextBox, 2);
         streetTextBox.Dock = DockStyle.Fill;
-        streetTextBox.Location = new Point(195, 238);
-        streetTextBox.Margin = new Padding(4);
+        streetTextBox.Font = new Font("Segoe UI", 9.5F);
+        streetTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        streetTextBox.Location = new Point(195, 231);
+        streetTextBox.Margin = new Padding(0, 5, 22, 5);
         streetTextBox.MaxLength = 200;
         streetTextBox.Name = "streetTextBox";
-        streetTextBox.Size = new Size(1, 23);
-        streetTextBox.TabIndex = 25;
+        streetTextBox.Size = new Size(787, 24);
+        streetTextBox.TabIndex = 5;
         streetTextBox.TextChanged += Changed;
         // 
         // flagsLayout
         // 
-        flagsLayout.AutoScroll = true;
+        flagsLayout.BackColor = Color.FromArgb(248, 250, 252);
         flagsLayout.ColumnCount = 3;
         placeLayout.SetColumnSpan(flagsLayout, 3);
-        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
-        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
-        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 36F));
+        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
+        flagsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32F));
         flagsLayout.Controls.Add(plateConfiscatedCheckBox, 0, 0);
         flagsLayout.Controls.Add(towedCheckBox, 1, 0);
         flagsLayout.Controls.Add(impoundedCheckBox, 2, 0);
         flagsLayout.Dock = DockStyle.Fill;
-        flagsLayout.Location = new Point(6, 272);
-        flagsLayout.Margin = new Padding(0);
+        flagsLayout.Location = new Point(0, 268);
+        flagsLayout.Margin = new Padding(0, 4, 22, 4);
         flagsLayout.Name = "flagsLayout";
+        flagsLayout.Padding = new Padding(10, 0, 10, 0);
         flagsLayout.RowCount = 1;
         flagsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        flagsLayout.Size = new Size(148, 42);
-        flagsLayout.TabIndex = 28;
+        flagsLayout.Size = new Size(982, 34);
+        flagsLayout.TabIndex = 9;
         // 
         // plateConfiscatedCheckBox
         // 
         plateConfiscatedCheckBox.AutoSize = true;
         plateConfiscatedCheckBox.Dock = DockStyle.Fill;
-        plateConfiscatedCheckBox.Location = new Point(4, 4);
-        plateConfiscatedCheckBox.Margin = new Padding(4);
+        plateConfiscatedCheckBox.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        plateConfiscatedCheckBox.ForeColor = Color.FromArgb(15, 39, 68);
+        plateConfiscatedCheckBox.Location = new Point(13, 3);
         plateConfiscatedCheckBox.Name = "plateConfiscatedCheckBox";
-        plateConfiscatedCheckBox.Size = new Size(51, 34);
-        plateConfiscatedCheckBox.TabIndex = 0;
+        plateConfiscatedCheckBox.Size = new Size(340, 28);
+        plateConfiscatedCheckBox.TabIndex = 6;
         plateConfiscatedCheckBox.Text = "Plate &confiscated";
         plateConfiscatedCheckBox.CheckedChanged += Changed;
         // 
@@ -1075,11 +1166,12 @@ partial class TicketEditForm
         // 
         towedCheckBox.AutoSize = true;
         towedCheckBox.Dock = DockStyle.Fill;
-        towedCheckBox.Location = new Point(63, 4);
-        towedCheckBox.Margin = new Padding(4);
+        towedCheckBox.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        towedCheckBox.ForeColor = Color.FromArgb(15, 39, 68);
+        towedCheckBox.Location = new Point(359, 3);
         towedCheckBox.Name = "towedCheckBox";
-        towedCheckBox.Size = new Size(36, 34);
-        towedCheckBox.TabIndex = 1;
+        towedCheckBox.Size = new Size(301, 28);
+        towedCheckBox.TabIndex = 7;
         towedCheckBox.Text = "&Towed";
         towedCheckBox.CheckedChanged += Changed;
         // 
@@ -1087,54 +1179,80 @@ partial class TicketEditForm
         // 
         impoundedCheckBox.AutoSize = true;
         impoundedCheckBox.Dock = DockStyle.Fill;
-        impoundedCheckBox.Location = new Point(107, 4);
-        impoundedCheckBox.Margin = new Padding(4);
+        impoundedCheckBox.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        impoundedCheckBox.ForeColor = Color.FromArgb(15, 39, 68);
+        impoundedCheckBox.Location = new Point(666, 3);
         impoundedCheckBox.Name = "impoundedCheckBox";
-        impoundedCheckBox.Size = new Size(37, 34);
-        impoundedCheckBox.TabIndex = 2;
+        impoundedCheckBox.Size = new Size(303, 28);
+        impoundedCheckBox.TabIndex = 8;
         impoundedCheckBox.Text = "&Impounded";
         impoundedCheckBox.CheckedChanged += Changed;
         // 
         // remarksLabel
         // 
         remarksLabel.Dock = DockStyle.Fill;
-        remarksLabel.Location = new Point(10, 318);
-        remarksLabel.Margin = new Padding(4);
+        remarksLabel.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        remarksLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        remarksLabel.Location = new Point(0, 312);
+        remarksLabel.Margin = new Padding(0, 6, 8, 4);
         remarksLabel.Name = "remarksLabel";
-        remarksLabel.Size = new Size(177, 122);
-        remarksLabel.TabIndex = 32;
+        remarksLabel.Size = new Size(187, 218);
+        remarksLabel.TabIndex = 10;
         remarksLabel.Text = "Remarks (optional)";
-        remarksLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // remarksTextBox
         // 
         placeLayout.SetColumnSpan(remarksTextBox, 2);
         remarksTextBox.Dock = DockStyle.Fill;
-        remarksTextBox.Location = new Point(195, 318);
-        remarksTextBox.Margin = new Padding(4);
+        remarksTextBox.Font = new Font("Segoe UI", 9.5F);
+        remarksTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        remarksTextBox.Location = new Point(195, 310);
+        remarksTextBox.Margin = new Padding(0, 4, 22, 4);
         remarksTextBox.MaxLength = 500;
         remarksTextBox.Multiline = true;
         remarksTextBox.Name = "remarksTextBox";
         remarksTextBox.ScrollBars = ScrollBars.Vertical;
-        remarksTextBox.Size = new Size(1, 122);
-        remarksTextBox.TabIndex = 33;
+        remarksTextBox.Size = new Size(787, 220);
+        remarksTextBox.TabIndex = 9;
         remarksTextBox.TextChanged += Changed;
+        // 
+        // placeHeaderLabel
+        // 
+        placeHeaderLabel.Dock = DockStyle.Top;
+        placeHeaderLabel.Font = new Font("Segoe UI Semibold", 7.5F, FontStyle.Bold);
+        placeHeaderLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        placeHeaderLabel.Location = new Point(18, 12);
+        placeHeaderLabel.Name = "placeHeaderLabel";
+        placeHeaderLabel.Size = new Size(1004, 24);
+        placeHeaderLabel.TabIndex = 1;
+        placeHeaderLabel.Text = "INCIDENT TIMESTAMP, MANILA LOCATION && ENFORCEMENT ACTIONS";
+        placeHeaderLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // chargesTab
         // 
-        chargesTab.AutoScroll = true;
-        chargesTab.Controls.Add(chargesLayout);
-        chargesTab.Location = new Point(4, 24);
+        chargesTab.BackColor = Color.FromArgb(244, 247, 250);
+        chargesTab.Controls.Add(chargesCardPanel);
+        chargesTab.Location = new Point(4, 36);
         chargesTab.Name = "chargesTab";
-        chargesTab.Padding = new Padding(6);
-        chargesTab.Size = new Size(172, 0);
+        chargesTab.Padding = new Padding(10, 12, 10, 12);
+        chargesTab.Size = new Size(1060, 608);
         chargesTab.TabIndex = 2;
         chargesTab.Text = "3 · Charges";
-        chargesTab.UseVisualStyleBackColor = true;
+        // 
+        // chargesCardPanel
+        // 
+        chargesCardPanel.BackColor = Color.White;
+        chargesCardPanel.Controls.Add(chargesLayout);
+        chargesCardPanel.Dock = DockStyle.Fill;
+        chargesCardPanel.Location = new Point(10, 12);
+        chargesCardPanel.Name = "chargesCardPanel";
+        chargesCardPanel.Padding = new Padding(16, 12, 16, 12);
+        chargesCardPanel.Size = new Size(1040, 584);
+        chargesCardPanel.TabIndex = 0;
         // 
         // chargesLayout
         // 
-        chargesLayout.AutoScroll = true;
+        chargesLayout.BackColor = Color.White;
         chargesLayout.ColumnCount = 1;
         chargesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         chargesLayout.Controls.Add(catalogSearchLayout, 0, 0);
@@ -1146,136 +1264,154 @@ partial class TicketEditForm
         chargesLayout.Controls.Add(chargeActionsLayout, 0, 6);
         chargesLayout.Controls.Add(catalogNoticeLabel, 0, 7);
         chargesLayout.Dock = DockStyle.Fill;
-        chargesLayout.Location = new Point(6, 6);
-        chargesLayout.Margin = new Padding(4);
+        chargesLayout.Location = new Point(16, 12);
         chargesLayout.Name = "chargesLayout";
-        chargesLayout.Padding = new Padding(6);
         chargesLayout.RowCount = 8;
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
-        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 55F));
         chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-        chargesLayout.Size = new Size(160, 0);
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 46F));
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 54F));
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        chargesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+        chargesLayout.Size = new Size(1008, 560);
         chargesLayout.TabIndex = 0;
         // 
         // catalogSearchLayout
         // 
-        catalogSearchLayout.AutoScroll = true;
         catalogSearchLayout.ColumnCount = 3;
         catalogSearchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         catalogSearchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-        catalogSearchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+        catalogSearchLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
         catalogSearchLayout.Controls.Add(catalogTextBox, 0, 0);
         catalogSearchLayout.Controls.Add(catalogSearchButton, 1, 0);
         catalogSearchLayout.Controls.Add(catalogClearButton, 2, 0);
         catalogSearchLayout.Dock = DockStyle.Fill;
-        catalogSearchLayout.Location = new Point(6, 6);
+        catalogSearchLayout.Location = new Point(0, 0);
         catalogSearchLayout.Margin = new Padding(0);
         catalogSearchLayout.Name = "catalogSearchLayout";
         catalogSearchLayout.RowCount = 1;
         catalogSearchLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        catalogSearchLayout.Size = new Size(148, 40);
+        catalogSearchLayout.Size = new Size(1008, 38);
         catalogSearchLayout.TabIndex = 0;
         // 
         // catalogTextBox
         // 
         catalogTextBox.Dock = DockStyle.Fill;
-        catalogTextBox.Location = new Point(4, 4);
-        catalogTextBox.Margin = new Padding(4);
+        catalogTextBox.Font = new Font("Segoe UI", 9.5F);
+        catalogTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        catalogTextBox.Location = new Point(0, 4);
+        catalogTextBox.Margin = new Padding(0, 4, 8, 4);
         catalogTextBox.MaxLength = 150;
         catalogTextBox.Name = "catalogTextBox";
         catalogTextBox.PlaceholderText = "Search active violations by code or name";
-        catalogTextBox.Size = new Size(1, 23);
+        catalogTextBox.Size = new Size(786, 24);
         catalogTextBox.TabIndex = 0;
         catalogTextBox.TextChanged += catalogTextBox_TextChanged;
         catalogTextBox.KeyDown += searchTextBox_KeyDown;
         // 
         // catalogSearchButton
         // 
-        catalogSearchButton.AutoSize = true;
+        catalogSearchButton.BackColor = Color.FromArgb(15, 39, 68);
+        catalogSearchButton.Cursor = Cursors.Hand;
         catalogSearchButton.Dock = DockStyle.Fill;
-        catalogSearchButton.Location = new Point(-58, 4);
-        catalogSearchButton.Margin = new Padding(4);
-        catalogSearchButton.MinimumSize = new Size(85, 30);
+        catalogSearchButton.FlatAppearance.BorderColor = Color.FromArgb(15, 39, 68);
+        catalogSearchButton.FlatStyle = FlatStyle.Flat;
+        catalogSearchButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        catalogSearchButton.ForeColor = Color.White;
+        catalogSearchButton.Location = new Point(794, 2);
+        catalogSearchButton.Margin = new Padding(0, 2, 8, 2);
         catalogSearchButton.Name = "catalogSearchButton";
-        catalogSearchButton.Size = new Size(102, 32);
+        catalogSearchButton.Size = new Size(102, 34);
         catalogSearchButton.TabIndex = 1;
         catalogSearchButton.Text = "&Search";
-        catalogSearchButton.UseVisualStyleBackColor = true;
+        catalogSearchButton.UseVisualStyleBackColor = false;
         catalogSearchButton.Click += catalogSearchButton_Click;
         // 
         // catalogClearButton
         // 
-        catalogClearButton.AutoSize = true;
+        catalogClearButton.BackColor = Color.White;
+        catalogClearButton.Cursor = Cursors.Hand;
         catalogClearButton.Dock = DockStyle.Fill;
-        catalogClearButton.Location = new Point(52, 4);
-        catalogClearButton.Margin = new Padding(4);
-        catalogClearButton.MinimumSize = new Size(85, 30);
+        catalogClearButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        catalogClearButton.FlatStyle = FlatStyle.Flat;
+        catalogClearButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        catalogClearButton.ForeColor = Color.FromArgb(15, 39, 68);
+        catalogClearButton.Location = new Point(904, 2);
+        catalogClearButton.Margin = new Padding(0, 2, 0, 2);
         catalogClearButton.Name = "catalogClearButton";
-        catalogClearButton.Size = new Size(92, 32);
+        catalogClearButton.Size = new Size(104, 34);
         catalogClearButton.TabIndex = 2;
         catalogClearButton.Text = "Show &all";
-        catalogClearButton.UseVisualStyleBackColor = true;
+        catalogClearButton.UseVisualStyleBackColor = false;
         catalogClearButton.Click += catalogClearButton_Click;
         // 
         // catalogPageLayout
         // 
-        catalogPageLayout.AutoScroll = true;
         catalogPageLayout.ColumnCount = 3;
-        catalogPageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        catalogPageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114F));
         catalogPageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        catalogPageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        catalogPageLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 104F));
         catalogPageLayout.Controls.Add(previousPageButton, 0, 0);
         catalogPageLayout.Controls.Add(pageLabel, 1, 0);
         catalogPageLayout.Controls.Add(nextPageButton, 2, 0);
         catalogPageLayout.Dock = DockStyle.Fill;
-        catalogPageLayout.Location = new Point(6, 46);
-        catalogPageLayout.Margin = new Padding(0);
+        catalogPageLayout.Location = new Point(0, 40);
+        catalogPageLayout.Margin = new Padding(0, 2, 0, 2);
         catalogPageLayout.Name = "catalogPageLayout";
         catalogPageLayout.RowCount = 1;
         catalogPageLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        catalogPageLayout.Size = new Size(148, 36);
-        catalogPageLayout.TabIndex = 4;
+        catalogPageLayout.Size = new Size(1008, 30);
+        catalogPageLayout.TabIndex = 1;
         // 
         // previousPageButton
         // 
-        previousPageButton.AutoSize = true;
+        previousPageButton.BackColor = Color.White;
+        previousPageButton.Cursor = Cursors.Hand;
         previousPageButton.Dock = DockStyle.Fill;
-        previousPageButton.Location = new Point(3, 3);
-        previousPageButton.MinimumSize = new Size(85, 30);
+        previousPageButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        previousPageButton.FlatStyle = FlatStyle.Flat;
+        previousPageButton.Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold);
+        previousPageButton.ForeColor = Color.FromArgb(51, 65, 85);
+        previousPageButton.Location = new Point(0, 1);
+        previousPageButton.Margin = new Padding(0, 1, 8, 1);
         previousPageButton.Name = "previousPageButton";
-        previousPageButton.Size = new Size(104, 30);
-        previousPageButton.TabIndex = 0;
+        previousPageButton.Size = new Size(106, 28);
+        previousPageButton.TabIndex = 3;
         previousPageButton.Text = "Previous page";
-        previousPageButton.UseVisualStyleBackColor = true;
+        previousPageButton.UseVisualStyleBackColor = false;
         previousPageButton.Click += previousPageButton_Click;
         // 
         // pageLabel
         // 
         pageLabel.Dock = DockStyle.Fill;
-        pageLabel.Location = new Point(114, 4);
-        pageLabel.Margin = new Padding(4);
+        pageLabel.Font = new Font("Segoe UI", 8.75F);
+        pageLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        pageLabel.Location = new Point(118, 0);
+        pageLabel.Margin = new Padding(4, 0, 4, 0);
         pageLabel.Name = "pageLabel";
-        pageLabel.Size = new Size(1, 28);
-        pageLabel.TabIndex = 1;
+        pageLabel.Size = new Size(782, 30);
+        pageLabel.TabIndex = 4;
         pageLabel.Text = "Page 1 of 1";
         pageLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // nextPageButton
         // 
-        nextPageButton.AutoSize = true;
+        nextPageButton.BackColor = Color.White;
+        nextPageButton.Cursor = Cursors.Hand;
         nextPageButton.Dock = DockStyle.Fill;
-        nextPageButton.Location = new Point(41, 3);
-        nextPageButton.MinimumSize = new Size(85, 30);
+        nextPageButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        nextPageButton.FlatStyle = FlatStyle.Flat;
+        nextPageButton.Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold);
+        nextPageButton.ForeColor = Color.FromArgb(51, 65, 85);
+        nextPageButton.Location = new Point(904, 1);
+        nextPageButton.Margin = new Padding(0, 1, 0, 1);
         nextPageButton.Name = "nextPageButton";
-        nextPageButton.Size = new Size(104, 30);
-        nextPageButton.TabIndex = 2;
+        nextPageButton.Size = new Size(104, 28);
+        nextPageButton.TabIndex = 4;
         nextPageButton.Text = "Next page";
-        nextPageButton.UseVisualStyleBackColor = true;
+        nextPageButton.UseVisualStyleBackColor = false;
         nextPageButton.Click += nextPageButton_Click;
         // 
         // catalogGrid
@@ -1283,28 +1419,53 @@ partial class TicketEditForm
         catalogGrid.AllowUserToAddRows = false;
         catalogGrid.AllowUserToDeleteRows = false;
         catalogGrid.AllowUserToResizeRows = false;
+        dataGridViewCellStyle1.BackColor = Color.FromArgb(251, 253, 255);
+        catalogGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
         catalogGrid.AutoGenerateColumns = false;
         catalogGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         catalogGrid.BackgroundColor = Color.White;
+        catalogGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        catalogGrid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(248, 250, 252);
+        dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 8.25F, FontStyle.Bold);
+        dataGridViewCellStyle2.ForeColor = Color.FromArgb(82, 102, 122);
+        dataGridViewCellStyle2.Padding = new Padding(10, 7, 10, 7);
+        dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(248, 250, 252);
+        dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(82, 102, 122);
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+        catalogGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+        catalogGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         catalogGrid.Columns.AddRange(new DataGridViewColumn[] { catalogViolationCodeColumn, catalogViolationNameColumn, catalogFineAmountColumn });
         catalogGrid.DataSource = catalogBindingSource;
+        dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle4.BackColor = SystemColors.Window;
+        dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+        dataGridViewCellStyle4.ForeColor = Color.FromArgb(15, 39, 68);
+        dataGridViewCellStyle4.Padding = new Padding(10, 5, 10, 5);
+        dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(235, 241, 246);
+        dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(15, 39, 68);
+        dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+        catalogGrid.DefaultCellStyle = dataGridViewCellStyle4;
         catalogGrid.Dock = DockStyle.Fill;
-        catalogGrid.Location = new Point(10, 86);
-        catalogGrid.Margin = new Padding(4);
+        catalogGrid.EnableHeadersVisualStyles = false;
+        catalogGrid.GridColor = Color.FromArgb(237, 242, 247);
+        catalogGrid.Location = new Point(0, 76);
+        catalogGrid.Margin = new Padding(0, 4, 0, 4);
         catalogGrid.MultiSelect = false;
         catalogGrid.Name = "catalogGrid";
         catalogGrid.ReadOnly = true;
         catalogGrid.RowHeadersVisible = false;
         catalogGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        catalogGrid.Size = new Size(140, 1);
-        catalogGrid.TabIndex = 8;
+        catalogGrid.Size = new Size(1008, 135);
+        catalogGrid.TabIndex = 5;
         catalogGrid.CurrentCellChanged += catalogGrid_SelectionChanged;
         catalogGrid.SelectionChanged += catalogGrid_SelectionChanged;
         // 
         // catalogViolationCodeColumn
         // 
         catalogViolationCodeColumn.DataPropertyName = "ViolationCode";
-        catalogViolationCodeColumn.FillWeight = 22F;
+        catalogViolationCodeColumn.FillWeight = 20F;
         catalogViolationCodeColumn.HeaderText = "Code";
         catalogViolationCodeColumn.Name = "catalogViolationCodeColumn";
         catalogViolationCodeColumn.ReadOnly = true;
@@ -1313,7 +1474,7 @@ partial class TicketEditForm
         // catalogViolationNameColumn
         // 
         catalogViolationNameColumn.DataPropertyName = "ViolationName";
-        catalogViolationNameColumn.FillWeight = 60F;
+        catalogViolationNameColumn.FillWeight = 62F;
         catalogViolationNameColumn.HeaderText = "Full violation / offense tier";
         catalogViolationNameColumn.Name = "catalogViolationNameColumn";
         catalogViolationNameColumn.ReadOnly = true;
@@ -1322,8 +1483,9 @@ partial class TicketEditForm
         // catalogFineAmountColumn
         // 
         catalogFineAmountColumn.DataPropertyName = "FineAmount";
-        dataGridViewCellStyle1.Format = "N2";
-        catalogFineAmountColumn.DefaultCellStyle = dataGridViewCellStyle1;
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+        dataGridViewCellStyle3.Format = "N2";
+        catalogFineAmountColumn.DefaultCellStyle = dataGridViewCellStyle3;
         catalogFineAmountColumn.FillWeight = 18F;
         catalogFineAmountColumn.HeaderText = "Fine (PHP)";
         catalogFineAmountColumn.Name = "catalogFineAmountColumn";
@@ -1332,28 +1494,36 @@ partial class TicketEditForm
         // 
         // catalogDetailsTextBox
         // 
+        catalogDetailsTextBox.BackColor = Color.FromArgb(248, 250, 252);
+        catalogDetailsTextBox.BorderStyle = BorderStyle.FixedSingle;
         catalogDetailsTextBox.Dock = DockStyle.Fill;
-        catalogDetailsTextBox.Location = new Point(10, -35);
-        catalogDetailsTextBox.Margin = new Padding(4);
+        catalogDetailsTextBox.Font = new Font("Segoe UI", 8.75F);
+        catalogDetailsTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        catalogDetailsTextBox.Location = new Point(0, 217);
+        catalogDetailsTextBox.Margin = new Padding(0, 2, 0, 4);
         catalogDetailsTextBox.Multiline = true;
         catalogDetailsTextBox.Name = "catalogDetailsTextBox";
         catalogDetailsTextBox.ReadOnly = true;
         catalogDetailsTextBox.ScrollBars = ScrollBars.Vertical;
-        catalogDetailsTextBox.Size = new Size(140, 76);
-        catalogDetailsTextBox.TabIndex = 12;
+        catalogDetailsTextBox.Size = new Size(1008, 66);
+        catalogDetailsTextBox.TabIndex = 6;
         // 
         // addChargeButton
         // 
-        addChargeButton.AutoSize = true;
+        addChargeButton.BackColor = Color.FromArgb(15, 39, 68);
+        addChargeButton.Cursor = Cursors.Hand;
         addChargeButton.Dock = DockStyle.Fill;
-        addChargeButton.Location = new Point(10, 49);
-        addChargeButton.Margin = new Padding(4);
-        addChargeButton.MinimumSize = new Size(85, 30);
+        addChargeButton.FlatAppearance.BorderColor = Color.FromArgb(15, 39, 68);
+        addChargeButton.FlatStyle = FlatStyle.Flat;
+        addChargeButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        addChargeButton.ForeColor = Color.White;
+        addChargeButton.Location = new Point(0, 289);
+        addChargeButton.Margin = new Padding(0, 2, 0, 4);
         addChargeButton.Name = "addChargeButton";
-        addChargeButton.Size = new Size(140, 30);
-        addChargeButton.TabIndex = 16;
-        addChargeButton.Text = "&Add selected violation";
-        addChargeButton.UseVisualStyleBackColor = true;
+        addChargeButton.Size = new Size(1008, 32);
+        addChargeButton.TabIndex = 7;
+        addChargeButton.Text = "+ &Add selected violation";
+        addChargeButton.UseVisualStyleBackColor = false;
         addChargeButton.Click += addChargeButton_Click;
         // 
         // chargesGrid
@@ -1361,26 +1531,51 @@ partial class TicketEditForm
         chargesGrid.AllowUserToAddRows = false;
         chargesGrid.AllowUserToDeleteRows = false;
         chargesGrid.AllowUserToResizeRows = false;
+        dataGridViewCellStyle5.BackColor = Color.FromArgb(251, 253, 255);
+        chargesGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
         chargesGrid.AutoGenerateColumns = false;
         chargesGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         chargesGrid.BackgroundColor = Color.White;
+        chargesGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        chargesGrid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+        dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle6.BackColor = Color.FromArgb(248, 250, 252);
+        dataGridViewCellStyle6.Font = new Font("Segoe UI Semibold", 8.25F, FontStyle.Bold);
+        dataGridViewCellStyle6.ForeColor = Color.FromArgb(82, 102, 122);
+        dataGridViewCellStyle6.Padding = new Padding(10, 7, 10, 7);
+        dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(248, 250, 252);
+        dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(82, 102, 122);
+        dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+        chargesGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+        chargesGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         chargesGrid.Columns.AddRange(new DataGridViewColumn[] { chargeViolationCodeColumn, chargeViolationNameColumn, chargeFineAmountColumn });
         chargesGrid.DataSource = chargesBindingSource;
+        dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle8.BackColor = SystemColors.Window;
+        dataGridViewCellStyle8.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
+        dataGridViewCellStyle8.ForeColor = Color.FromArgb(15, 39, 68);
+        dataGridViewCellStyle8.Padding = new Padding(10, 5, 10, 5);
+        dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(235, 241, 246);
+        dataGridViewCellStyle8.SelectionForeColor = Color.FromArgb(15, 39, 68);
+        dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+        chargesGrid.DefaultCellStyle = dataGridViewCellStyle8;
         chargesGrid.Dock = DockStyle.Fill;
-        chargesGrid.Location = new Point(10, 87);
-        chargesGrid.Margin = new Padding(4);
+        chargesGrid.EnableHeadersVisualStyles = false;
+        chargesGrid.GridColor = Color.FromArgb(237, 242, 247);
+        chargesGrid.Location = new Point(0, 329);
+        chargesGrid.Margin = new Padding(0, 4, 0, 0);
         chargesGrid.MultiSelect = false;
         chargesGrid.Name = "chargesGrid";
         chargesGrid.ReadOnly = true;
         chargesGrid.RowHeadersVisible = false;
         chargesGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        chargesGrid.Size = new Size(140, 1);
-        chargesGrid.TabIndex = 20;
+        chargesGrid.Size = new Size(1008, 164);
+        chargesGrid.TabIndex = 8;
         // 
         // chargeViolationCodeColumn
         // 
         chargeViolationCodeColumn.DataPropertyName = "ViolationCode";
-        chargeViolationCodeColumn.FillWeight = 22F;
+        chargeViolationCodeColumn.FillWeight = 20F;
         chargeViolationCodeColumn.HeaderText = "Code";
         chargeViolationCodeColumn.Name = "chargeViolationCodeColumn";
         chargeViolationCodeColumn.ReadOnly = true;
@@ -1389,8 +1584,8 @@ partial class TicketEditForm
         // chargeViolationNameColumn
         // 
         chargeViolationNameColumn.DataPropertyName = "ViolationName";
-        chargeViolationNameColumn.FillWeight = 60F;
-        chargeViolationNameColumn.HeaderText = "Full violation / offense tier";
+        chargeViolationNameColumn.FillWeight = 62F;
+        chargeViolationNameColumn.HeaderText = "Selected charge / offense tier";
         chargeViolationNameColumn.Name = "chargeViolationNameColumn";
         chargeViolationNameColumn.ReadOnly = true;
         chargeViolationNameColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -1398,8 +1593,9 @@ partial class TicketEditForm
         // chargeFineAmountColumn
         // 
         chargeFineAmountColumn.DataPropertyName = "FineAmount";
-        dataGridViewCellStyle2.Format = "N2";
-        chargeFineAmountColumn.DefaultCellStyle = dataGridViewCellStyle2;
+        dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
+        dataGridViewCellStyle7.Format = "N2";
+        chargeFineAmountColumn.DefaultCellStyle = dataGridViewCellStyle7;
         chargeFineAmountColumn.FillWeight = 18F;
         chargeFineAmountColumn.HeaderText = "Fine (PHP)";
         chargeFineAmountColumn.Name = "chargeFineAmountColumn";
@@ -1408,268 +1604,524 @@ partial class TicketEditForm
         // 
         // chargeActionsLayout
         // 
-        chargeActionsLayout.AutoScroll = true;
+        chargeActionsLayout.BackColor = Color.FromArgb(248, 250, 252);
         chargeActionsLayout.ColumnCount = 2;
         chargeActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        chargeActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 220F));
+        chargeActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 210F));
         chargeActionsLayout.Controls.Add(totalLabel, 0, 0);
         chargeActionsLayout.Controls.Add(removeChargeButton, 1, 0);
         chargeActionsLayout.Dock = DockStyle.Fill;
-        chargeActionsLayout.Location = new Point(6, -64);
+        chargeActionsLayout.Location = new Point(0, 493);
         chargeActionsLayout.Margin = new Padding(0);
         chargeActionsLayout.Name = "chargeActionsLayout";
+        chargeActionsLayout.Padding = new Padding(12, 4, 8, 4);
         chargeActionsLayout.RowCount = 1;
         chargeActionsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        chargeActionsLayout.Size = new Size(148, 38);
-        chargeActionsLayout.TabIndex = 24;
+        chargeActionsLayout.Size = new Size(1008, 42);
+        chargeActionsLayout.TabIndex = 9;
         // 
         // totalLabel
         // 
         totalLabel.Dock = DockStyle.Fill;
-        totalLabel.Location = new Point(4, 4);
-        totalLabel.Margin = new Padding(4);
+        totalLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        totalLabel.ForeColor = Color.FromArgb(15, 39, 68);
+        totalLabel.Location = new Point(12, 4);
+        totalLabel.Margin = new Padding(0);
         totalLabel.Name = "totalLabel";
-        totalLabel.Size = new Size(1, 30);
+        totalLabel.Size = new Size(778, 34);
         totalLabel.TabIndex = 0;
         totalLabel.Text = "Total fine: PHP 0.00 (0 charges)";
         totalLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // removeChargeButton
         // 
-        removeChargeButton.AutoSize = true;
+        removeChargeButton.BackColor = Color.White;
+        removeChargeButton.Cursor = Cursors.Hand;
         removeChargeButton.Dock = DockStyle.Fill;
-        removeChargeButton.Location = new Point(-68, 4);
-        removeChargeButton.Margin = new Padding(4);
-        removeChargeButton.MinimumSize = new Size(85, 30);
+        removeChargeButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        removeChargeButton.FlatStyle = FlatStyle.Flat;
+        removeChargeButton.Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold);
+        removeChargeButton.ForeColor = Color.FromArgb(185, 28, 28);
+        removeChargeButton.Location = new Point(798, 5);
+        removeChargeButton.Margin = new Padding(8, 1, 0, 1);
         removeChargeButton.Name = "removeChargeButton";
-        removeChargeButton.Size = new Size(212, 30);
-        removeChargeButton.TabIndex = 1;
+        removeChargeButton.Size = new Size(202, 32);
+        removeChargeButton.TabIndex = 9;
         removeChargeButton.Text = "&Remove selected charge";
-        removeChargeButton.UseVisualStyleBackColor = true;
+        removeChargeButton.UseVisualStyleBackColor = false;
         removeChargeButton.Click += removeChargeButton_Click;
         // 
         // catalogNoticeLabel
         // 
         catalogNoticeLabel.Dock = DockStyle.Fill;
-        catalogNoticeLabel.Location = new Point(10, -22);
-        catalogNoticeLabel.Margin = new Padding(4);
+        catalogNoticeLabel.Font = new Font("Segoe UI", 8.25F);
+        catalogNoticeLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        catalogNoticeLabel.Location = new Point(0, 539);
+        catalogNoticeLabel.Margin = new Padding(0, 4, 0, 0);
         catalogNoticeLabel.Name = "catalogNoticeLabel";
-        catalogNoticeLabel.Size = new Size(140, 26);
-        catalogNoticeLabel.TabIndex = 28;
+        catalogNoticeLabel.Size = new Size(1008, 21);
+        catalogNoticeLabel.TabIndex = 10;
         catalogNoticeLabel.Text = "Search by code/name. Select offense tiers manually. Catalog amounts are coursework references, not verified official penalties.";
         catalogNoticeLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
+        // photoTab
+        // 
+        photoTab.BackColor = Color.FromArgb(244, 247, 250);
+        photoTab.Controls.Add(photoCardPanel);
+        photoTab.Location = new Point(4, 36);
+        photoTab.Name = "photoTab";
+        photoTab.Padding = new Padding(10, 12, 10, 12);
+        photoTab.Size = new Size(1060, 608);
+        photoTab.TabIndex = 3;
+        photoTab.Text = "4 · Photo (optional)";
+        // 
+        // photoCardPanel
+        // 
+        photoCardPanel.BackColor = Color.White;
+        photoCardPanel.Controls.Add(photoLayout);
+        photoCardPanel.Controls.Add(photoHeaderLabel);
+        photoCardPanel.Dock = DockStyle.Fill;
+        photoCardPanel.Location = new Point(10, 12);
+        photoCardPanel.Name = "photoCardPanel";
+        photoCardPanel.Padding = new Padding(18, 12, 18, 14);
+        photoCardPanel.Size = new Size(1040, 584);
+        photoCardPanel.TabIndex = 0;
+        // 
+        // photoLayout
+        // 
+        photoLayout.BackColor = Color.White;
+        photoLayout.ColumnCount = 1;
+        photoLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        photoLayout.Controls.Add(photoHelpLabel, 0, 0);
+        photoLayout.Controls.Add(photoActionsLayout, 0, 1);
+        photoLayout.Controls.Add(photoDetailsLabel, 0, 2);
+        photoLayout.Controls.Add(photoPictureBox, 0, 3);
+        photoLayout.Controls.Add(photoStatusLabel, 0, 4);
+        photoLayout.Dock = DockStyle.Fill;
+        photoLayout.Location = new Point(18, 36);
+        photoLayout.Name = "photoLayout";
+        photoLayout.RowCount = 5;
+        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+        photoLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        photoLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+        photoLayout.Size = new Size(1004, 534);
+        photoLayout.TabIndex = 0;
+        // 
+        // photoHelpLabel
+        // 
+        photoHelpLabel.Dock = DockStyle.Fill;
+        photoHelpLabel.Font = new Font("Segoe UI", 8.75F);
+        photoHelpLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        photoHelpLabel.Location = new Point(3, 0);
+        photoHelpLabel.Name = "photoHelpLabel";
+        photoHelpLabel.Size = new Size(998, 32);
+        photoHelpLabel.TabIndex = 0;
+        photoHelpLabel.Text = "Optional: one JPEG or PNG, up to 5 MiB (5,242,880 bytes), 25 million pixels and 10,000 pixels per dimension.";
+        photoHelpLabel.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // photoActionsLayout
+        // 
+        photoActionsLayout.ColumnCount = 4;
+        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 184F));
+        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 144F));
+        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 144F));
+        photoActionsLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        photoActionsLayout.Controls.Add(choosePhotoButton, 0, 0);
+        photoActionsLayout.Controls.Add(removePhotoButton, 1, 0);
+        photoActionsLayout.Controls.Add(checkPhotoButton, 2, 0);
+        photoActionsLayout.Dock = DockStyle.Fill;
+        photoActionsLayout.Location = new Point(0, 34);
+        photoActionsLayout.Margin = new Padding(0, 2, 0, 2);
+        photoActionsLayout.Name = "photoActionsLayout";
+        photoActionsLayout.RowCount = 1;
+        photoActionsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        photoActionsLayout.Size = new Size(1004, 38);
+        photoActionsLayout.TabIndex = 1;
+        // 
+        // choosePhotoButton
+        // 
+        choosePhotoButton.BackColor = Color.FromArgb(15, 39, 68);
+        choosePhotoButton.Cursor = Cursors.Hand;
+        choosePhotoButton.Dock = DockStyle.Fill;
+        choosePhotoButton.FlatAppearance.BorderColor = Color.FromArgb(15, 39, 68);
+        choosePhotoButton.FlatStyle = FlatStyle.Flat;
+        choosePhotoButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        choosePhotoButton.ForeColor = Color.White;
+        choosePhotoButton.Location = new Point(0, 2);
+        choosePhotoButton.Margin = new Padding(0, 2, 8, 2);
+        choosePhotoButton.Name = "choosePhotoButton";
+        choosePhotoButton.Size = new Size(176, 34);
+        choosePhotoButton.TabIndex = 0;
+        choosePhotoButton.Text = "Choose / &replace photo";
+        choosePhotoButton.UseVisualStyleBackColor = false;
+        choosePhotoButton.Click += choosePhotoButton_Click;
+        // 
+        // removePhotoButton
+        // 
+        removePhotoButton.BackColor = Color.White;
+        removePhotoButton.Cursor = Cursors.Hand;
+        removePhotoButton.Dock = DockStyle.Fill;
+        removePhotoButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        removePhotoButton.FlatStyle = FlatStyle.Flat;
+        removePhotoButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        removePhotoButton.ForeColor = Color.FromArgb(51, 65, 85);
+        removePhotoButton.Location = new Point(184, 2);
+        removePhotoButton.Margin = new Padding(0, 2, 8, 2);
+        removePhotoButton.Name = "removePhotoButton";
+        removePhotoButton.Size = new Size(136, 34);
+        removePhotoButton.TabIndex = 1;
+        removePhotoButton.Text = "Re&move photo";
+        removePhotoButton.UseVisualStyleBackColor = false;
+        removePhotoButton.Click += removePhotoButton_Click;
+        // 
+        // checkPhotoButton
+        // 
+        checkPhotoButton.BackColor = Color.White;
+        checkPhotoButton.Cursor = Cursors.Hand;
+        checkPhotoButton.Dock = DockStyle.Fill;
+        checkPhotoButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        checkPhotoButton.FlatStyle = FlatStyle.Flat;
+        checkPhotoButton.Font = new Font("Segoe UI Semibold", 8.75F, FontStyle.Bold);
+        checkPhotoButton.ForeColor = Color.FromArgb(15, 39, 68);
+        checkPhotoButton.Location = new Point(328, 2);
+        checkPhotoButton.Margin = new Padding(0, 2, 0, 2);
+        checkPhotoButton.Name = "checkPhotoButton";
+        checkPhotoButton.Size = new Size(144, 34);
+        checkPhotoButton.TabIndex = 2;
+        checkPhotoButton.Text = "Check &photo";
+        checkPhotoButton.UseVisualStyleBackColor = false;
+        checkPhotoButton.Click += checkPhotoButton_Click;
+        // 
+        // photoDetailsLabel
+        // 
+        photoDetailsLabel.BackColor = Color.FromArgb(248, 250, 252);
+        photoDetailsLabel.Dock = DockStyle.Fill;
+        photoDetailsLabel.Font = new Font("Segoe UI", 8.75F);
+        photoDetailsLabel.ForeColor = Color.FromArgb(51, 65, 85);
+        photoDetailsLabel.Location = new Point(0, 78);
+        photoDetailsLabel.Margin = new Padding(0, 4, 0, 4);
+        photoDetailsLabel.Name = "photoDetailsLabel";
+        photoDetailsLabel.Padding = new Padding(10, 2, 10, 2);
+        photoDetailsLabel.Size = new Size(1004, 36);
+        photoDetailsLabel.TabIndex = 2;
+        photoDetailsLabel.Text = "No photograph selected.";
+        photoDetailsLabel.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // photoPictureBox
+        // 
+        photoPictureBox.BackColor = Color.FromArgb(248, 250, 252);
+        photoPictureBox.Dock = DockStyle.Fill;
+        photoPictureBox.Location = new Point(0, 122);
+        photoPictureBox.Margin = new Padding(0, 4, 0, 4);
+        photoPictureBox.Name = "photoPictureBox";
+        photoPictureBox.Size = new Size(1004, 374);
+        photoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+        photoPictureBox.TabIndex = 3;
+        photoPictureBox.TabStop = false;
+        // 
+        // photoStatusLabel
+        // 
+        photoStatusLabel.Dock = DockStyle.Fill;
+        photoStatusLabel.Font = new Font("Segoe UI", 8.75F);
+        photoStatusLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        photoStatusLabel.Location = new Point(3, 500);
+        photoStatusLabel.Name = "photoStatusLabel";
+        photoStatusLabel.Size = new Size(998, 34);
+        photoStatusLabel.TabIndex = 4;
+        photoStatusLabel.Text = "A ticket can be saved without a photograph.";
+        photoStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
+        // 
+        // photoHeaderLabel
+        // 
+        photoHeaderLabel.Dock = DockStyle.Top;
+        photoHeaderLabel.Font = new Font("Segoe UI Semibold", 7.5F, FontStyle.Bold);
+        photoHeaderLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        photoHeaderLabel.Location = new Point(18, 12);
+        photoHeaderLabel.Name = "photoHeaderLabel";
+        photoHeaderLabel.Size = new Size(1004, 24);
+        photoHeaderLabel.TabIndex = 1;
+        photoHeaderLabel.Text = "EVIDENCE PHOTOGRAPH UPLOAD && VERIFICATION";
+        photoHeaderLabel.TextAlign = ContentAlignment.MiddleLeft;
+        // 
         // reviewTab
         // 
-        reviewTab.AutoScroll = true;
-        reviewTab.Controls.Add(reviewLayout);
-        reviewTab.Location = new Point(4, 24);
+        reviewTab.BackColor = Color.FromArgb(244, 247, 250);
+        reviewTab.Controls.Add(reviewCardPanel);
+        reviewTab.Location = new Point(4, 36);
         reviewTab.Name = "reviewTab";
-        reviewTab.Padding = new Padding(6);
-        reviewTab.Size = new Size(172, 0);
+        reviewTab.Padding = new Padding(10, 12, 10, 12);
+        reviewTab.Size = new Size(1060, 608);
         reviewTab.TabIndex = 4;
         reviewTab.Text = "5 · Review & Save";
-        reviewTab.UseVisualStyleBackColor = true;
+        // 
+        // reviewCardPanel
+        // 
+        reviewCardPanel.BackColor = Color.White;
+        reviewCardPanel.Controls.Add(reviewLayout);
+        reviewCardPanel.Controls.Add(reviewHeaderLabel);
+        reviewCardPanel.Dock = DockStyle.Fill;
+        reviewCardPanel.Location = new Point(10, 12);
+        reviewCardPanel.Name = "reviewCardPanel";
+        reviewCardPanel.Padding = new Padding(18, 12, 18, 14);
+        reviewCardPanel.Size = new Size(1040, 584);
+        reviewCardPanel.TabIndex = 0;
         // 
         // reviewLayout
         // 
-        reviewLayout.AutoScroll = true;
+        reviewLayout.BackColor = Color.White;
         reviewLayout.ColumnCount = 1;
         reviewLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         reviewLayout.Controls.Add(reviewTextBox, 0, 0);
         reviewLayout.Controls.Add(reviewPhotoPictureBox, 0, 1);
         reviewLayout.Controls.Add(saveLayout, 0, 2);
         reviewLayout.Dock = DockStyle.Fill;
-        reviewLayout.Location = new Point(6, 6);
-        reviewLayout.Margin = new Padding(4);
+        reviewLayout.Location = new Point(18, 36);
         reviewLayout.Name = "reviewLayout";
-        reviewLayout.Padding = new Padding(6);
         reviewLayout.RowCount = 3;
         reviewLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         reviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 0F));
         reviewLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
-        reviewLayout.Size = new Size(160, 0);
+        reviewLayout.Size = new Size(1004, 534);
         reviewLayout.TabIndex = 0;
         // 
         // reviewTextBox
         // 
         reviewTextBox.BackColor = Color.White;
+        reviewTextBox.BorderStyle = BorderStyle.None;
         reviewTextBox.Dock = DockStyle.Fill;
-        reviewTextBox.Location = new Point(10, 10);
-        reviewTextBox.Margin = new Padding(4);
+        reviewTextBox.Font = new Font("Segoe UI", 9.5F);
+        reviewTextBox.ForeColor = Color.FromArgb(15, 39, 68);
+        reviewTextBox.Location = new Point(0, 4);
+        reviewTextBox.Margin = new Padding(0, 4, 20, 4);
         reviewTextBox.Multiline = true;
         reviewTextBox.Name = "reviewTextBox";
         reviewTextBox.ReadOnly = true;
         reviewTextBox.ScrollBars = ScrollBars.Vertical;
-        reviewTextBox.Size = new Size(128, 1);
+        reviewTextBox.Size = new Size(984, 480);
         reviewTextBox.TabIndex = 0;
+        // 
+        // reviewPhotoPictureBox
+        // 
+        reviewPhotoPictureBox.BackColor = Color.FromArgb(248, 250, 252);
+        reviewPhotoPictureBox.Dock = DockStyle.Fill;
+        reviewPhotoPictureBox.Location = new Point(0, 492);
+        reviewPhotoPictureBox.Margin = new Padding(0, 4, 0, 4);
+        reviewPhotoPictureBox.Name = "reviewPhotoPictureBox";
+        reviewPhotoPictureBox.Size = new Size(1004, 1);
+        reviewPhotoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+        reviewPhotoPictureBox.TabIndex = 1;
+        reviewPhotoPictureBox.TabStop = false;
+        reviewPhotoPictureBox.Visible = false;
         // 
         // saveLayout
         // 
-        saveLayout.AutoScroll = true;
         saveLayout.ColumnCount = 3;
         saveLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        saveLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
+        saveLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 184F));
         saveLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
         saveLayout.Controls.Add(checkSavedButton, 1, 0);
         saveLayout.Controls.Add(saveButton, 2, 0);
         saveLayout.Dock = DockStyle.Fill;
-        saveLayout.Location = new Point(6, -39);
-        saveLayout.Margin = new Padding(0);
+        saveLayout.Location = new Point(0, 494);
+        saveLayout.Margin = new Padding(0, 6, 0, 0);
         saveLayout.Name = "saveLayout";
         saveLayout.RowCount = 1;
         saveLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        saveLayout.Size = new Size(136, 46);
-        saveLayout.TabIndex = 4;
+        saveLayout.Size = new Size(1004, 40);
+        saveLayout.TabIndex = 2;
         // 
         // checkSavedButton
         // 
-        checkSavedButton.AutoSize = true;
+        checkSavedButton.BackColor = Color.White;
+        checkSavedButton.Cursor = Cursors.Hand;
         checkSavedButton.Dock = DockStyle.Fill;
-        checkSavedButton.Location = new Point(-200, 4);
-        checkSavedButton.Margin = new Padding(4);
-        checkSavedButton.MinimumSize = new Size(85, 30);
+        checkSavedButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        checkSavedButton.FlatStyle = FlatStyle.Flat;
+        checkSavedButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        checkSavedButton.ForeColor = Color.FromArgb(15, 39, 68);
+        checkSavedButton.Location = new Point(680, 2);
+        checkSavedButton.Margin = new Padding(0, 2, 8, 2);
         checkSavedButton.Name = "checkSavedButton";
-        checkSavedButton.Size = new Size(192, 38);
+        checkSavedButton.Size = new Size(176, 36);
         checkSavedButton.TabIndex = 1;
         checkSavedButton.Text = "Check saved &ticket";
-        checkSavedButton.UseVisualStyleBackColor = true;
+        checkSavedButton.UseVisualStyleBackColor = false;
         checkSavedButton.Click += checkSavedButton_Click;
         // 
         // saveButton
         // 
-        saveButton.AutoSize = true;
+        saveButton.BackColor = Color.FromArgb(15, 39, 68);
+        saveButton.Cursor = Cursors.Hand;
         saveButton.Dock = DockStyle.Fill;
-        saveButton.Location = new Point(0, 4);
-        saveButton.Margin = new Padding(4);
-        saveButton.MinimumSize = new Size(85, 30);
+        saveButton.FlatAppearance.BorderColor = Color.FromArgb(15, 39, 68);
+        saveButton.FlatStyle = FlatStyle.Flat;
+        saveButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        saveButton.ForeColor = Color.White;
+        saveButton.Location = new Point(864, 2);
+        saveButton.Margin = new Padding(0, 2, 0, 2);
         saveButton.Name = "saveButton";
-        saveButton.Size = new Size(132, 38);
+        saveButton.Size = new Size(140, 36);
         saveButton.TabIndex = 2;
         saveButton.Text = "&Save ticket";
-        saveButton.UseVisualStyleBackColor = true;
+        saveButton.UseVisualStyleBackColor = false;
         saveButton.Click += saveButton_Click;
+        // 
+        // reviewHeaderLabel
+        // 
+        reviewHeaderLabel.Dock = DockStyle.Top;
+        reviewHeaderLabel.Font = new Font("Segoe UI Semibold", 7.5F, FontStyle.Bold);
+        reviewHeaderLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        reviewHeaderLabel.Location = new Point(18, 12);
+        reviewHeaderLabel.Name = "reviewHeaderLabel";
+        reviewHeaderLabel.Size = new Size(1004, 24);
+        reviewHeaderLabel.TabIndex = 1;
+        reviewHeaderLabel.Text = "CITATION SUMMARY, VALIDATION && SUBMISSION";
+        reviewHeaderLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // statusLabel
         // 
+        statusLabel.AutoEllipsis = true;
         statusLabel.Dock = DockStyle.Fill;
-        statusLabel.Location = new Point(10, 724);
-        statusLabel.Margin = new Padding(4);
+        statusLabel.Font = new Font("Segoe UI", 8.75F);
+        statusLabel.ForeColor = Color.FromArgb(82, 102, 122);
+        statusLabel.Location = new Point(26, 732);
+        statusLabel.Margin = new Padding(0, 4, 0, 0);
         statusLabel.Name = "statusLabel";
-        statusLabel.Size = new Size(1100, 42);
-        statusLabel.TabIndex = 8;
+        statusLabel.Size = new Size(1068, 28);
+        statusLabel.TabIndex = 2;
         statusLabel.Text = "Choose existing records and review the ticket before saving.";
         statusLabel.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // footerLayout
         // 
-        footerLayout.AutoScroll = true;
+        footerLayout.BackColor = Color.FromArgb(244, 247, 250);
         footerLayout.ColumnCount = 4;
         footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
-        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
+        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114F));
+        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 134F));
+        footerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114F));
         footerLayout.Controls.Add(backButton, 1, 0);
         footerLayout.Controls.Add(nextButton, 2, 0);
         footerLayout.Controls.Add(cancelButton, 3, 0);
         footerLayout.Dock = DockStyle.Fill;
-        footerLayout.Location = new Point(6, 770);
+        footerLayout.Location = new Point(26, 760);
         footerLayout.Margin = new Padding(0);
         footerLayout.Name = "footerLayout";
+        footerLayout.Padding = new Padding(0, 6, 0, 2);
         footerLayout.RowCount = 1;
         footerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        footerLayout.Size = new Size(1108, 44);
-        footerLayout.TabIndex = 12;
+        footerLayout.Size = new Size(1068, 46);
+        footerLayout.TabIndex = 3;
         // 
         // backButton
         // 
-        backButton.AutoSize = true;
+        backButton.BackColor = Color.White;
+        backButton.Cursor = Cursors.Hand;
         backButton.Dock = DockStyle.Fill;
-        backButton.Location = new Point(762, 4);
-        backButton.Margin = new Padding(4);
-        backButton.MinimumSize = new Size(85, 30);
+        backButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        backButton.FlatStyle = FlatStyle.Flat;
+        backButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        backButton.ForeColor = Color.FromArgb(15, 39, 68);
+        backButton.Location = new Point(706, 6);
+        backButton.Margin = new Padding(0, 0, 8, 0);
         backButton.Name = "backButton";
-        backButton.Size = new Size(102, 36);
-        backButton.TabIndex = 1;
+        backButton.Size = new Size(106, 38);
+        backButton.TabIndex = 0;
         backButton.Text = "&Previous";
-        backButton.UseVisualStyleBackColor = true;
+        backButton.UseVisualStyleBackColor = false;
         backButton.Click += backButton_Click;
         // 
         // nextButton
         // 
-        nextButton.AutoSize = true;
+        nextButton.BackColor = Color.FromArgb(15, 39, 68);
+        nextButton.Cursor = Cursors.Hand;
         nextButton.Dock = DockStyle.Fill;
-        nextButton.Location = new Point(872, 4);
-        nextButton.Margin = new Padding(4);
-        nextButton.MinimumSize = new Size(85, 30);
+        nextButton.FlatAppearance.BorderColor = Color.FromArgb(15, 39, 68);
+        nextButton.FlatStyle = FlatStyle.Flat;
+        nextButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        nextButton.ForeColor = Color.White;
+        nextButton.Location = new Point(820, 6);
+        nextButton.Margin = new Padding(0, 0, 8, 0);
         nextButton.Name = "nextButton";
-        nextButton.Size = new Size(102, 36);
-        nextButton.TabIndex = 2;
+        nextButton.Size = new Size(126, 38);
+        nextButton.TabIndex = 1;
         nextButton.Text = "&Next";
-        nextButton.UseVisualStyleBackColor = true;
+        nextButton.UseVisualStyleBackColor = false;
         nextButton.Click += nextButton_Click;
         // 
         // cancelButton
         // 
-        cancelButton.AutoSize = true;
+        cancelButton.BackColor = Color.White;
+        cancelButton.Cursor = Cursors.Hand;
         cancelButton.Dock = DockStyle.Fill;
-        cancelButton.Location = new Point(982, 4);
-        cancelButton.Margin = new Padding(4);
-        cancelButton.MinimumSize = new Size(85, 30);
+        cancelButton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+        cancelButton.FlatStyle = FlatStyle.Flat;
+        cancelButton.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
+        cancelButton.ForeColor = Color.FromArgb(51, 65, 85);
+        cancelButton.Location = new Point(954, 6);
+        cancelButton.Margin = new Padding(0);
         cancelButton.Name = "cancelButton";
-        cancelButton.Size = new Size(122, 36);
-        cancelButton.TabIndex = 3;
+        cancelButton.Size = new Size(114, 38);
+        cancelButton.TabIndex = 2;
         cancelButton.Text = "&Cancel";
-        cancelButton.UseVisualStyleBackColor = true;
+        cancelButton.UseVisualStyleBackColor = false;
         cancelButton.Click += cancelButton_Click;
         // 
         // TicketEditForm
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(244, 247, 250);
         ClientSize = new Size(1120, 820);
         Controls.Add(rootLayout);
         Font = new Font("Segoe UI", 9F);
+        ForeColor = Color.FromArgb(15, 39, 68);
         MinimumSize = new Size(980, 760);
         Name = "TicketEditForm";
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Ticket Entry";
+        Text = "Manila-TMO — Ticket Entry";
         ((System.ComponentModel.ISupportInitialize)catalogBindingSource).EndInit();
         ((System.ComponentModel.ISupportInitialize)chargesBindingSource).EndInit();
         ((System.ComponentModel.ISupportInitialize)errorProvider).EndInit();
-        photoTab.ResumeLayout(false);
-        photoLayout.ResumeLayout(false);
-        photoActionsLayout.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)photoPictureBox).EndInit();
-        ((System.ComponentModel.ISupportInitialize)reviewPhotoPictureBox).EndInit();
         rootLayout.ResumeLayout(false);
+        headerLayout.ResumeLayout(false);
+        headerTitlePanel.ResumeLayout(false);
+        headerTitlePanel.PerformLayout();
         tabs.ResumeLayout(false);
         peopleTab.ResumeLayout(false);
+        peopleCardPanel.ResumeLayout(false);
         peopleLayout.ResumeLayout(false);
         peopleLayout.PerformLayout();
         placeTab.ResumeLayout(false);
+        placeCardPanel.ResumeLayout(false);
         placeLayout.ResumeLayout(false);
         placeLayout.PerformLayout();
         flagsLayout.ResumeLayout(false);
         flagsLayout.PerformLayout();
         chargesTab.ResumeLayout(false);
+        chargesCardPanel.ResumeLayout(false);
         chargesLayout.ResumeLayout(false);
         chargesLayout.PerformLayout();
         catalogSearchLayout.ResumeLayout(false);
         catalogSearchLayout.PerformLayout();
         catalogPageLayout.ResumeLayout(false);
-        catalogPageLayout.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)catalogGrid).EndInit();
         ((System.ComponentModel.ISupportInitialize)chargesGrid).EndInit();
         chargeActionsLayout.ResumeLayout(false);
-        chargeActionsLayout.PerformLayout();
+        photoTab.ResumeLayout(false);
+        photoCardPanel.ResumeLayout(false);
+        photoLayout.ResumeLayout(false);
+        photoActionsLayout.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)photoPictureBox).EndInit();
         reviewTab.ResumeLayout(false);
+        reviewCardPanel.ResumeLayout(false);
         reviewLayout.ResumeLayout(false);
         reviewLayout.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)reviewPhotoPictureBox).EndInit();
         saveLayout.ResumeLayout(false);
-        saveLayout.PerformLayout();
         footerLayout.ResumeLayout(false);
-        footerLayout.PerformLayout();
         ResumeLayout(false);
     }
 }

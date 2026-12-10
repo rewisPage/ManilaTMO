@@ -64,7 +64,18 @@ internal static class TrafficEnforcerUiTests
         {
             var repo=new FakeRepository(); using var edit=new TrafficEnforcerEditForm(Service(repo)); edit.Show(); await Loaded(edit);
             C<Button>(edit,"saveButton").PerformClick(); Require(repo.Writes==0 && !edit.IsDisposed);
-            Fill(edit); C<Button>(edit,"saveButton").PerformClick(); await Until(()=>edit.IsDisposed); Require(repo.Rows.Last().BadgeNumber=="NEW-UI");
+            Fill(edit);
+            foreach (string field in new[] { "firstNameTextBox", "middleNameTextBox", "lastNameTextBox", "suffixTextBox" })
+            {
+                var input = C<TextBox>(edit, field); string original = input.Text;
+                input.Text = "Ana123"; C<Button>(edit,"saveButton").PerformClick();
+                await Until(()=>edit.IsDisposed || C<Button>(edit,"saveButton").Enabled);
+                Require(!edit.IsDisposed && repo.Writes == 0);
+                var errors = (ErrorProvider)typeof(TrafficEnforcerEditForm).GetField("errorProvider", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(edit)!;
+                Require(errors.GetError(input).Length > 0);
+                input.Text = original;
+            }
+            C<Button>(edit,"saveButton").PerformClick(); await Until(()=>edit.IsDisposed); Require(repo.Rows.Last().BadgeNumber=="NEW-UI");
         });
         await suite.Check("Inactive editor remains readable and cannot save", async () =>
         {
